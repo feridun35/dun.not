@@ -60,5 +60,11 @@ service cloud.firestore {
     match /engel/{uid} {
       allow read, write: if yonetici();
     }
+
+    // Taslak kaynakların yayın durumu: herkes okur, yalnız yönetici açıp kapatır.
+    match /yayin/{id} {
+      allow read: if true;
+      allow write: if yonetici();
+    }
   }
 }

@@ -86,6 +86,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .kart .etiket b{color:var(--led-yazi);font-weight:500}
 .kart h3{font:600 18px/1.25 var(--sans);margin-top:4px}
 .kart p{font-size:14px;color:#5A5F63;margin-top:2px}
+.sekme .taslak-sekme::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--led);margin-right:6px;vertical-align:1px;box-shadow:0 0 5px rgba(255,45,32,.65)}
+.kart-sar{display:flex;flex-direction:column}
+.kart-sar.yatay{grid-column:span 2}
+.kart-sar.yatay .kart{grid-column:auto}
+.kart-sar.yatay .sayfa{aspect-ratio:30/19}
+.kart-aksiyon{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--cizgi)}
+.taslak-rozet{font:600 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--led-yazi);display:inline-flex;align-items:center;gap:5px}
+.taslak-rozet::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--led)}
+.taslak-rozet.acik{color:#1F7A4D}
+.taslak-rozet.acik::before{background:#1F7A4D}
 .bos{grid-column:1/-1;color:var(--soluk);padding:30px 0}
 .alt{border-top:1px solid var(--cizgi);padding:28px 0 40px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;font-size:14px;color:var(--ikincil)}
 .alt p+p{margin-top:8px}

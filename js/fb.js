@@ -2,7 +2,7 @@
 import ayar from './firebase-ayar.js';
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
-export { collection, doc, query, where, getDoc, getDocs, addDoc, deleteDoc, writeBatch, serverTimestamp, getCountFromServer } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+export { collection, doc, query, where, getDoc, getDocs, addDoc, setDoc, deleteDoc, writeBatch, serverTimestamp, getCountFromServer } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import { getFirestore, doc, setDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 const app = initializeApp(ayar);

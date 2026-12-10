@@ -1185,6 +1185,18 @@
    "kapak": "kapak/malzeme-bilgisi-atlasi.jpg",
    "eklendi": "2026-11-08",
    "vitrin": true
+  },
+  {
+   "id": "termo-final-atolyesi",
+   "tur": "site",
+   "baslik": "Termo final atölyesi",
+   "ders": "Termodinamik I",
+   "aciklama": "I. Yasa ve Kontrol Hacimleri (s.69–98): 18 canlı animasyon, 20 hoca sorusu ve alıştırma",
+   "url": "siteler/termo-final-atolyesi/",
+   "kapak": "kapak/termo-final-atolyesi.jpg",
+   "eklendi": "2026-12-10",
+   "vitrin": true,
+   "taslak": true
   }
  ]
 }
