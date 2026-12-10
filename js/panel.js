@@ -1,5 +1,5 @@
 // dun.not yönetici paneli: istatistik, yorum onayı, engeller. Veriyi yalnız firestore.rules'taki yönetici okuyup yazabilir.
-import { auth, db, dinle, cikis, girisYap, kacis, tarih, collection, doc, getDocs, setDoc, deleteDoc, writeBatch, serverTimestamp, getCountFromServer } from './fb.js';
+import { auth, db, dinle, cikis, girisYap, kacis, tarih, collection, doc, getDocs, setDoc, deleteDoc, writeBatch, serverTimestamp, getCountFromServer } from './fb.js?v=4';
 
 const $ = id => document.getElementById(id);
 const anahtar = s => s.toLowerCase().replace(/[^a-z0-9-]+/g, '_').slice(0, 120); // js/sayac.js ile aynı
