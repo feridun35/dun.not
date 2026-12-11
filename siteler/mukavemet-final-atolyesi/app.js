@@ -308,7 +308,7 @@
       '<section class="hero">' +
       '<span class="kicker">PAÜ MAKİNE MÜH. · MUKAVEMET I FİNAL</span>' +
       "<h1>Sıfırdan <em>Mukavemet I</em> Final Atölyesi</h1>" +
-      '<p class="ozet">PDF okumadan, video izlemeden: 15 canlı animasyonla önce olayı gör, sonra 16 hoca sorusunu çöz, alıştırma ve denemeyle sınava gir.</p>' +
+      '<p class="ozet">PDF okumadan, video izlemeden: 3D döndürülebilir modellerle adım adım 16 hoca çözümü + 15 etkileşimli laboratuvarla olayı gör, alıştırma ve denemeyle sınava gir.</p>' +
       '<div class="tuslar">' +
       '<a class="tus koyu" href="#/konu/k1"><span class="led"></span>K1\'den Başla</a>' +
       '<a class="tus" href="#/sorular">Son Ders Soruları (F1–F6)</a>' +
@@ -861,6 +861,12 @@
       return;
     }
 
+    var sceneSpec =
+      window.PROBLEM_SCENES && window.PROBLEM_SCENES[p.id]
+        ? window.PROBLEM_SCENES[p.id]
+        : null;
+    var has3D = !!(sceneSpec && window.E3 && typeof window.E3.View === "function");
+
     var order = getProblemsOrder();
     var pos = order.indexOf(p.id);
     var prevId = pos > 0 ? order[pos - 1] : null;
@@ -899,6 +905,103 @@
       })
       .join("");
 
+    var summaryStepsHtml = (p.adimlar || [])
+      .map(function (st, idx) {
+        return (
+          '<div class="adim acik" style="margin:8px 0">' +
+          '<div class="adim-soru" data-i="' +
+          String(idx + 1).padStart(2, "0") +
+          '">' +
+          st.soru +
+          "</div>" +
+          '<div class="adim-cevap">' +
+          st.cevap +
+          "</div>" +
+          "</div>"
+        );
+      })
+      .join("");
+
+    var player3DHtml = has3D
+      ? '<section class="kart">' +
+        '<div class="bolum-bas">' +
+        '<div><span class="no">02 · 3D ÇÖZÜM, ADIM ADIM</span><h2>Etkileşimli 3D Model</h2></div>' +
+        '<span class="cip kirmizi">' +
+        (sceneSpec.steps || []).length +
+        " Adım</span>" +
+        "</div>" +
+        '<div class="player-3d">' +
+        '<div class="stage-3d">' +
+        '<div class="stage-hint">Sürükle: döndür · Tekerlek: yakınlaş · Çift tık: sıfırla · ← →</div>' +
+        '<canvas id="p3d-cv"></canvas>' +
+        '<div class="stage-ctl">' +
+        '<span>ŞEKİL DEĞİŞİMİNİ ABART</span>' +
+        '<input type="range" id="p3d-ex" min="0" max="1" step="0.01" value="0.6">' +
+        "</div>" +
+        "</div>" +
+        '<div class="steps-3d">' +
+        '<div class="dots-3d" id="p3d-dots">' +
+        (sceneSpec.steps || [])
+          .map(function (st, k) {
+            return (
+              '<button type="button" data-k="' +
+              k +
+              '" title="' +
+              esc(st.t || "") +
+              '">' +
+              (k + 1) +
+              "</button>"
+            );
+          })
+          .join("") +
+        "</div>" +
+        '<div id="p3d-stepbox" class="stepbox-3d"></div>' +
+        '<div class="nav-3d">' +
+        '<button type="button" class="tus kucuk" id="p3d-prev">◀ GERİ</button>' +
+        '<button type="button" class="tus kucuk" id="p3d-play">OYNAT</button>' +
+        '<button type="button" class="tus koyu kucuk" id="p3d-next"><span class="led"></span>İLERİ ▶</button>' +
+        "</div>" +
+        "</div>" +
+        "</div>" +
+        (summaryStepsHtml
+          ? '<details class="step-why" style="margin-top:12px"><summary>Tüm Yazılı Adımları Tek Listede Gör</summary><div class="sw-body">' +
+            summaryStepsHtml +
+            "</div></details>"
+          : "") +
+        "</section>"
+      : '<section class="kart">' +
+        '<div class="bolum-bas">' +
+        '<div><span class="no">02 · ÇÖZÜM ZİNCİRİ</span><h2>Adım Adım Çözüm</h2></div>' +
+        '<button type="button" class="tus kucuk" id="btn-toggle-steps">Tüm Adımları Aç / Kapat</button>' +
+        "</div>" +
+        stepsHtml +
+        "</section>";
+
+    var whatIfHtml =
+      sceneSpec && sceneSpec.whatif
+        ? '<section class="kart">' +
+          '<div class="bolum-bas">' +
+          '<div><span class="no">03 · YA ŞÖYLE OLSAYDI?</span><h2>Canlı Parametre Analizi</h2></div>' +
+          '<span class="cip mavi">Anlık Hesap</span>' +
+          "</div>" +
+          '<p class="dim kucuk">' +
+          esc(sceneSpec.whatif.not || "") +
+          "</p>" +
+          '<div class="wi-grid">' +
+          '<div class="wi-ctl" id="wi-ctl"></div>' +
+          '<div class="wi-out" id="wi-out"></div>' +
+          "</div>" +
+          "</section>"
+        : "";
+
+    var svgBlock = p.svg
+      ? has3D
+        ? '<details class="step-why" style="margin-top:10px"><summary>2B Referans Şemayı Göster</summary><div class="dia" style="margin-top:8px">' +
+          p.svg +
+          "</div></details>"
+        : '<div class="dia">' + p.svg + "</div>"
+      : "";
+
     app.innerHTML =
       '<div style="margin-bottom:10px"><a class="tus kucuk" href="#/sorular">← Tüm Hoca Soruları</a></div>' +
       '<section class="hero" style="padding-top:4px">' +
@@ -924,44 +1027,38 @@
       "</div>" +
       "</section>" +
       '<section class="kart">' +
-      '<div class="bolum-bas"><div><span class="no">SORU METNİ &amp; ŞEMA</span><h2>Ne Soruluyor?</h2></div></div>' +
+      '<div class="bolum-bas"><div><span class="no">01 · SORU</span><h2>Ne Soruluyor?</h2></div></div>' +
       "<p>" +
       p.soru +
       "</p>" +
-      (p.svg ? '<div class="dia">' + p.svg + "</div>" : "") +
+      svgBlock +
       "</section>" +
-      (anlaRows
+      player3DHtml +
+      whatIfHtml +
+      (anlaRows || p.tetikleyici
         ? '<section class="kart">' +
-          '<div class="bolum-bas"><div><span class="no">ÇÖZÜCÜ BAKIŞI</span><h2>Sorudan Ne Anlamalıyım?</h2></div></div>' +
-          '<div class="scroll"><table class="tbl anla"><thead><tr><th>Sorudaki İfade</th><th>Mühendislik Karşılığı</th></tr></thead><tbody>' +
-          anlaRows +
-          "</tbody></table></div>" +
+          '<div class="bolum-bas"><div><span class="no">04 · ÇÖZÜCÜ BAKIŞI</span><h2>Sorudan Ne Anlamalıyım &amp; Aklına Nereden Gelecek?</h2></div></div>' +
+          (anlaRows
+            ? '<div class="scroll"><table class="tbl anla"><thead><tr><th>Sorudaki İfade</th><th>Mühendislik Karşılığı</th></tr></thead><tbody>' +
+              anlaRows +
+              "</tbody></table></div>"
+            : "") +
+          (p.tetikleyici
+            ? '<div class="kart sezgi" style="margin:12px 0 0"><div class="bolum-bas" style="margin-bottom:6px"><div><span class="no">YÖNTEM TETİKLEYİCİ</span><h3>Aklına Nereden Gelecek?</h3></div></div><p>' +
+              p.tetikleyici +
+              "</p></div>"
+            : "") +
           "</section>"
         : "") +
-      (p.tetikleyici
-        ? '<section class="kart sezgi">' +
-          '<div class="bolum-bas"><div><span class="no">YÖNTEM TETİKLEYİCİ</span><h2>Aklına Nereden Gelecek?</h2></div></div>' +
-          "<p>" +
-          p.tetikleyici +
-          "</p>" +
-          "</section>"
-        : "") +
-      '<section class="kart">' +
-      '<div class="bolum-bas">' +
-      '<div><span class="no">ÇÖZÜM ZİNCİRİ</span><h2>Adım Adım Çözüm</h2></div>' +
-      '<button type="button" class="tus kucuk" id="btn-toggle-steps">Tüm Adımları Aç / Kapat</button>' +
-      "</div>" +
-      stepsHtml +
-      "</section>" +
       '<section class="kart ok-kart">' +
-      '<div class="bolum-bas"><div><span class="no">KESİN SONUÇ</span><h2>Cevap</h2></div></div>' +
+      '<div class="bolum-bas"><div><span class="no">05 · KESİN SONUÇ</span><h2>Cevap</h2></div></div>' +
       '<p style="font:600 16.5px var(--mono);color:var(--murekkep)">' +
       p.sonuc +
       "</p>" +
       "</section>" +
       (p.kagit
         ? '<section class="kart">' +
-          '<div class="bolum-bas"><div><span class="no">SINAV ŞABLONU</span><h2>Sınav Kağıdına Böyle Yaz</h2></div></div>' +
+          '<div class="bolum-bas"><div><span class="no">05 · SINAV ŞABLONU</span><h2>Kâğıda Böyle Yaz</h2></div></div>' +
           '<div class="kagit-yaz">' +
           esc(p.kagit) +
           "</div>" +
@@ -997,25 +1094,269 @@
       });
     }
 
-    app.querySelectorAll(".adim .adim-ac").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var stepEl = btn.closest(".adim");
-        if (stepEl) stepEl.classList.add("acik");
+    if (has3D) {
+      mount3DProblem(sceneSpec, app);
+    } else {
+      app.querySelectorAll(".adim .adim-ac").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var stepEl = btn.closest(".adim");
+          if (stepEl) stepEl.classList.add("acik");
+        });
+      });
+
+      var toggleAllBtn = document.getElementById("btn-toggle-steps");
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener("click", function () {
+          var stepEls = Array.from(app.querySelectorAll(".adim"));
+          var allOpen = stepEls.every(function (el) {
+            return el.classList.contains("acik");
+          });
+          stepEls.forEach(function (el) {
+            el.classList.toggle("acik", !allOpen);
+          });
+        });
+      }
+    }
+
+    if (sceneSpec && sceneSpec.whatif) {
+      mountWhatIf(sceneSpec.whatif, app);
+    }
+  }
+
+  function mount3DProblem(sceneSpec, app) {
+    var cv = app.querySelector("#p3d-cv");
+    if (!cv) return;
+    var view = new window.E3.View(cv);
+    var sc = sceneSpec.scene(view);
+    var steps = sceneSpec.steps || [];
+    var S = Object.assign({}, sc.def, { ex: 0.6 });
+    var T = Object.assign({}, S);
+    var k = 0;
+    var playing = false;
+    var playT = 0;
+
+    var box = app.querySelector("#p3d-stepbox");
+    var dots = Array.from(app.querySelectorAll("#p3d-dots button"));
+    var prevBtn = app.querySelector("#p3d-prev");
+    var nextBtn = app.querySelector("#p3d-next");
+    var playBtn = app.querySelector("#p3d-play");
+    var exSlider = app.querySelector("#p3d-ex");
+
+    function updatePlayBtn() {
+      if (!playBtn) return;
+      playBtn.textContent = playing ? "DURDUR" : "OYNAT";
+      playBtn.classList.toggle("basili", playing);
+      playBtn.classList.toggle("koyu", playing);
+    }
+
+    function showStep(idx) {
+      if (!steps.length) return;
+      k = Math.max(0, Math.min(steps.length - 1, idx));
+      var st = steps[k];
+      Object.assign(T, sc.def, st.st || {});
+      T.ex = S.ex;
+      view.setCam(Object.assign({}, sceneSpec.cam || {}, st.cam || {}));
+
+      var hVal = typeof st.h === "function" ? st.h() : st.h;
+      var fVal = typeof st.f === "function" ? st.f() : st.f;
+
+      if (box) {
+        box.innerHTML =
+          '<div class="sn">ADIM ' +
+          (k + 1) +
+          " / " +
+          steps.length +
+          "</div>" +
+          "<h3>" +
+          esc(st.t || "") +
+          "</h3>" +
+          '<div class="sx">' +
+          (hVal || "") +
+          "</div>" +
+          (fVal ? '<div class="formul-kutu">' + fVal + "</div>" : "") +
+          (st.why
+            ? '<details class="step-why"><summary>NEDEN BÖYLE?</summary><div class="sw-body">' +
+              st.why +
+              "</div></details>"
+            : "");
+      }
+
+      dots.forEach(function (d, i) {
+        d.classList.toggle("on", i === k);
+        d.classList.toggle("past", i < k);
+      });
+      playT = 0;
+    }
+
+    dots.forEach(function (d) {
+      d.addEventListener("click", function () {
+        playing = false;
+        updatePlayBtn();
+        showStep(Number(d.dataset.k));
       });
     });
 
-    var toggleAllBtn = document.getElementById("btn-toggle-steps");
-    if (toggleAllBtn) {
-      toggleAllBtn.addEventListener("click", function () {
-        var stepEls = Array.from(app.querySelectorAll(".adim"));
-        var allOpen = stepEls.every(function (el) {
-          return el.classList.contains("acik");
-        });
-        stepEls.forEach(function (el) {
-          el.classList.toggle("acik", !allOpen);
-        });
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        playing = false;
+        updatePlayBtn();
+        showStep(k - 1);
       });
     }
+    if (nextBtn) {
+      nextBtn.addEventListener("click", function () {
+        playing = false;
+        updatePlayBtn();
+        showStep(k + 1);
+      });
+    }
+    if (playBtn) {
+      playBtn.addEventListener("click", function () {
+        playing = !playing;
+        if (playing && k === steps.length - 1) {
+          showStep(0);
+        }
+        updatePlayBtn();
+      });
+    }
+    if (exSlider) {
+      exSlider.addEventListener("input", function () {
+        S.ex = T.ex = Number(exSlider.value);
+      });
+    }
+
+    view.onFrame = function (dt, time) {
+      var a = 1 - Math.exp(-dt * 3.2);
+      Object.keys(T).forEach(function (key) {
+        if (typeof T[key] === "number") {
+          var cur = typeof S[key] === "number" ? S[key] : T[key];
+          S[key] = cur + (T[key] - cur) * a;
+        }
+      });
+      if (playing) {
+        playT += dt;
+        if (playT > 6.5) {
+          if (k < steps.length - 1) {
+            showStep(k + 1);
+          } else {
+            playing = false;
+            updatePlayBtn();
+          }
+        }
+      }
+      view.ov = [];
+      sc.apply(S, time, view);
+    };
+
+    showStep(0);
+    view.start();
+
+    activeKeyHandler = function (e) {
+      var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        playing = false;
+        updatePlayBtn();
+        showStep(k + (e.key === "ArrowRight" ? 1 : -1));
+      }
+    };
+    window.addEventListener("keydown", activeKeyHandler);
+
+    activeCleanups.push(function () {
+      view.destroy();
+    });
+  }
+
+  function mountWhatIf(W, app) {
+    var ctl = app.querySelector("#wi-ctl");
+    var out = app.querySelector("#wi-out");
+    if (!ctl || !out) return;
+
+    var q = Object.assign({}, W.p0 || {});
+    var sliders = W.sliders || [];
+
+    ctl.innerHTML =
+      sliders
+        .map(function (s) {
+          return (
+            '<div class="wi-sl">' +
+            '<div class="wi-top">' +
+            "<label>" +
+            esc(s.ad) +
+            "</label>" +
+            '<span class="wi-v" id="wi-v-' +
+            esc(s.k) +
+            '"></span>' +
+            "</div>" +
+            '<input type="range" data-wk="' +
+            esc(s.k) +
+            '" min="' +
+            s.min +
+            '" max="' +
+            s.max +
+            '" step="' +
+            s.step +
+            '" value="' +
+            q[s.k] +
+            '">' +
+            "</div>"
+          );
+        })
+        .join("") +
+      '<button type="button" class="tus kucuk" id="wi-reset">Sorudaki Değerlere Dön</button>';
+
+    function draw() {
+      sliders.forEach(function (s) {
+        var vEl = ctl.querySelector("#wi-v-" + s.k);
+        if (vEl) {
+          vEl.textContent = fmtNum(q[s.k], 3) + (s.u ? " " + s.u : "");
+        }
+      });
+      var res = typeof W.solve === "function" ? W.solve(q) : null;
+      if (!res) return;
+      var metricsHtml = (res.metrics || [])
+        .map(function (m) {
+          return (
+            '<div class="wi-m ' +
+            (m.accent ? "accent" : "") +
+            '">' +
+            '<div class="wm-ad">' +
+            esc(m.ad) +
+            "</div>" +
+            '<div class="wm-val">' +
+            esc(m.val) +
+            "</div>" +
+            "</div>"
+          );
+        })
+        .join("");
+      out.innerHTML =
+        '<div class="wi-mets">' +
+        metricsHtml +
+        "</div>" +
+        (res.note ? '<div class="wi-note">' + res.note + "</div>" : "");
+    }
+
+    ctl.querySelectorAll("input[data-wk]").forEach(function (inp) {
+      inp.addEventListener("input", function () {
+        q[inp.dataset.wk] = Number(inp.value);
+        draw();
+      });
+    });
+
+    var resetBtn = ctl.querySelector("#wi-reset");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        Object.assign(q, W.p0 || {});
+        ctl.querySelectorAll("input[data-wk]").forEach(function (inp) {
+          inp.value = q[inp.dataset.wk];
+        });
+        draw();
+      });
+    }
+
+    draw();
   }
 
   // ── 5. ALIŞTIRMA (#/alistirma/<id>) ─────────────────────────────────────

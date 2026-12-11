@@ -3208,6 +3208,9 @@
 
   window.SIMS = {
     mount: mount,
+    register: function (id, fn) {
+      REGISTRY[id] = fn;
+    },
     list: function () {
       return Object.keys(REGISTRY);
     }
