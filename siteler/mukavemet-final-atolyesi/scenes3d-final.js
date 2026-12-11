@@ -793,7 +793,7 @@
 
           if (S.stg1 > 0.01) {
             O.push({ k: "ring", c: [x1, yAB - Rs, 0], r: 0.12, u: [0, 1, 0], v: [0, 0, 1], color: C.red, w: 2.4, alpha: S.stg1 });
-            O.push({ k: "arrow", a: [x1, yAB - Rs, 0.05], b: [x1, yAB - Rs, 0.85], color: C.red, w: 2.6, label: "T_CD = 2,5 · T_AB", lp: [x1, yAB - Rs + 0.3, 1.05], alpha: S.stg1 });
+            O.push({ k: "arrow", a: [x1, yAB - Rs, -0.05], b: [x1, yAB - Rs, -0.85], color: C.red, w: 2.6, label: "T_CD = 2,5 · T_AB", lp: [x1, yAB - Rs + 0.3, -1.05], alpha: S.stg1 });
           }
 
           if (S.stg2 > 0.01) {
@@ -1236,7 +1236,7 @@
           // Alt taban gerilme dağılımı halkası (16 ok: σ(θ) = -F/A - M·(r cos)/I)
           if (S.stress > 0.01) {
             var nF = S.pA + S.pB + S.pC + S.pD;
-            var dirX = wX, dirZ = wZ; // max basma yönü (A:+x, B:-z)
+            var dirX = wX, dirZ = -wZ; // max basma yönü (A:+x, B:-z)
             var mNorm = Math.hypot(dirX, dirZ);
             var ux = mNorm > 0 ? dirX / mNorm : 0;
             var uz = mNorm > 0 ? dirZ / mNorm : 0;

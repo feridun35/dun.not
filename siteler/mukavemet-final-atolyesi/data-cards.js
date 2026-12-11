@@ -151,7 +151,7 @@
       id: "c21",
       kat: "Burulma & Dişli",
       onemli: true,
-      q: "Dairesel şaft burkulurken kayma gerilmesi kesit boyunca nasıl dağılır?",
+      q: "Dairesel şaft burulurken kayma gerilmesi kesit boyunca nasıl dağılır?",
       a: "Merkezde (r = 0) τ = 0'dır; yarıçapla doğrusal artar ve en dış yüzeyde (r = c) maksimum τ_max = T·c / J değerine ulaşır."
     },
     {
@@ -352,7 +352,7 @@
   window.FORMULA_SHEET = [
     {
       baslik: "1. Gerilme Analizi & Mohr Çemberi",
-      alt: "Hafta 5–6 · İşaret kuralı: Çekme +, Basma −; Sağ yüz CW → üst (+)",
+      alt: "Hafta 5–6 · Çekme +, Basma − | Mohr: Sağ yüz CW → üst (+) | Analitik formül: +τ_xy CCW (sağ yüzde yukarı)",
       maddeler: [
         { ad: "Çember Merkezi & Yarıçap", formul: "σ_ort = (σ_x + σ_y)/2   |   R = √[((σ_x − σ_y)/2)² + τ_xy²]", not: "τ_max = R (düzlem içi)" },
         { ad: "Asal Gerilmeler & Açı", formul: "σ₁,₂ = σ_ort ± R   |   tan(2θ_p) = 2τ_xy / (σ_x − σ_y)", not: "Asal düzlemde τ = 0" },

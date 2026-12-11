@@ -312,41 +312,41 @@
         var pinBD_R = 0.11;
 
         // Sabit duvar bloğu (x = -2.85)
-        objs.wall = view.add(E3.box(0.42, 2.35, 1.85), { color: "#2A313A", pos: [-2.85, 0.2, 0] });
-        objs.wallPlate = view.add(E3.box(0.14, 1.55, 1.35), { color: "#434E5C", pos: [-2.58, 0.2, 0] });
+        objs.wall = view.add(E3.box(0.42, 2.35, 1.85), { color: "#2A313A", pos: [-2.85, 0.0, 0] });
+        objs.wallPlate = view.add(E3.box(0.14, 1.55, 1.35), { color: "#434E5C", pos: [-2.58, 0.0, 0] });
 
         // Clevis arka tabanı + 2 paralel kulak (z = -0.34 ve +0.34)
-        objs.clevisBase = view.add(E3.box(0.28, 0.85, 1.05), { color: "#58B9F5", pos: [-2.40, 0.2, 0] });
-        objs.earBack = view.add(E3.box(0.86, 0.66, 0.18), { color: "#4DA8E0", pos: [-2.02, 0.2, -0.34] });
-        objs.earFront = view.add(E3.box(0.86, 0.66, 0.18), { color: "#4DA8E0", pos: [-2.02, 0.2, 0.34] });
+        objs.clevisBase = view.add(E3.box(0.28, 0.85, 1.05), { color: "#58B9F5", pos: [-2.40, 0.0, 0] });
+        objs.earBack = view.add(E3.box(0.86, 0.66, 0.18), { color: "#4DA8E0", pos: [-2.02, 0.0, -0.34] });
+        objs.earFront = view.add(E3.box(0.86, 0.66, 0.18), { color: "#4DA8E0", pos: [-2.02, 0.0, 0.34] });
 
-        // ABC Kolu: A [-2.0, 0.2, 0], B [0.2, 0.2, 0], C [2.18, 0.2, 0]
-        // Çubuk boyu 4.55, pivot B [0.2, 0.2, 0] etrafında z-ekseninde eğilir
+        // ABC Kolu: A [-2.0, 0.0, 0], B [0.2, 0.0, 0], C [2.18, 0.0, 0]
+        // Çubuk boyu 4.55, pivot B [0.2, 0.0, 0] etrafında z-ekseninde eğilir
         var leverMesh = E3.shift(E3.box(4.55, 0.38, 0.44), -0.09, 0, 0);
-        objs.lever = view.add(leverMesh, { color: "#D9D2C5", pos: [0.09, 0.2, 0], piv: [0.11, 0, 0] });
+        objs.lever = view.add(leverMesh, { color: "#D9D2C5", pos: [0.09, 0.0, 0], piv: [0.11, 0, 0] });
 
-        // D tavan mesnet bloğu & BD paralel askı çubukları
-        objs.topMount = view.add(E3.box(1.15, 0.28, 1.15), { color: "#2A313A", pos: [0.2, 2.35, 0] });
-        objs.topEarBack = view.add(E3.box(0.55, 0.50, 0.16), { color: "#3D4754", pos: [0.2, 2.02, -0.34] });
-        objs.topEarFront = view.add(E3.box(0.55, 0.50, 0.16), { color: "#3D4754", pos: [0.2, 2.02, 0.34] });
-        objs.bdBack = view.add(E3.box(0.26, 2.08, 0.14), { color: "#3B8EC4", pos: [0.2, 1.10, -0.31] });
-        objs.bdFront = view.add(E3.box(0.26, 2.08, 0.14), { color: "#3B8EC4", pos: [0.2, 1.10, 0.31] });
+        // D zemin mesnet bloğu & B'yi alttan yukarı iten BD paralel basma çubukları (Son Ders P1)
+        objs.baseMount = view.add(E3.box(1.15, 0.28, 1.15), { color: "#2A313A", pos: [0.2, -2.15, 0] });
+        objs.baseEarBack = view.add(E3.box(0.55, 0.50, 0.16), { color: "#3D4754", pos: [0.2, -1.82, -0.34] });
+        objs.baseEarFront = view.add(E3.box(0.55, 0.50, 0.16), { color: "#3D4754", pos: [0.2, -1.82, 0.34] });
+        objs.bdBack = view.add(E3.box(0.26, 2.08, 0.14), { color: "#3B8EC4", pos: [0.2, -0.89, -0.31] });
+        objs.bdFront = view.add(E3.box(0.26, 2.08, 0.14), { color: "#3B8EC4", pos: [0.2, -0.89, 0.31] });
 
         // Pin B ve Pin D
-        objs.pinB = view.add(E3.cyl(pinBD_R, 0.94, 24, "z"), { color: "#5FE09E", pos: [0.2, 0.2, 0], bias: -0.05 });
-        objs.pinD = view.add(E3.cyl(pinBD_R, 0.94, 24, "z"), { color: "#5FE09E", pos: [0.2, 1.98, 0], bias: -0.05 });
+        objs.pinB = view.add(E3.cyl(pinBD_R, 0.94, 24, "z"), { color: "#5FE09E", pos: [0.2, 0.0, 0], bias: -0.05 });
+        objs.pinD = view.add(E3.cyl(pinBD_R, 0.94, 24, "z"), { color: "#5FE09E", pos: [0.2, -1.78, 0], bias: -0.05 });
 
         // Pin C (yük uygulama pimi)
-        objs.pinC = view.add(E3.cyl(0.09, 0.62, 20, "z"), { color: "#F6BE5C", pos: [2.18, 0.2, 0], bias: -0.05 });
+        objs.pinC = view.add(E3.cyl(0.09, 0.62, 20, "z"), { color: "#F6BE5C", pos: [2.18, 0.0, 0], bias: -0.05 });
 
         // Pin A: 3 parçalı (arka kulak içi, kol gözü içi, ön kulak içi) -> kesilince fiziksel kayma!
-        objs.pinABack = view.add(E3.cyl(pinR, 0.34, 26, "z"), { color: "#5FE09E", pos: [-2.0, 0.2, -0.38], bias: -0.06 });
-        objs.pinAMid = view.add(E3.cyl(pinR, 0.44, 26, "z"), { color: "#5FE09E", pos: [-2.0, 0.2, 0.0], bias: -0.08 });
-        objs.pinAFront = view.add(E3.cyl(pinR, 0.34, 26, "z"), { color: "#5FE09E", pos: [-2.0, 0.2, 0.38], bias: -0.06 });
+        objs.pinABack = view.add(E3.cyl(pinR, 0.34, 26, "z"), { color: "#5FE09E", pos: [-2.0, 0.0, -0.38], bias: -0.06 });
+        objs.pinAMid = view.add(E3.cyl(pinR, 0.44, 26, "z"), { color: "#5FE09E", pos: [-2.0, 0.0, 0.0], bias: -0.08 });
+        objs.pinAFront = view.add(E3.cyl(pinR, 0.34, 26, "z"), { color: "#5FE09E", pos: [-2.0, 0.0, 0.38], bias: -0.06 });
 
         // Parlayan kırmızı kesme düzlemi diskleri (z = -0.22 ve z = +0.22)
-        objs.shearDisk1 = view.add(E3.cyl(pinR * 1.48, 0.035, 24, "z"), { color: "#FF2D20", pos: [-2.0, 0.2, -0.22], alpha: 0.92, bias: -0.1 });
-        objs.shearDisk2 = view.add(E3.cyl(pinR * 1.48, 0.035, 24, "z"), { color: "#FF2D20", pos: [-2.0, 0.2, 0.22], alpha: 0.92, bias: -0.1 });
+        objs.shearDisk1 = view.add(E3.cyl(pinR * 1.48, 0.035, 24, "z"), { color: "#FF2D20", pos: [-2.0, 0.0, -0.22], alpha: 0.92, bias: -0.1 });
+        objs.shearDisk2 = view.add(E3.cyl(pinR * 1.48, 0.035, 24, "z"), { color: "#FF2D20", pos: [-2.0, 0.0, 0.22], alpha: 0.92, bias: -0.1 });
 
         builtKey = String(st.dA);
       }
@@ -354,7 +354,7 @@
       return create3DSimShell(container, {
         title: "3D Clevis, ABC Kolu & Tek/Çift Kesme Pim Simülatörü",
         hint: "Pimdeki 1 vs 2 kesme düzlemini 360° çevirip izle; τ > 33,3 MPa olunca pim fiziksel olarak kesilir",
-        cam: { yaw: -0.52, pitch: 0.26, dist: 8.6, t: [0.0, 0.6, 0] },
+        cam: { yaw: -0.52, pitch: 0.26, dist: 8.6, t: [0.0, -0.4, 0] },
         defaultMode: "double",
         modes: [
           { id: "double", label: "Çift Kesme (2 Alan · P1)" },
@@ -421,10 +421,10 @@
 
           // Kol B etrafında C ucu aşağı, A ucu yukarı esner/devrilir
           objs.lever.rot = [0, 0, tilt];
-          objs.lever.pos = [0.09, 0.2 + shearSlide * 0.45, 0];
+          objs.lever.pos = [0.09, shearSlide * 0.45, 0];
 
           // C pimi kol ucunu takip eder
-          var cY = 0.2 + shearSlide * 0.45 + 1.98 * Math.sin(tilt);
+          var cY = shearSlide * 0.45 + 1.98 * Math.sin(tilt);
           var cX = 0.2 + 1.98 * Math.cos(tilt);
           objs.pinC.pos = [cX, cY, 0];
 
@@ -434,24 +434,25 @@
           objs.pinAMid.color = pinCol;
           objs.pinAFront.color = pinCol;
 
-          objs.pinABack.pos = [-2.0, 0.2, -0.38];
-          objs.pinAMid.pos = [-2.0, 0.2 + shearSlide, 0];
-          objs.pinAFront.pos = [-2.0, isDouble ? 0.2 : 0.2 + shearSlide, 0.38];
+          objs.pinABack.pos = [-2.0, 0.0, -0.38];
+          objs.pinAMid.pos = [-2.0, shearSlide, 0];
+          objs.pinAFront.pos = [-2.0, isDouble ? 0.0 : shearSlide, 0.38];
           objs.pinAMid.glow = res.fail ? 0.3 + 0.4 * pulse : 0;
 
           // Kesme düzlemi diskleri
           objs.shearDisk1.visible = true;
-          objs.shearDisk1.pos = [-2.0, 0.2 + shearSlide * 0.5, -0.22];
+          objs.shearDisk1.pos = [-2.0, shearSlide * 0.5, -0.22];
           objs.shearDisk1.glow = res.fail ? 0.5 + 0.4 * pulse : 0.15;
 
           objs.shearDisk2.visible = isDouble;
-          objs.shearDisk2.pos = [-2.0, 0.2 + shearSlide * 0.5, 0.22];
+          objs.shearDisk2.pos = [-2.0, shearSlide * 0.5, 0.22];
           objs.shearDisk2.glow = res.fail ? 0.5 + 0.4 * pulse : 0.15;
 
           // Ekran üstü 3D teknik katman
           var ov = [];
-          // Duvar destek taraması
-          ov.push({ k: "hatch", a: [-3.06, -0.95, 0.92], b: [-3.06, 1.35, 0.92], n: [-0.24, -0.18, 0], color: "#8B95A1" });
+          // Duvar ve zemin destek taramaları
+          ov.push({ k: "hatch", a: [-3.06, -1.15, 0.92], b: [-3.06, 1.15, 0.92], n: [-0.24, -0.18, 0], color: "#8B95A1" });
+          ov.push({ k: "hatch", a: [-0.45, -2.29, 0.58], b: [0.85, -2.29, 0.58], n: [-0.18, -0.22, 0], color: "#8B95A1" });
 
           // C'de aşağı doğru P yük oku
           var flow = 0.08 * Math.sin(t * 4);
@@ -470,38 +471,38 @@
           // A'da aşağı doğru pim tepkisi F_A
           ov.push({
             k: "arrow",
-            a: [-2.0, 0.2 + shearSlide - 0.22, 0.58],
-            b: [-2.0, -0.82 + shearSlide, 0.58],
+            a: [-2.0, shearSlide - 0.22, 0.58],
+            b: [-2.0, -1.02 + shearSlide, 0.58],
             color: "#F6BE5C",
             w: 2.8,
             hs: 11,
             label: "F_A = " + fmt(res.FA, 2) + " kN",
-            lp: [-2.0, -1.04 + shearSlide, 0.58],
+            lp: [-2.0, -1.24 + shearSlide, 0.58],
             box: true
           });
 
-          // BD çubuğunda çekme kuvveti F_B
+          // BD basma çubuğunda B'yi YUKARI iten kuvvet F_B (basma!)
           ov.push({
             k: "arrow",
-            a: [0.2, 0.65, 0.54],
-            b: [0.2, 1.65, 0.54],
+            a: [0.2, -1.42, 0.54],
+            b: [0.2, -0.24, 0.54],
             color: "#58B9F5",
-            w: 2.6,
-            hs: 10,
-            label: "F_B = " + fmt(res.FB, 2) + " kN",
-            lp: [0.95, 1.35, 0.54],
+            w: 2.8,
+            hs: 11,
+            label: "F_B = " + fmt(res.FB, 2) + " kN (Basma ↑)",
+            lp: [1.18, -0.88, 0.54],
             box: true
           });
 
           // Ölçü çizgileri
-          ov.push({ k: "dim", a: [-2.0, -0.25, 0], b: [0.2, -0.25, 0], off: [0, -0.95, 0.4], t: "200 mm", color: "#9AA3AE" });
-          ov.push({ k: "dim", a: [0.2, -0.25, 0], b: [2.18, -0.25, 0], off: [0, -0.95, 0.4], t: "180 mm", color: "#9AA3AE" });
+          ov.push({ k: "dim", a: [-2.0, 0.24, 0], b: [0.2, 0.24, 0], off: [0, 0.92, 0], t: "200 mm", color: "#9AA3AE" });
+          ov.push({ k: "dim", a: [0.2, 0.24, 0], b: [2.18, 0.24, 0], off: [0, 0.92, 0], t: "180 mm", color: "#9AA3AE" });
 
           // Etiketler
-          ov.push({ k: "text", p: [-2.0, 0.92, 0], t: isDouble ? "A (2 Kesme Alanı)" : "A (1 Kesme Alanı!)", color: res.fail ? "#FF6B61" : "#5FE09E", size: 12, box: true });
-          ov.push({ k: "text", p: [0.2, -0.15, 0.45], t: "B", color: "#E8E2D5", size: 13, box: true });
+          ov.push({ k: "text", p: [-2.0, 0.72, 0], t: isDouble ? "A (2 Kesme Alanı)" : "A (1 Kesme Alanı!)", color: res.fail ? "#FF6B61" : "#5FE09E", size: 12, box: true });
+          ov.push({ k: "text", p: [0.2, 0.42, 0.45], t: "B", color: "#E8E2D5", size: 13, box: true });
           ov.push({ k: "text", p: [cX + 0.25, cY, 0], t: "C", color: "#E8E2D5", size: 13, box: true });
-          ov.push({ k: "text", p: [0.2, 2.05, 0.55], t: "D", color: "#E8E2D5", size: 12, box: true });
+          ov.push({ k: "text", p: [0.2, -1.78, 0.55], t: "D", color: "#E8E2D5", size: 12, box: true });
 
           view.ov = ov;
         }
@@ -525,8 +526,8 @@
         var Rvis = 0.44 + (st.D - 20) * 0.011;
         var rvis = Rvis * (res.dSafe / st.D);
         var isCut = st.mode === "cut";
-        var arc = isCut ? 1.65 * Math.PI : 2 * Math.PI;
-        var a0 = isCut ? 0.38 : 0;
+        var arc = isCut ? 1.48 * Math.PI : 2 * Math.PI;
+        var a0 = isCut ? 1.05 * Math.PI : 0;
 
         // Ankastre duvar
         objs.wall = view.add(E3.box(0.42, 2.5, 2.5), { color: "#2A313A", pos: [-2.35, 0, 0] });
@@ -613,26 +614,26 @@
           // Duvar taraması
           ov.push({ k: "hatch", a: [-2.56, -1.2, 1.2], b: [-2.56, 1.2, 1.2], n: [-0.22, -0.18, 0], color: "#8B95A1" });
 
-          // Orijinal düz referans çizgisi (kesikli)
-          var theta0 = 0.05;
+          // Orijinal düz referans çizgisi (kesikli, sağ el kuralı +x: +y -> +z)
+          var theta0 = 1.15 * Math.PI;
           ov.push({
             k: "line",
             p: [
-              [xStart, -Rvis * 1.02 * Math.cos(theta0), Rvis * 1.02 * Math.sin(theta0)],
-              [xEnd, -Rvis * 1.02 * Math.cos(theta0), Rvis * 1.02 * Math.sin(theta0)]
+              [xStart, Rvis * 1.02 * Math.cos(theta0), Rvis * 1.02 * Math.sin(theta0)],
+              [xEnd, Rvis * 1.02 * Math.cos(theta0), Rvis * 1.02 * Math.sin(theta0)]
             ],
             color: "#9AA3AE",
             w: 1.6,
             dash: [5, 4]
           });
 
-          // Animasyonlu 3D helis çizgi (kırmızı) + yardımcı gri helisler
+          // Animasyonlu 3D helis çizgi (kırmızı) + yardımcı sarı helis
           var helisPts = [];
           for (var i = 0; i <= 28; i++) {
             var u = i / 28;
             var x = xStart + u * (xEnd - xStart);
             var th = theta0 + u * twistRad;
-            helisPts.push([x, -Rvis * 1.03 * Math.cos(th), Rvis * 1.03 * Math.sin(th)]);
+            helisPts.push([x, Rvis * 1.03 * Math.cos(th), Rvis * 1.03 * Math.sin(th)]);
           }
           ov.push({ k: "line", p: helisPts, color: "#FF4D42", w: 3.0 });
 
@@ -642,27 +643,27 @@
             var u2 = j / 24;
             var x2 = xStart + u2 * (xEnd - xStart);
             var th2 = theta0 + Math.PI + u2 * twistRad;
-            helisPts2.push([x2, -Rvis * 1.03 * Math.cos(th2), Rvis * 1.03 * Math.sin(th2)]);
+            helisPts2.push([x2, Rvis * 1.03 * Math.cos(th2), Rvis * 1.03 * Math.sin(th2)]);
           }
           ov.push({ k: "line", p: helisPts2, color: "#F6BE5C", w: 1.8, alpha: 0.75 });
 
-          // Serbest uçtaki dönme açısı φ yarıçap çizgileri
+          // Serbest uçtaki dönme açısı φ yarıçap çizgileri (+x etrafında +y -> +z)
           ov.push({
             k: "line",
-            p: [[xEnd, 0, 0], [xEnd, -Rvis * Math.cos(theta0), Rvis * Math.sin(theta0)]],
+            p: [[xEnd, 0, 0], [xEnd, Rvis * Math.cos(theta0), Rvis * Math.sin(theta0)]],
             color: "#9AA3AE",
             w: 1.4,
             dash: [3, 3]
           });
           ov.push({
             k: "line",
-            p: [[xEnd, 0, 0], [xEnd, -Rvis * Math.cos(theta0 + twistRad), Rvis * Math.sin(theta0 + twistRad)]],
+            p: [[xEnd, 0, 0], [xEnd, Rvis * Math.cos(theta0 + twistRad), Rvis * Math.sin(theta0 + twistRad)]],
             color: "#5FE09E",
             w: 2.8
           });
           ov.push({
             k: "text",
-            p: [xEnd + 0.05, -Rvis * 0.65 * Math.cos(theta0 + twistRad * 0.5), Rvis * 0.65 * Math.sin(theta0 + twistRad * 0.5) + 0.2],
+            p: [xEnd + 0.05, Rvis * 0.65 * Math.cos(theta0 + twistRad * 0.5), Rvis * 0.65 * Math.sin(theta0 + twistRad * 0.5) + 0.2],
             t: "φ=" + fmt(res.phiDeg, 2) + "°",
             color: "#5FE09E",
             size: 12,
@@ -690,12 +691,12 @@
             ov.push({ k: "ring", c: [fx, 0, 0], u: [0, 1, 0], v: [0, 0, 1], r: rfront, color: "#6BC1F5", w: 1.8 });
           }
 
-          // 4 radyal yönde doğrusal τ(r) kayma okları (merkezde 0, dış kenarda max!)
+          // 4 radyal yönde doğrusal τ(r) kayma okları (+x sağ el kuralı: +y -> +z)
           var dirs = [
-            { ry: 1, rz: 0, ty: 0, tz: -1 },
-            { ry: -1, rz: 0, ty: 0, tz: 1 },
-            { ry: 0, rz: 1, ty: 1, tz: 0 },
-            { ry: 0, rz: -1, ty: -1, tz: 0 }
+            { ry: 1, rz: 0, ty: 0, tz: 1 },
+            { ry: -1, rz: 0, ty: 0, tz: -1 },
+            { ry: 0, rz: 1, ty: -1, tz: 0 },
+            { ry: 0, rz: -1, ty: 1, tz: 0 }
           ];
           dirs.forEach(function (d, di) {
             for (var step = 1; step <= 3; step++) {
@@ -756,8 +757,8 @@
           // İçteki çelik çekirdek (E3.cyl, mavi-çelik)
           objs.core = view.add(E3.cyl(r_c, 3.85, 30, "x"), { color: "#58B9F5", pos: [-0.12, 0, 0], bias: 0.05 });
 
-          // Dıştaki kesilmiş alüminyum ceket (E3.tube, arc = 1.4*PI pencere!)
-          objs.jacket = view.add(E3.tube(R_al, r_c + 0.015, 3.85, 32, "x", 0.45, 1.4 * Math.PI), {
+          // Dıştaki kesilmiş alüminyum ceket (ön-üst kameraya açık pencere: a0=1.05π, arc=1.45π)
+          objs.jacket = view.add(E3.tube(R_al, r_c + 0.015, 3.85, 32, "x", 1.05 * Math.PI, 1.45 * Math.PI), {
             color: "#D9A952",
             pos: [-0.12, 0, 0],
             two: true
@@ -770,7 +771,7 @@
 
           objs.seg1 = view.add(E3.cyl(r1, 1.9, 28, "x"), { color: "#7DB9DF", pos: [-1.15, 0, 0] });
           objs.coupling = view.add(E3.cyl(0.74, 0.16, 28, "x"), { color: "#434E5C", pos: [-0.15, 0, 0] });
-          objs.seg2 = view.add(E3.tube(R2, r2, 1.9, 30, "x", 0.42, 1.45 * Math.PI), {
+          objs.seg2 = view.add(E3.tube(R2, r2, 1.9, 30, "x", 1.05 * Math.PI, 1.45 * Math.PI), {
             color: "#E3B254",
             pos: [0.85, 0, 0],
             two: true
@@ -874,27 +875,28 @@
             var twist = clamp(deg2rad(res.phi) * 8.5, 0.18, 1.55) * osc;
             var x0 = -2.02, x1 = 1.80;
 
-            // Senkronize mavi (çekirdek) ve kırmızı (alüminyum ceket) 3D helis çizgiler
+            // Senkronize mavi (çekirdek) ve kırmızı (alüminyum ceket) 3D helis çizgiler (+x sağ el kuralı)
             var ptsCore = [], ptsJacket = [];
             for (var i = 0; i <= 26; i++) {
               var u = i / 26;
               var x = x0 + u * (x1 - x0);
-              var th = 0.12 + u * twist;
-              ptsCore.push([x, -(r_c + 0.025) * Math.cos(th), (r_c + 0.025) * Math.sin(th)]);
-              ptsJacket.push([x, -(R_al + 0.025) * Math.cos(th), (R_al + 0.025) * Math.sin(th)]);
+              var thC = 0.78 * Math.PI + u * twist;
+              var thJ = 1.12 * Math.PI + u * twist;
+              ptsCore.push([x, (r_c + 0.025) * Math.cos(thC), (r_c + 0.025) * Math.sin(thC)]);
+              ptsJacket.push([x, (R_al + 0.025) * Math.cos(thJ), (R_al + 0.025) * Math.sin(thJ)]);
             }
             ov.push({ k: "line", p: ptsCore, color: "#58B9F5", w: 3.0 });
             ov.push({ k: "line", p: ptsJacket, color: "#FF4D42", w: 3.0 });
 
-            // Ön yüzde gerilme sıçrama vektörleri (r boyunca)
+            // Ön yüzde gerilme sıçrama vektörleri (+z yönünde, sağ el kuralıyla uyumlu)
             var scaleV = 0.55 / Math.max(res.tauC, res.tauA, 30);
             var lenC = clamp(res.tauC * scaleV, 0.1, 0.75);
             var lenAi = clamp(res.tauA_inner * scaleV, 0.06, 0.75);
             var lenAo = clamp(res.tauA * scaleV, 0.08, 0.75);
-            ov.push({ k: "arrow", a: [x1 + 0.04, r_c, 0], b: [x1 + 0.04, r_c, -lenC], color: "#58B9F5", w: 2.8, hs: 9 });
-            ov.push({ k: "arrow", a: [x1 + 0.04, r_c + 0.03, 0], b: [x1 + 0.04, r_c + 0.03, -lenAi], color: "#F6BE5C", w: 2.2, hs: 7 });
-            ov.push({ k: "arrow", a: [x1 + 0.04, R_al, 0], b: [x1 + 0.04, R_al, -lenAo], color: "#FF4D42", w: 2.8, hs: 9 });
-            ov.push({ k: "line", p: [[x1 + 0.04, 0, 0], [x1 + 0.04, r_c, -lenC], [x1 + 0.04, r_c + 0.03, -lenAi], [x1 + 0.04, R_al, -lenAo]], color: "#5FE09E", w: 1.6, dash: [4, 3] });
+            ov.push({ k: "arrow", a: [x1 + 0.04, r_c, 0], b: [x1 + 0.04, r_c, lenC], color: "#58B9F5", w: 2.8, hs: 9 });
+            ov.push({ k: "arrow", a: [x1 + 0.04, r_c + 0.03, 0], b: [x1 + 0.04, r_c + 0.03, lenAi], color: "#F6BE5C", w: 2.2, hs: 7 });
+            ov.push({ k: "arrow", a: [x1 + 0.04, R_al, 0], b: [x1 + 0.04, R_al, lenAo], color: "#FF4D42", w: 2.8, hs: 9 });
+            ov.push({ k: "line", p: [[x1 + 0.04, 0, 0], [x1 + 0.04, r_c, lenC], [x1 + 0.04, r_c + 0.03, lenAi], [x1 + 0.04, R_al, lenAo]], color: "#5FE09E", w: 1.6, dash: [4, 3] });
 
             pushTorqueArc(ov, [x1 + 0.18, 0, 0], R_al + 0.28, "x", 1, "#FF4D42", "T = " + fmt(st.T, 2) + " kN·m", [x1 + 0.18, R_al + 0.65, 0]);
             ov.push({ k: "text", p: [-1.9, 1.35, 0], t: "B (Ankastre)", color: "#9AA3AE", size: 12, box: true });
@@ -945,6 +947,9 @@
       function buildMeshes(view, st) {
         view.clear();
         var rCD = 0.11 + (st.dCD - 16) * 0.008;
+        var Rs = 0.50;
+        var Rb = 1.25; // tam 2,50:1 oranı (30 / 12 = 2,5)
+        var yCD = 0.95 - (Rs + Rb); // -0.80
 
         // Motor A (sol üst) ve Makine F (sağ üst)
         objs.motor = view.add(E3.box(0.85, 0.88, 0.88), { color: "#2D4A3E", pos: [-2.85, 0.95, 0] });
@@ -952,19 +957,19 @@
 
         // 3 Şaft
         objs.shAB = view.add(E3.cyl(0.11, 1.55, 22, "x"), { color: "#9AA6B2", pos: [-1.70, 0.95, 0] });
-        objs.shCD = view.add(E3.cyl(rCD, 2.25, 24, "x"), { color: "#F6BE5C", pos: [0.0, -0.82, 0] });
+        objs.shCD = view.add(E3.cyl(rCD, 2.25, 24, "x"), { color: "#F6BE5C", pos: [0.0, yCD, 0] });
         objs.shEF = view.add(E3.cyl(0.18, 1.55, 24, "x"), { color: "#58B9F5", pos: [1.70, 0.95, 0] });
 
         // Yatak blokları
         objs.brg1 = view.add(E3.box(0.20, 0.45, 0.45), { color: "#363E47", pos: [-1.85, 0.95, 0] });
         objs.brg2 = view.add(E3.box(0.20, 0.45, 0.45), { color: "#363E47", pos: [1.85, 0.95, 0] });
-        objs.brg3 = view.add(E3.box(0.20, 0.48, 0.48), { color: "#363E47", pos: [0.0, -0.82, 0] });
+        objs.brg3 = view.add(E3.box(0.20, 0.48, 0.48), { color: "#363E47", pos: [0.0, yCD, 0] });
 
-        // 4 adet 3D ekstrüde dişli (E3.gear) B(60) <-> C(150) ve D(60) <-> E(150)
-        objs.gearB = view.add(E3.gear(0.50, 12, 0.26, "x"), { color: "#5FE09E", pos: [-0.95, 0.95, 0], bias: -0.04 });
-        objs.gearC = view.add(E3.gear(1.24, 24, 0.26, "x"), { color: "#F6BE5C", pos: [-0.95, -0.82, 0], bias: -0.04 });
-        objs.gearD = view.add(E3.gear(0.50, 12, 0.26, "x"), { color: "#F6BE5C", pos: [0.95, -0.82, 0], bias: -0.04 });
-        objs.gearE = view.add(E3.gear(1.24, 24, 0.26, "x"), { color: "#58B9F5", pos: [0.95, 0.95, 0], bias: -0.04 });
+        // 4 adet 3D ekstrüde dişli (E3.gear) B(12 diş) <-> C(30 diş) ve D(12 diş) <-> E(30 diş)
+        objs.gearB = view.add(E3.gear(Rs, 12, 0.26, "x"), { color: "#5FE09E", pos: [-0.95, 0.95, 0], bias: -0.04 });
+        objs.gearC = view.add(E3.gear(Rb, 30, 0.26, "x"), { color: "#F6BE5C", pos: [-0.95, yCD, 0], bias: -0.04 });
+        objs.gearD = view.add(E3.gear(Rs, 12, 0.26, "x"), { color: "#F6BE5C", pos: [0.95, yCD, 0], bias: -0.04 });
+        objs.gearE = view.add(E3.gear(Rb, 30, 0.26, "x"), { color: "#58B9F5", pos: [0.95, 0.95, 0], bias: -0.04 });
 
         builtKey = String(st.dCD);
       }
@@ -1025,17 +1030,15 @@
         onFrame: function (view, st, res, dt, t) {
           var speed = (st.f / 24) * 3.0;
           var aB = t * speed;
-          var aC = -aB / 2.5 + Math.PI / 24;
-          var aD = aC;
-          var aE = -aD / 2.5 + Math.PI / 24;
+          var aCD = -aB / 2.5;
 
           objs.gearB.rot = [aB, 0, 0];
           objs.shAB.rot = [aB, 0, 0];
-          objs.gearC.rot = [aC, 0, 0];
-          objs.shCD.rot = [aC, 0, 0];
-          objs.gearD.rot = [aD, 0, 0];
-          objs.gearE.rot = [aE, 0, 0];
-          objs.shEF.rot = [aE, 0, 0];
+          objs.gearC.rot = [aCD + Math.PI / 30, 0, 0];
+          objs.shCD.rot = [aCD, 0, 0];
+          objs.gearD.rot = [aCD, 0, 0];
+          objs.gearE.rot = [-aCD / 2.5 + Math.PI / 30, 0, 0];
+          objs.shEF.rot = [-aCD / 2.5 + Math.PI / 30, 0, 0];
 
           var pulse = E3.loop(t, 6.5);
           if (res.failCD) {
@@ -1055,7 +1058,7 @@
           ov.push({ k: "text", p: [2.85, 1.75, 0], t: "Makine F", color: "#58B9F5", size: 11, box: true });
 
           ov.push({ k: "text", p: [-1.75, 1.48, 0.35], t: "AB: " + fmt(res.TAB, 1) + " N·m\nτ=" + fmt(res.tauAB, 1) + " MPa", color: res.tauAB > TAU_ALLOW ? "#FF6B61" : "#E8E2D5", size: 11, box: true });
-          ov.push({ k: "text", p: [0.0, -1.58, 0.45], t: "CD (Darboğaz): " + fmt(res.TCD, 1) + " N·m\nτ=" + fmt(res.tauCD, 1) + " / 75 MPa", color: res.failCD ? "#FF4D42" : "#F6BE5C", size: 12, box: true });
+          ov.push({ k: "text", p: [0.0, -1.56, 0.45], t: "CD (Darboğaz): " + fmt(res.TCD, 1) + " N·m\nτ=" + fmt(res.tauCD, 1) + " / 75 MPa", color: res.failCD ? "#FF4D42" : "#F6BE5C", size: 12, box: true });
           ov.push({ k: "text", p: [1.75, 1.48, 0.35], t: "EF: " + fmt(res.TEF, 0) + " N·m\nτ=" + fmt(res.tauEF, 1) + " MPa", color: res.tauEF > TAU_ALLOW ? "#FF6B61" : "#6BC1F5", size: 11, box: true });
 
           ov.push({ k: "text", p: [-0.95, 0.10, 0.6], t: "B(60) ↔ C(150)\ni₁ = 2,5", color: "#C5CBD3", size: 10, box: true });

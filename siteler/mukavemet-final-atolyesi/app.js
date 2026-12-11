@@ -2335,7 +2335,7 @@
         '</div><div class="cm-val">' +
         (WExtra !== null ? fmtNum(W, 1) + " / " + fmtNum(WExtra, 1) : fmtNum(W, 1)) +
         '</div><div class="cm-birim">mm³ (' +
-        fmtNum(W / 1e3, 2) +
+        (WExtra !== null ? fmtNum(W / 1e3, 2) + " / " + fmtNum(WExtra / 1e3, 2) : fmtNum(W / 1e3, 2)) +
         " ×10³)</div></div>" +
         '<div class="calc-metrik"><div class="cm-ad">Polar (J)</div><div class="cm-val">' +
         (J !== null ? fmtNum(J, 1) : "—") +

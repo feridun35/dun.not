@@ -601,18 +601,23 @@
         var bx = 262, by = 148;
         var cx = 424, cy = 148;
 
-        // Vertical link BD holding B upward/downward
+        // Vertical link BD standing BELOW B (compression, matching Son Ders P1)
         ctx.save();
         ctx.strokeStyle = C.blue;
         ctx.lineWidth = 6;
         ctx.beginPath();
-        ctx.moveTo(bx, 68);
-        ctx.lineTo(bx, by);
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx, 236);
         ctx.stroke();
-        drawSupportTriangle(ctx, bx, 68, false, C.green);
+        drawSupportTriangle(ctx, bx, 236, false, C.green);
+        drawPin(ctx, bx, 236, 5, C.green);
+        drawArrow(ctx, bx - 16, 224, bx - 16, by + 16, C.blue, 2.2, 7);
         ctx.fillStyle = C.blue;
         ctx.font = "600 10.5px " + FONT_MONO;
-        ctx.fillText("BD Çubuğu (F_B=" + fmt(res.FB, 2) + " kN)", bx + 12, 92);
+        ctx.fillText("BD Basma (F_B=" + fmt(res.FB, 2) + " kN ↑)", bx + 12, 198);
+        ctx.fillStyle = C.ivory;
+        ctx.font = "700 11px " + FONT_MONO;
+        ctx.fillText("D", bx + 16, 244);
         ctx.restore();
 
         // A wall clevis
@@ -662,8 +667,8 @@
         drawBadge(ctx, ax + 14, ay + 78, "F_A = " + fmt(res.FA, 2) + " kN ↓", C.amber);
 
         // Dimensions
-        drawDim(ctx, ax, 258, bx, 258, "200 mm", C.muted);
-        drawDim(ctx, bx, 258, cx, 258, "180 mm", C.muted);
+        drawDim(ctx, ax, 278, bx, 278, "200 mm", C.muted);
+        drawDim(ctx, bx, 278, cx, 278, "180 mm", C.muted);
 
         ctx.fillStyle = C.ivory;
         ctx.font = "700 11px " + FONT_MONO;
@@ -745,12 +750,12 @@
       sliders: [
         { id: "sx", label: "σ_x (MPa)", min: -100, max: 140, step: 5, def: 80, format: function (v) { return fmt(v, 0) + " MPa"; } },
         { id: "sy", label: "σ_y (MPa)", min: -100, max: 100, step: 5, def: 20, format: function (v) { return fmt(v, 0) + " MPa"; } },
-        { id: "txy", label: "τ_xy (MPa)", min: -80, max: 80, step: 5, def: 40, format: function (v) { return fmt(v, 0) + " MPa"; } },
+        { id: "txy", label: "τ_xy (MPa)", min: -80, max: 80, step: 5, def: -40, format: function (v) { return fmt(v, 0) + " MPa"; } },
         { id: "theta", label: "Kesit Açısı θ (°)", min: 0, max: 180, step: 1, def: 30, format: function (v) { return fmt(v, 0) + "°"; } }
       ],
       presets: [
         { label: "Hoca GA1 (100, 0, 0)", values: { sx: 100, sy: 0, txy: 0, theta: 30 } },
-        { label: "Hoca GA2 (80, 20, τ=40)", values: { sx: 80, sy: 20, txy: 40, theta: 30 } },
+        { label: "Hoca GA2 (80, 20, τ=40)", values: { sx: 80, sy: 20, txy: -40, theta: 30 } },
         { label: "Hoca GA4 (100, -50, τ=75)", values: { sx: 100, sy: -50, txy: 75, theta: 30 } },
         { label: "Saf Kayma (+60, -60)", values: { sx: 60, sy: -60, txy: 0, theta: 45 } }
       ],
@@ -1128,10 +1133,10 @@
               }
             }
             var ls = clamp(res.R * 0.35, 14, 34);
-            drawArrow(ctx, b + 8, ls * 0.6, b + 8, -ls * 0.6, C.amber, 2.6, 7);
-            drawArrow(ctx, -b - 8, -ls * 0.6, -b - 8, ls * 0.6, C.amber, 2.6, 7);
-            drawArrow(ctx, ls * 0.6, -b - 8, -ls * 0.6, -b - 8, C.amber, 2.6, 7);
-            drawArrow(ctx, -ls * 0.6, b + 8, ls * 0.6, b + 8, C.amber, 2.6, 7);
+            drawArrow(ctx, b + 8, -ls * 0.6, b + 8, ls * 0.6, C.amber, 2.6, 7);
+            drawArrow(ctx, -b - 8, ls * 0.6, -b - 8, -ls * 0.6, C.amber, 2.6, 7);
+            drawArrow(ctx, -ls * 0.6, -b - 8, ls * 0.6, -b - 8, C.amber, 2.6, 7);
+            drawArrow(ctx, ls * 0.6, b + 8, -ls * 0.6, b + 8, C.amber, 2.6, 7);
           }
           ctx.restore();
           drawBadge(ctx, cx, H - 38, st.mode === "principal" ? "τ = 0 (SAF ASAL)" : "τ_max = ±" + fmt(res.R, 1) + " MPa", st.mode === "principal" ? C.green : C.amber);
@@ -1862,7 +1867,7 @@
   REGISTRY["sim-burulma-kompozit"] = function (container) {
     var D_OUT = 72;
     var G_AL = 27; // GPa
-    var L_MM = 1500;
+    var L_MM = 2500;
     return createSimShell(container, {
       title: "Hiperstatik Kompozit (P8) & Seri Şaft (P7) Laboratuvarı",
       hint: "Paralelde sert malzeme daha büyük tork kapar; ara yüzeyde τ(r) aniden sıçrar!",
@@ -2146,15 +2151,16 @@
 
         var speed = (st.f / 24) * 3.2;
         var aB = t * speed;
-        var aC = -aB / 2.5 + 0.14;
-        var aD = aC;
-        var aE = -aD / 2.5 + 0.14;
+        var aCD = -aB / 2.5;
+        var aC = aCD + Math.PI / 30;
+        var aD = aCD;
+        var aE = -aD / 2.5 + Math.PI / 30;
 
-        // Horizontal shafts & gears
-        var gBx = 165, gCy = 132;
-        var gCx = 255, gDy = 132;
-        var gDx = 395;
-        var gEx = 485;
+        // Horizontal shafts & gears (r = 26, R = 65 -> spacing = 91 px)
+        var gBx = 160, gCy = 132;
+        var gCx = gBx + 91, gDy = 132;
+        var gDx = 400;
+        var gEx = gDx + 91;
 
         // Shaft AB
         ctx.fillStyle = C.muted;
@@ -2167,14 +2173,14 @@
 
         // Shaft EF
         ctx.fillStyle = C.blue;
-        ctx.fillRect(gEx, gCy - 10, 190, 20);
+        ctx.fillRect(gEx, gCy - 10, 184, 20);
         drawBadge(ctx, 682, gCy - 26, "Makine F", C.blue);
 
         // Draw 4 gears with true relative rotation
         drawGear(gBx, gCy, 26, 12, aB, C.green, "B (r=60)");
-        drawGear(gCx, gCy, 54, 24, aC, C.amber, "C (r=150)");
+        drawGear(gCx, gCy, 65, 30, aC, C.amber, "C (r=150)");
         drawGear(gDx, gCy, 26, 12, aD, res.failCD ? C.red : C.amber, "D (r=60)");
-        drawGear(gEx, gCy, 54, 24, aE, C.blue, "E (r=150)");
+        drawGear(gEx, gCy, 65, 30, aE, C.blue, "E (r=150)");
 
         // Stress bars under each shaft
         function drawStressBar(x, y, w, title, tau) {
@@ -2472,7 +2478,7 @@
           ctx.beginPath();
           for (var u = -1; u <= 1.001; u += 0.05) {
             var px = cx + u * (span / 2);
-            var py = yMid + frac * halfH - bend * (1 - u * u);
+            var py = yMid + frac * halfH + bend * (1 - u * u);
             if (u === -1) ctx.moveTo(px, py); else ctx.lineTo(px, py);
           }
           ctx.stroke();
@@ -2482,12 +2488,12 @@
         // Plane cross-section ribs staying perpendicular
         for (var u2 = -0.8; u2 <= 0.81; u2 += 0.4) {
           var px2 = cx + u2 * (span / 2);
-          var slope = (2 * bend * u2) / (span / 2);
+          var slope = -(2 * bend * u2) / (span / 2);
           var nx = -slope;
           var ny = 1;
           var nl = Math.hypot(nx, ny);
           nx /= nl; ny /= nl;
-          var pyMid = yMid - bend * (1 - u2 * u2);
+          var pyMid = yMid + bend * (1 - u2 * u2);
           ctx.strokeStyle = C.ivory;
           ctx.lineWidth = 1.4;
           ctx.beginPath();
@@ -2967,7 +2973,7 @@
         // Right: Top-down 2D heatmap & Neutral axis
         drawPanel(ctx, 372, 14, 374, H - 28, "ÜSTTEN KESİT GERİLME HARİTASI & TARAFSIZ EKSEN");
         var hx = 559, hy = 166, hr = 88;
-        var ang = Math.atan2(-res.sumZ, res.sumX); // direction of max compression
+        var ang = Math.atan2(res.sumZ, res.sumX); // direction of max compression
         var ux = Math.cos(ang), uy = Math.sin(ang);
 
         // Render ring/strip heatmap cleanly inside circle

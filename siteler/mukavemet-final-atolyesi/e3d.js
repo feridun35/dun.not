@@ -98,7 +98,7 @@ const E3 = (() => {
       [-hw, hh - tf], [-htw, hh - tf], [-htw, -hh + tf], [-hw, -hh + tf]
     ];
     const m = extrude(pts, L);
-    return { v: m.v.map(q => [q[2], q[1], q[0]]), f: m.f };
+    return { v: m.v.map(q => [q[2], q[1], -q[0]]), f: m.f };
   }
   function mixHex(a, b, t) {
     t = Math.max(0, Math.min(1, t));

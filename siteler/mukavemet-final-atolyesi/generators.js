@@ -36,7 +36,7 @@
 
   function parseUserNumber(raw) {
     if (raw === null || raw === undefined) return NaN;
-    var s = String(raw).trim().replace(/\s+/g, "");
+    var s = String(raw).trim().replace(/[\u2212\u2013]/g, "-").replace(/\s+/g, "");
     if (!s) return NaN;
     var hasComma = s.indexOf(",") !== -1;
     var hasDot = s.indexOf(".") !== -1;
@@ -409,8 +409,8 @@
           ],
           cozum: [
             "Adım 1 (Birim): E = " + E + " GPa = " + Empa + " MPa.",
-            "Adım 2 (Birim Şekil Değiştirmeler): ε_x = (" + sx + " − " + fmt(nu, 2) + "·" + sz + ") / " + Empa + " = " + (ex * 1e6).toFixed(1) + "×10⁻⁶; " +
-              "ε_z = (" + sz + " − " + fmt(nu, 2) + "·" + sx + ") / " + Empa + " = " + (ez * 1e6).toFixed(1) + "×10⁻⁶.",
+            "Adım 2 (Birim Şekil Değiştirmeler): ε_x = (" + sx + " − " + fmt(nu, 2) + "·" + sz + ") / " + Empa + " = " + (ex * 1e6).toFixed(1).replace(".", ",") + "×10⁻⁶; " +
+              "ε_z = (" + sz + " − " + fmt(nu, 2) + "·" + sx + ") / " + Empa + " = " + (ez * 1e6).toFixed(1).replace(".", ",") + "×10⁻⁶.",
             "Adım 3 (Kenar Uzamaları): δ_AB = a·ε_x = " + a + "·ε_x = " + fmt(dAB, 4) + " mm; " +
               "δ_BC = b·ε_z = " + b + "·ε_z = " + fmt(dBC, 4) + " mm.",
             "Sonuç (Köşegen): L_AC = √(" + a + "² + " + b + "²) = " + fmt(Lac, 2) + " mm → " +
@@ -509,7 +509,7 @@
           ],
           cozum: [
             "Adım 1 (Kayma Modülü): G = E / [2(1 + ν)] = " + Empa + " / [2·(1 + " + fmt(nu, 2) + ")] = " + fmt(G, 1) + " MPa.",
-            "Adım 2 (Kayma Açısı): γ = δ / L = " + fmt(delta, 2) + " / " + L + " = " + (delta / L).toExponential(3) + " rad.",
+            "Adım 2 (Kayma Açısı): γ = δ / L = " + fmt(delta, 2) + " / " + L + " = " + (delta / L).toExponential(3).replace(".", ",") + " rad.",
             "Adım 3 (Denge): τ = V / (a·h) = G·γ ⇒ h = (V · L) / (G · a · δ).",
             "Sonuç: h = (" + Vn + " · " + L + ") / (" + fmt(G, 1) + " · " + a + " · " + fmt(delta, 2) + ") = " + fmt(h, 2) + " mm."
           ]
@@ -740,7 +740,7 @@
           cozum: [
             "Adım 1 (Polar Ataletler): J₁ = (π/32)·" + d1 + "⁴ = " + fmt(J1 / 1e6, 3) + "×10⁶ mm⁴; " +
               "J₂ = (π/32)·(" + D2 + "⁴ − " + d1 + "⁴) = " + fmt(J2 / 1e6, 3) + "×10⁶ mm⁴.",
-            "Adım 2 (Toplam Rijitlik): Σ(G·J) = 77000·J₁ + 27000·J₂ = " + (GJtot / 1e9).toFixed(2) + "×10⁹ N·mm².",
+            "Adım 2 (Toplam Rijitlik): Σ(G·J) = 77000·J₁ + 27000·J₂ = " + (GJtot / 1e9).toFixed(2).replace(".", ",") + "×10⁹ N·mm².",
             "Adım 3 (Paylaşım ve Gerilmeler): T₁ = " + fmt(T1 / 1e6, 3) + " kN·m ⇒ τ_çelik = T₁·(d₁/2)/J₁ = " + fmt(tauSteel, 2) + " MPa; " +
               "T₂ = " + fmt(T2 / 1e6, 3) + " kN·m ⇒ τ_al = T₂·(D₂/2)/J₂ = " + fmt(tauAl, 2) + " MPa.",
             "Sonuç (Açı): φ = T·L / Σ(G·J) = " + fmt(phiRad, 5) + " rad = " + fmt(phiDeg, 2) + "°."
@@ -1341,7 +1341,7 @@
           cozumArr = [
             "Adım 1 (Kesit Özellikleri): a = " + a + " mm yarıçap olduğundan A = π·a² = " + fmt(A, 1) + " mm², I = π·a⁴/4 = " + fmt(I / 1e6, 3) + "×10⁶ mm⁴.",
             "Adım 2 (Eksenel Gerilme): σ_eksenel = −F/A = −" + Fn + " / " + fmt(A, 1) + " = −" + fmt(sAxialMag, 2) + " MPa.",
-            "Adım 3 (Eğilme Momenti ve Gerilmesi): M = F·e = " + Fn + "·" + e + " = " + (M / 1e6).toFixed(2) + "×10⁶ N·mm ⇒ σ_eğilme = M·a/I = " + fmt(sBend, 2) + " MPa.",
+            "Adım 3 (Eğilme Momenti ve Gerilmesi): M = F·e = " + Fn + "·" + e + " = " + (M / 1e6).toFixed(2).replace(".", ",") + "×10⁶ N·mm ⇒ σ_eğilme = M·a/I = " + fmt(sBend, 2) + " MPa.",
             "Sonuç: σ_max,basma = −" + fmt(sAxialMag, 2) + " − " + fmt(sBend, 2) + " = −" + fmt(sMaxMag, 2) + " MPa ⇒ |σ_max,basma| = " + fmt(sMaxMag, 2) + " MPa."
           ];
         } else {

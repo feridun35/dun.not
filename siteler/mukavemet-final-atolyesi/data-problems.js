@@ -634,7 +634,7 @@
   <circle cx="469" cy="107" r="4" fill="#5FE09E"/>
   <line x1="400" y1="115" x2="469" y2="107" stroke="#5FE09E" stroke-width="1.8"/>
   <text x="448" y="176" fill="#FF5C52" font-size="11" font-family="monospace">a(80, +40)</text>
-  <text x="466" y="96" fill="#5FE09E" font-size="11" font-family="monospace">C(99,6; -5,8)</text>
+  <text x="466" y="96" fill="#5FE09E" font-size="11" font-family="monospace">C(99,6; -6,0)</text>
   <text x="385" y="132" fill="#E8E2D5" font-size="11" font-family="monospace">M=50</text>
   <text x="475" y="130" fill="#F6BE5C" font-size="11" font-family="monospace">σmax=100</text>
   <text x="302" y="130" fill="#F6BE5C" font-size="11" font-family="monospace">0</text>
@@ -660,10 +660,10 @@
         },
         {
           soru: "4. (c) Taralı C düzlemindeki σ<sub>c</sub> ve τ<sub>c</sub> değerleri nedir?",
-          cevap: "C düzlemi a noktasından <code>2θ = 60°</code> ötededir; asal eksenden farkı <code>β = 60° − 53,13° = 6,87°</code>:<br><code>σ<sub>c</sub> = 50 + 50 · cos(6,87°) = 99,6 MPa</code><br><code>τ<sub>c</sub> = −50 · sin(6,87°) = −5,78 MPa</code> (slayt Mohr çiziminde 7° yuvarlamasıyla <code>−6 MPa</code> yazılmıştır)."
+          cevap: "C düzlemi a noktasından <code>2θ = 60°</code> ötededir; asal eksenden farkı <code>β = 60° − 53,13° = 6,87°</code>:<br><code>σ<sub>c</sub> = 50 + 50 · cos(6,87°) = 99,6 MPa</code><br><code>τ<sub>c</sub> = −50 · sin(6,87°) = −5,98 MPa</code> (slayt Mohr çiziminde 7° yuvarlamasıyla <code>−6 MPa</code> yazılmıştır)."
         }
       ],
-      sonuc: "σ<sub>max</sub> = 100 MPa, σ<sub>min</sub> = 0, τ<sub>max</sub> = ±50 MPa &nbsp;|&nbsp; α = 26,57° &nbsp;|&nbsp; σ<sub>c</sub> = 99,6 MPa, τ<sub>c</sub> = −5,78 MPa",
+      sonuc: "σ<sub>max</sub> = 100 MPa, σ<sub>min</sub> = 0, τ<sub>max</sub> = ±50 MPa &nbsp;|&nbsp; α = 26,57° &nbsp;|&nbsp; σ<sub>c</sub> = 99,6 MPa, τ<sub>c</sub> = −5,98 MPa",
       kagit: `Verilenler: σx = 80 MPa, σy = 20 MPa, τxy = 40 MPa (CW)
 
 1) Merkez ve Yarıçap:
@@ -676,8 +676,8 @@
 
 3) C Düzlemi (2θ = 60° → asal eksenle açı β = 60° - 53,13° = 6,87°):
    σc = 50 + 50·cos(6,87°) = 99,6 MPa
-   τc = -50·sin(6,87°) = -5,78 MPa`,
-      tuzak: "<strong>Slayt Yuvarlama Notu:</strong> PDF slaytında grafik ölçüm yapıldığı için α = 26,5° ve 60° − 53° = 7° alınarak τ<sub>c</sub> = −6 MPa yazılmıştır; analitik tam değerler α = 26,57° ve τ<sub>c</sub> = −5,78 MPa'dır."
+   τc = -50·sin(6,87°) = -5,98 MPa`,
+      tuzak: "<strong>Slayt Yuvarlama Notu:</strong> PDF slaytında grafik ölçüm yapıldığı için α = 26,5° ve 60° − 53° = 7° alınarak τ<sub>c</sub> = −6 MPa yazılmıştır; analitik tam değerler α = 26,57° ve τ<sub>c</sub> = −5,98 MPa'dır. Not: Slayttaki analitik satırda yuvarlama/yazım nedeniyle −5,78 MPa geçer; tam hesap −50·sin(6,87°) = −5,98 MPa (≈ −6,0 MPa) verir."
     },
 
     GA3: {
@@ -782,10 +782,10 @@
   <circle cx="398" cy="115" r="3" fill="#E8E2D5"/>
   <circle cx="452" cy="61" r="4" fill="#FF5C52"/>
   <line x1="398" y1="115" x2="452" y2="61" stroke="#FF5C52" stroke-width="1.8"/>
-  <circle cx="378" cy="189" r="4" fill="#5FE09E"/>
-  <line x1="398" y1="115" x2="378" y2="189" stroke="#5FE09E" stroke-width="1.8"/>
+  <circle cx="378" cy="42" r="4" fill="#5FE09E"/>
+  <line x1="398" y1="115" x2="378" y2="42" stroke="#5FE09E" stroke-width="1.8"/>
   <text x="457" y="57" fill="#FF5C52" font-size="11" font-family="monospace">a(100, -75)</text>
-  <text x="275" y="200" fill="#5FE09E" font-size="11" font-family="monospace">C(-2,4; -102,4)</text>
+  <text x="366" y="34" text-anchor="end" fill="#5FE09E" font-size="11" font-family="monospace">C(-2,4; -102,4)</text>
   <text x="478" y="130" fill="#F6BE5C" font-size="11" font-family="monospace">131,1</text>
   <text x="292" y="130" fill="#F6BE5C" font-size="11" font-family="monospace">-81,1</text>
   <text x="400" y="130" fill="#E8E2D5" font-size="10" font-family="monospace">M=25</text>
@@ -811,7 +811,7 @@
         },
         {
           soru: "4. Taralı C düzlemindeki σ<sub>c</sub> ve τ<sub>c</sub> nasıl bulunur?",
-          cevap: "C düzlemi a noktasından <code>2θ = 60°</code> ötededir; asal eksenden toplam açı <code>45° + 60° = 105°</code> (negatif tarafta <code>180° − 105° = 75°</code>):<br><code>σ<sub>c</sub> = 25 + 106,07 · cos(105°) = 25 − 106,07 · cos(75°) = −2,4 MPa</code><br><code>τ<sub>c</sub> = −106,07 · sin(75°) = −102,4 MPa</code>"
+          cevap: "C düzlemi a noktasından <code>2θ = 60°</code> ötededir; asal eksenden toplam açı <code>45° + 60° = 105°</code> (negatif tarafta <code>180° − 105° = 75°</code>):<br><code>σ<sub>c</sub> = 25 + 106,07 · cos(105°) = 25 − 106,07 · cos(75°) = −2,45 MPa</code> (slayt <code>R = 106</code> yuvarlamasıyla <code>−2,4 MPa</code>)<br><code>τ<sub>c</sub> = −106,07 · sin(75°) = −102,4 MPa</code>"
         }
       ],
       sonuc: "σ<sub>max</sub> = 131,1 MPa, σ<sub>min</sub> = −81,1 MPa, α = 22,5° &nbsp;|&nbsp; C düzlemi: σ<sub>c</sub> = −2,4 MPa, τ<sub>c</sub> = −102,4 MPa",
@@ -829,7 +829,7 @@
 3) C Düzlemi (toplam açı 45° + 60° = 105°):
    σc = 25 + 106·cos(105°) = 25 - 106·cos(75°) = -2,4 MPa
    τc = -106·sin(75°) = -102,4 MPa`,
-      tuzak: "σ<sub>y</sub> = −50 basma gerilmesinin eksisini unutup (100 − 50)/2 = 25 almak tüm yarıçapı bozar! Çift eksi artı yapar: 100 − (−50) = 150."
+      tuzak: "σ<sub>y</sub> = −50 basma gerilmesinin eksisini unutup (100 − 50)/2 = 25 almak tüm yarıçapı bozar! Çift eksi artı yapar: 100 − (−50) = 150. <strong>Slayt Yuvarlama Notu:</strong> Tam yarıçap R = 75√2 = 106,07 MPa ile σ<sub>c</sub> = −2,45 MPa çıkar; slayt R = 106 MPa yuvarlamasıyla −2,4 MPa yazmıştır."
     },
 
     GA5: {

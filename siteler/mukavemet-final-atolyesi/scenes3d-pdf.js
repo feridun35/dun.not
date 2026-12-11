@@ -219,7 +219,12 @@
       ov.push({ k: "line", p: [[cx, cy, cz], [tx, ty, cz]], color: C.green, w: 2.2, alpha: alpha });
       ov.push({ k: "ring", c: [tx, ty, cz], r: 0.07, u: [1, 0, 0], v: [0, 1, 0], color: C.green, w: 3.2, alpha: alpha });
       if (targetLbl) {
-        ov.push({ k: "text", p: [tx + 0.32 * Math.cos(tr), ty + 0.26 * Math.sin(tr), cz], t: targetLbl, color: C.green, size: 11, box: true, alpha: alpha });
+        var lblDeg = opts.targetLblDeg !== undefined ? opts.targetLblDeg : targetDeg;
+        var lblRad = deg2rad(lblDeg);
+        var lblPos = opts.targetLblOff !== undefined
+          ? [cx + (rWorld + opts.targetLblOff) * Math.cos(lblRad), cy + (rWorld + opts.targetLblOff) * Math.sin(lblRad), cz]
+          : [tx + 0.32 * Math.cos(tr), ty + 0.26 * Math.sin(tr), cz];
+        ov.push({ k: "text", p: lblPos, t: targetLbl, color: C.green, size: 11, box: true, alpha: alpha });
       }
     }
 
@@ -230,7 +235,7 @@
      GA1 · Tek Eksenli 100 MPa & 60° Taralı Düzlem (Hafta 5–6 s.13–15)
      ============================================================================ */
   window.PROBLEM_SCENES.GA1 = {
-    cam: { yaw: -0.35, pitch: 0.28, dist: 8.6, t: [0.1, 0, 0] },
+    cam: { yaw: -0.35, pitch: 0.26, dist: 10.2, t: [0.1, 0, 0] },
     steps: [
       {
         t: "1. Tek eksenli yükleme (σ_x = 100 MPa)",
@@ -242,7 +247,7 @@
       {
         t: "2. 60° eğik kesim (Normal açısı θ = 30°)",
         st: { split: 0.25, mohr: 1, phi: 60, maxShear: 0, ex: 1 },
-        cam: { yaw: -0.25, pitch: 0.3, dist: 8.4, t: [0.15, 0, 0] },
+        cam: { yaw: -0.25, pitch: 0.28, dist: 10.0, t: [0.15, 0, 0] },
         h: "Düzlem yatayla 60° yapıyorsa, normali x ekseniyle θ = 30° yapar!",
         f: "θ = 90° − 60° = 30°  →  Mohr açısı 2θ = 60°",
         why: "TUZAK: Formüle doğrudan 60° yazmak en yaygın hatadır; açı daima normal üzerinden ölçülür."
@@ -250,7 +255,7 @@
       {
         t: "3. Kama dengesi: σ_c = 75 MPa, τ_c = 43,3 MPa",
         st: { split: 1, mohr: 1, phi: 60, maxShear: 0, ex: 1 },
-        cam: { yaw: -0.45, pitch: 0.34, dist: 8.5, t: [0.15, 0, 0] },
+        cam: { yaw: -0.45, pitch: 0.30, dist: 10.2, t: [0.15, 0, 0] },
         h: "Sağ kama ayrılınca taralı kesit açığa çıkar: 100 MPa normal ve kaymaya bölünür.",
         f: "σ_c = 50 + 50·cos(60°) = 75,0 MPa  |  τ_c = 50·sin(60°) = 43,3 MPa",
         why: "Kesit alanı 1/cos(30°) büyüdüğü için normal gerilme 100·cos²(30°) = 75 MPa'ya düşer."
@@ -272,8 +277,8 @@
       var mR = E3.extrude([[-x0, -1], [1, -1], [1, 1], [x0, 1]], d);
       mR.f[5].cut = 1; // edge 3: (x0,1) -> (-x0,-1)
 
-      var obL = view.add(mL, { color: C.steel, pos: [-1.75, 0, 0] });
-      var obR = view.add(mR, { color: C.steel, pos: [-1.75, 0, 0] });
+      var obL = view.add(mL, { color: C.steel, pos: [-2.4, 0, 0] });
+      var obR = view.add(mR, { color: C.steel, pos: [-2.4, 0, 0] });
 
       return {
         def: { split: 0, mohr: 1, phi: 60, maxShear: 0, ex: 1 },
@@ -283,7 +288,7 @@
           var sp = S.split * ex * (0.72 + 0.16 * E3.loop(time, 1.3));
           // Normal to 60 deg cut plane pointing into right wedge: (cos(-30), sin(-30)) = (0.866, -0.5)
           var nx = Math.cos(-deg2rad(30)), ny = Math.sin(-deg2rad(30));
-          var bx = -1.75, by = 0;
+          var bx = -2.4, by = 0;
 
           obL.pos = [bx - sp * 0.25 * nx, by - sp * 0.25 * ny, 0];
           obR.pos = [bx + sp * 0.85 * nx, by + sp * 0.85 * ny, 0];
@@ -326,10 +331,11 @@
           // 3D Mohr Circle on right side
           var lbl = S.phi > 75 ? "τ_max = 50" : (S.phi > 10 ? "C(75; 43,3)" : "a(100; 0)");
           addMohr3D(ov, {
-            cx: 1.75, cy: 0, cz: 0, rWorld: 1.25,
+            cx: 2.6, cy: 0, cz: 0, rWorld: 1.25,
             om: 50, R: 50, phiDeg: S.phi,
             aDeg: 0,
             showTarget: S.phi > 20, targetDeg: 60, targetLbl: "2θ=60°",
+            targetLblDeg: 30, targetLblOff: 0.58,
             activeLbl: lbl, alpha: S.mohr
           });
 
@@ -343,7 +349,7 @@
      GA2 · 2B Gerilme (80, 20, τ=40) & Mohr (Hafta 5–6 s.39–41)
      ============================================================================ */
   window.PROBLEM_SCENES.GA2 = {
-    cam: { yaw: -0.3, pitch: 0.26, dist: 9.0, t: [0.1, 0, 0] },
+    cam: { yaw: -0.3, pitch: 0.20, dist: 10.2, t: [0.1, 0, 0] },
     steps: [
       {
         t: "1. Başlangıç elemanı: σ_x = 80, σ_y = 20, τ_xy = 40 MPa",
@@ -361,22 +367,22 @@
       },
       {
         t: "3. Asal düzlem (α = 26,57°): Kayma sıfırlanır!",
-        st: { rotDeg: 26.57, phiDeg: 0, sx: 100, sy: 0, txy: 0, showC: 0, ex: 1 },
-        cam: { yaw: -0.25, pitch: 0.28, dist: 8.8, t: [0.15, 0, 0] },
+        st: { rotDeg: -26.57, phiDeg: 0, sx: 100, sy: 0, txy: 0, showC: 0, ex: 1 },
+        cam: { yaw: -0.25, pitch: 0.21, dist: 10.0, t: [0.15, 0, 0] },
         h: "Blok 26,57° döndüğünde kayma okları yok olur; tüm enerji normal çekmeye dönüşür.",
         f: "tan(2α) = 40/30 → α = 26,57°  |  σ_max = 100 MPa,  σ_min = 0",
         why: "Asal düzlemlerde τ = 0 olması tanımın kendisidir; maksimum gerilme bu açıdadır."
       },
       {
-        t: "4. Taralı C düzlemi (2θ = 60°): σ_c = 99,6, τ_c = −5,78 MPa",
-        st: { rotDeg: 30, phiDeg: 6.87, sx: 99.6, sy: 0.4, txy: 5.78, showC: 1, ex: 1 },
+        t: "4. Taralı C düzlemi (2θ = 60°): σ_c = 99,6, τ_c = −5,98 MPa",
+        st: { rotDeg: -30, phiDeg: 6.87, sx: 99.6, sy: 0.4, txy: 5.98, showC: 1, ex: 1 },
         h: "Normali 30° dönen C düzlemi asal eksene yalnızca 6,87° uzaktadır!",
-        f: "β = 60° − 53,13° = 6,87°  →  σ_c = 99,6 MPa,  τ_c = −5,78 MPa",
+        f: "β = 60° − 53,13° = 6,87°  →  σ_c = 99,6 MPa,  τ_c = −5,98 MPa",
         why: "Asal eksene çok yakın olduğu için σ_c ≈ σ_max (99,6 MPa), kayma ise çok küçüktür."
       },
       {
         t: "5. Maksimum kayma düzlemi (α + 45° = 71,57°): τ_max = ±50 MPa",
-        st: { rotDeg: 71.57, phiDeg: 90, sx: 50, sy: 50, txy: -50, showC: 0, ex: 1 },
+        st: { rotDeg: 18.43, phiDeg: 90, sx: 50, sy: 50, txy: -50, showC: 0, ex: 1 },
         h: "Asal düzlemden 45° uzakta iki eksen de ortalama gerilme 50 MPa taşır, kayma zirvededir.",
         f: "θ_τ = 26,57° + 45° = 71,57°  →  σ_ort = 50 MPa,  τ_max = ±50 MPa",
         why: "Maksimum kayma düzleminde normal gerilme sıfır değildir, daima OM değerine eşittir!"
@@ -388,7 +394,7 @@
         def: { rotDeg: 0, phiDeg: -53.13, sx: 80, sy: 20, txy: -40, showC: 0, ex: 1 },
         apply: function (S, time, view) {
           var ex = S.ex === undefined ? 1 : S.ex;
-          var ang = deg2rad(S.rotDeg * ex);
+          var ang = deg2rad(S.rotDeg);
           blk.rot = [0, 0, ang];
           blk.glow = S.showC ? 0.14 : (Math.abs(S.txy) < 1 ? 0.18 : 0);
 
@@ -404,14 +410,14 @@
             ov.push({ k: "text", p: [-1.85, -1.35, 0], t: "C düzlemi (θ=30°)", color: C.green, size: 11, box: true, alpha: S.showC });
           }
 
-          ov.push({ k: "text", p: [-1.85, 1.65, 0], t: "Düzlem açısı: " + fmt(S.rotDeg * ex, 1) + "°", color: C.ivory, size: 12, box: true });
+          ov.push({ k: "text", p: [-1.85, 1.65, 0], t: "Düzlem açısı: " + fmt(S.rotDeg, 1) + "°", color: C.ivory, size: 12, box: true });
 
           addMohr3D(ov, {
             cx: 1.8, cy: 0, cz: 0, rWorld: 1.3,
             om: 50, R: 50, phiDeg: S.phiDeg,
             aDeg: -53.13,
-            showTarget: S.showC > 0.2, targetDeg: 6.87, targetLbl: "C(99,6; -5,8)",
-            activeLbl: Math.abs(S.txy) < 1 ? "Asal: 100 / 0" : (Math.abs(S.phiDeg - 90) < 2 ? "τ_max = ±50" : "σ=" + fmt(S.sx, 1))
+            showTarget: S.showC > 0.2, targetDeg: 6.87, targetLbl: "C(99,6; -6,0)",
+            activeLbl: S.showC > 0.2 ? "" : (Math.abs(S.txy) < 1 ? "Asal: 100 / 0" : (Math.abs(S.phiDeg - 90) < 2 ? "τ_max = ±50" : "σ=" + fmt(S.sx, 1)))
           });
 
           view.ov = ov;
@@ -560,7 +566,7 @@
      GA4 · Çekme 100 + Basma −50 + Kayma 75 (Hafta 5–6 s.44–45)
      ============================================================================ */
   window.PROBLEM_SCENES.GA4 = {
-    cam: { yaw: -0.32, pitch: 0.27, dist: 9.1, t: [0.1, 0, 0] },
+    cam: { yaw: -0.32, pitch: 0.22, dist: 10.3, t: [0.1, 0, 0] },
     steps: [
       {
         t: "1. İşaret kuralı: Basma σ_y = −50 MPa!",
@@ -578,21 +584,21 @@
       },
       {
         t: "3. Asal düzlem (α = 22,5°): σ_max = +131,1, σ_min = −81,1 MPa",
-        st: { rotDeg: -22.5, phiDeg: 0, sx: 131.07, sy: -81.07, txy: 0, showC: 0, ex: 1 },
+        st: { rotDeg: 22.5, phiDeg: 0, sx: 131.07, sy: -81.07, txy: 0, showC: 0, ex: 1 },
         h: "Eleman 22,5° döndüğünde kayma okları yok olur; biri güçlü çekme, diğeri basmadır.",
         f: "α = 22,5°  →  σ_1 = +131,1 MPa,  σ_2 = −81,1 MPa",
         why: "Basma gerilmesi asal değerlerden birini negatife (−81,1 MPa) çeker."
       },
       {
         t: "4. 60° taralı düzlem: σ_c = −2,4 MPa, τ_c = −102,4 MPa",
-        st: { rotDeg: 30, phiDeg: 105, sx: -2.45, sy: 52.45, txy: -102.45, showC: 1, ex: 1 },
+        st: { rotDeg: -30, phiDeg: 105, sx: -2.45, sy: 52.45, txy: 102.45, showC: 1, ex: 1 },
         h: "Toplam Mohr açısı 45° + 60° = 105° → C noktası sol yarıda, neredeyse saf kayma!",
         f: "σ_c = 25 + 106,07·cos(105°) = −2,4 MPa  |  τ_c = −102,4 MPa",
         why: "90°'ye çok yakın (105°) olduğu için normal gerilme sıfıra yakın, kayma ise çok yüksektir."
       },
       {
         t: "5. Maksimum kayma (τ_max = ±106,1 MPa)",
-        st: { rotDeg: 22.5, phiDeg: 90, sx: 25, sy: 25, txy: -106.07, showC: 0, ex: 1 },
+        st: { rotDeg: 67.5, phiDeg: 90, sx: 25, sy: 25, txy: -106.07, showC: 0, ex: 1 },
         h: "Mohr tepe noktasında kayma 106,1 MPa'ya ulaşır; her iki yüz +25 MPa taşır.",
         f: "τ_max = ±R = ±106,1 MPa  |  σ_ort = +25 MPa",
         why: "Çekme ve basma zıt yönde olduğundan τ_max oldukça büyük çıkar."
@@ -604,7 +610,7 @@
         def: { rotDeg: 0, phiDeg: 45, sx: 100, sy: -50, txy: 75, showC: 0, ex: 1 },
         apply: function (S, time, view) {
           var ex = S.ex === undefined ? 1 : S.ex;
-          var ang = deg2rad(S.rotDeg * ex);
+          var ang = deg2rad(S.rotDeg);
           blk.rot = [0, 0, ang];
           blk.glow = S.showC ? 0.14 : (Math.abs(S.txy) < 1 ? 0.18 : 0);
 
@@ -620,14 +626,14 @@
             ov.push({ k: "text", p: [-1.85, -1.35, 0], t: "60° taralı C düzlemi", color: C.green, size: 11, box: true, alpha: S.showC });
           }
 
-          ov.push({ k: "text", p: [-1.85, 1.65, 0], t: "Döndürme: " + fmt(S.rotDeg * ex, 1) + "°", color: C.ivory, size: 12, box: true });
+          ov.push({ k: "text", p: [-1.85, 1.65, 0], t: "Döndürme: " + fmt(S.rotDeg, 1) + "°", color: C.ivory, size: 12, box: true });
 
           addMohr3D(ov, {
             cx: 1.8, cy: 0, cz: 0, rWorld: 1.3,
             om: 25, R: 106.07, phiDeg: S.phiDeg,
             aDeg: 45,
             showTarget: S.showC > 0.2, targetDeg: 105, targetLbl: "C(-2,4; -102,4)",
-            activeLbl: Math.abs(S.txy) < 1 ? "131,1 / -81,1" : (Math.abs(S.phiDeg - 90) < 2 ? "τ_max=±106,1" : "a(100; 75)")
+            activeLbl: S.showC > 0.2 ? "" : (Math.abs(S.txy) < 1 ? "131,1 / -81,1" : (Math.abs(S.phiDeg - 90) < 2 ? "τ_max=±106,1" : "a(100; -75)"))
           });
 
           view.ov = ov;
@@ -664,7 +670,7 @@
      GA5 · Ters Mohr: Dik Düzlemlerden σ_x, τ, θ (Hafta 5–6 s.46–47)
      ============================================================================ */
   window.PROBLEM_SCENES.GA5 = {
-    cam: { yaw: -0.34, pitch: 0.28, dist: 9.1, t: [0.1, 0, 0] },
+    cam: { yaw: -0.34, pitch: 0.25, dist: 11.5, t: [0.0, 0, 0] },
     steps: [
       {
         t: "1. Bilinenler: Birbirine dik iki düzlemde 450 ve 150 MPa",
@@ -696,7 +702,7 @@
       }
     ],
     scene: function (view) {
-      var bar = view.add(E3.box(3.3, 1.45, 0.55), { color: C.steel, pos: [-1.85, 0, 0] });
+      var bar = view.add(E3.box(2.4, 1.45, 0.55), { color: C.steel, pos: [-3.0, 0, 0] });
       return {
         def: { knownSx: 0, showMohr: 1, showTau: 1, ex: 1 },
         apply: function (S, time, view) {
@@ -704,13 +710,13 @@
           var pulse = 0.8 + 0.2 * E3.loop(time, 1.6);
           bar.glow = S.knownSx * 0.1;
 
-          var bx = -1.85;
+          var bx = -3.0;
           var ov = [];
 
           // Unknown or known axial sigma_x arrows
           var sxTxt = S.knownSx > 0.5 ? "σ_x = 600 MPa" : "σ_x = ?";
-          ov.push({ k: "arrow", a: [bx + 1.68, 0, 0], b: [bx + 2.55, 0, 0], color: C.red, w: 3, label: sxTxt, lp: [bx + 2.25, 0.36, 0], size: 12, box: true });
-          ov.push({ k: "arrow", a: [bx - 1.68, 0, 0], b: [bx - 2.55, 0, 0], color: C.red, w: 3 });
+          ov.push({ k: "arrow", a: [bx + 1.23, 0, 0], b: [bx + 1.98, 0, 0], color: C.red, w: 3, label: sxTxt, lp: [bx + 1.75, 0.36, 0], size: 12, box: true });
+          ov.push({ k: "arrow", a: [bx - 1.23, 0, 0], b: [bx - 1.98, 0, 0], color: C.red, w: 3 });
 
           // Two perpendicular internal cut planes inside the bar (normal 30° and 120°)
           // c1 plane at 60° (from bottom-left to top-right)
@@ -734,7 +740,7 @@
 
           // Mohr circle on right
           addMohr3D(ov, {
-            cx: 1.8, cy: 0, cz: 0, rWorld: 1.3,
+            cx: 2.8, cy: 0, cz: 0, rWorld: 1.6,
             om: 300, R: 300, phiDeg: 60,
             aDeg: 0,
             showTarget: S.showTau > 0.2, targetDeg: 240, targetLbl: "C2(150; -259,8)",
@@ -752,7 +758,7 @@
      SD1 · Çekme Çubuğu Başı Silindirik Sıyrılma L (Hafta 7–8 s.31–32)
      ============================================================================ */
   window.PROBLEM_SCENES.SD1 = {
-    cam: { yaw: -0.58, pitch: 0.34, dist: 7.4, t: [0, 0, 0] },
+    cam: { yaw: -0.58, pitch: 0.34, dist: 9.0, t: [0, 0, 0] },
     steps: [
       {
         t: "1. Çubuk gövdesi çekme altında (D = 10 mm, σ_0 = 200 MPa)",
@@ -771,7 +777,7 @@
       {
         t: "3. Başta silindirik sıyrılma yüzeyi: A_k = π·D·L",
         st: { pull: 1, showShearCyl: 1, showFormula: 0.5, ex: 1 },
-        cam: { yaw: -0.68, pitch: 0.38, dist: 7.1, t: [-0.2, 0, 0] },
+        cam: { yaw: -0.68, pitch: 0.38, dist: 8.8, t: [-0.2, 0, 0] },
         h: "TUZAK: Alan πD²/4 DEĞİL! Çubuk D çaplı bir silindir zımba gibi başın içinden sıyrılır.",
         f: "A_k = (Çevre) × (Boy) = π · D · L",
         why: "Kırmızı parlayan silindirik kabuk, başın içinde yırtılan gerçek kayma yüzeyidir!"

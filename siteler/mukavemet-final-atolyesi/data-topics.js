@@ -95,7 +95,7 @@
         }
       ],
       zincir: [
-        { n: "01", bas: "İşaretleri Sabitle", acik: "σ_x ve σ_y için çekme (+), basma (−) yaz. Sağ yüzdeki τ_xy elemanı saat yönünde çeviriyorsa X noktasının ordinatını +τ_xy, tersiyse −τ_xy al." },
+        { n: "01", bas: "İşaretleri Sabitle", acik: "σ_x ve σ_y için çekme (+), basma (−) yaz. Sağ yüzdeki τ_xy elemanı saat yönünde çeviriyorsa X noktasının ordinatını +τ_xy, tersiyse −τ_xy al. (Analitik dönüşüm denklemlerinde ise θ CCW pozitif olup +τ_xy sağ yüzde yukarı/+y yani CCW yönündedir; Mohr çemberinde CW üst yarıya çizildiği için dönüş yönünü çemberde X noktasından hedef düzleme doğru doğrudan oku.)" },
         { n: "02", bas: "Merkez ve Yarıçapı Bul", acik: "Çember merkezi OM = (σ_x + σ_y)/2 ve yarıçap R = √[((σ_x − σ_y)/2)² + τ_xy²] değerlerini hesapla." },
         { n: "03", bas: "Asal ve Max Kayma Değerlerini Oku", acik: "En sağ nokta σ₁ = OM + R, en sol nokta σ₂ = OM − R (buralarda τ = 0). En tepe nokta τ_max = R olup bu düzlemde normal gerilme σ_ort = OM'dir." },
         { n: "04", bas: "İstenen θ Açısına Dön", acik: "tan(2θ_p) = 2τ_xy / (σ_x − σ_y) ile asal açıyı bul veya X noktasından gerçek dönme yönünde 2θ ilerleyip σ_x', σ_y', τ_x'y' koordinatlarını yaz." }
@@ -109,7 +109,7 @@
         {
           bas: "Genel Dönüşüm Denklemleri",
           ifade: "σ_x' = σ_ort + ((σ_x − σ_y)/2)·cos(2θ) + τ_xy·sin(2θ)   |   τ_x'y' = −((σ_x − σ_y)/2)·sin(2θ) + τ_xy·cos(2θ)",
-          not: "θ açısı x ekseninden CCW yönde pozitif alınır; σ_y' = σ_x + σ_y − σ_x'."
+          not: "θ açısı x ekseninden CCW yönde pozitif alınır ve analitik formülde +τ_xy sağ yüzde yukarı (+y, CCW) yönündedir (Mohr çemberinde ise CW üst yarıya çizilir; dönüş yönünü çemberde X'ten hedef düzleme doğrudan oku). σ_y' = σ_x + σ_y − σ_x'."
         }
       ],
       kanca: "Bunu unutma: Çemberin en sağ ve en sol noktaları asal gerilmelerdir (τ = 0); en tepe ve en dip noktaları ise τ_max düzlemidir ve orada normal gerilme sıfır DEĞİL, σ_ort = (σ_x+σ_y)/2 değerindedir!",
@@ -227,7 +227,7 @@
         {
           etiket: "Ölçüm Devresi",
           bas: "Wheatstone Köprü Tipleri",
-          acik: "Strain gauge direnci uzadıkça artar (ΔR/R = GF·ε). Çeyrek köprü tek aktif dirençle basit ölçüm yapar; Yarım köprü (R1, R3 veya R1, R2) ısıl/eğilme gürültüsünü iptal eder; Tam köprü (R1..R4) en yüksek hassasiyeti verir.",
+          acik: "Strain gauge direnci uzadıkça artar (ΔR/R = GF·ε). Çeyrek köprü tek aktif dirençle basit ölçüm yapar; Yarım köprü (komşu kollarda R1, R2) ısıl/eğilme gürültüsünü iptal eder; Tam köprü (R1..R4) en yüksek hassasiyeti verir.",
           formul: "Çeyrek: 1 aktif · Yarım: 2 aktif (ısı iptali) · Tam: 4 aktif (4× çıkış)"
         }
       ],
@@ -391,7 +391,7 @@
       ilgiliAlistirma: "burulma-kompozit",
       quiz: [
         {
-          q: "Eşit boylu çelik çekirdek (G_ç·J_ç) ve pirinç dış boru (G_p·J_p) uçlardan birbirine sabitlenip burkulduğunda hangisi kesinlikle eşittir?",
+          q: "Eşit boylu çelik çekirdek (G_ç·J_ç) ve pirinç dış boru (G_p·J_p) uçlardan birbirine sabitlenip burulduğunda hangisi kesinlikle eşittir?",
           siklar: ["İki parçadaki maksimum kayma gerilmesi τ_max", "İki parçanın taşıdığı tork T_ç = T_p", "İki parçanın burulma açısı φ_ç = φ_p"],
           dogru: 2,
           aciklama: "Uçlar birlikte dönmek zorunda olduğu için geometrik uyum gereği φ_ç = φ_p eşittir; torklar rijitlik (G·J) oranında paylaşılır."
