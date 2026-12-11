@@ -1197,6 +1197,18 @@
    "eklendi": "2026-12-10",
    "vitrin": true,
    "taslak": true
+  },
+  {
+   "id": "mukavemet-final-atolyesi",
+   "tur": "site",
+   "baslik": "Mukavemet final atölyesi",
+   "ders": "Mukavemet I",
+   "aciklama": "Gerilme/Mohr, Hooke, burulma, dişli, V–M, eğilme ve birleşik yükleme: 15 canlı animasyon, 16 hoca sorusu ve alıştırma",
+   "url": "siteler/mukavemet-final-atolyesi/",
+   "kapak": "kapak/mukavemet-final-atolyesi.jpg",
+   "eklendi": "2026-12-11",
+   "vitrin": true,
+   "taslak": true
   }
  ]
 }
