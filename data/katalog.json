@@ -1209,6 +1209,18 @@
    "eklendi": "2026-12-11",
    "vitrin": true,
    "taslak": true
+  },
+  {
+   "id": "diferansiyel-modelleme-final",
+   "tur": "site",
+   "baslik": "Diferansiyel modelleme final atölyesi",
+   "ders": "Diferansiyel Denklemler",
+   "aciklama": "Düzlem duvar, silindirik boru, dönen kapta sıvı, eğik düzlem ve alan atalet momenti: 5 canlı fizik simülasyonu, 9 adım adım denklem kurucu ve alıştırma",
+   "url": "siteler/diferansiyel-modelleme-final/",
+   "kapak": "kapak/diferansiyel-modelleme-final.jpg",
+   "eklendi": "2026-12-13",
+   "vitrin": true,
+   "taslak": true
   }
  ]
 }
