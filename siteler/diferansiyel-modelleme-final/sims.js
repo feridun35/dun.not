@@ -1914,6 +1914,434 @@
     return { destroy: function () { unbindResize(); } };
   }
 
+  // =========================================================================
+  // 6. KİRİŞ: Ankastre Kiriş Eğilmesi & Sehim Laboratuvarı
+  // =========================================================================
+  function mountKiris(container, preset) {
+    var p = preset || {};
+    var state = {
+      P: p.P !== undefined ? p.P : 10,
+      L: p.L !== undefined ? p.L : 3.0,
+      E: p.E !== undefined ? p.E : 200,
+      I: p.I !== undefined ? p.I : 4000,
+      xFrac: p.xFrac !== undefined ? p.xFrac : 1.0,
+      activePreset: (p.E === 70) ? 'alu' : (p.E === 110 ? 'bakir' : 'sinav')
+    };
+
+    var shell = createShell(
+      container,
+      'Ankastre Kiriş Eğilmesi & Sehim Laboratuvarı',
+      'd²y/dx² = M(x)/(EI) · Eğrilik duvardan birikir',
+      [
+        { id: 'celik', label: 'Çelik (200 GPa)' },
+        { id: 'alu', label: 'Alüminyum (70 GPa)' },
+        { id: 'bakir', label: 'Bakır (110 GPa)' },
+        { id: 'sinav', label: 'Sınav Örneği' }
+      ],
+      function (id) {
+        if (id === 'celik') {
+          state.E = 200;
+          state.activePreset = 'celik';
+        } else if (id === 'alu') {
+          state.E = 70;
+          state.activePreset = 'alu';
+        } else if (id === 'bakir') {
+          state.E = 110;
+          state.activePreset = 'bakir';
+        } else if (id === 'sinav') {
+          state.P = 10;
+          state.L = 3.0;
+          state.E = 200;
+          state.I = 4000;
+          state.xFrac = 1.0;
+          state.activePreset = 'sinav';
+          pSlider.setValue(state.P);
+          lSlider.setValue(state.L);
+          iSlider.setValue(state.I);
+          xSlider.setValue(state.xFrac);
+        }
+        syncUI();
+      }
+    );
+    shell.canvas.style.height = '340px';
+
+    function refreshPresetTag() {
+      var isExam = state.P === 10 && state.L === 3.0 && state.E === 200 && state.I === 4000 && state.xFrac === 1.0;
+      if (isExam && state.activePreset === 'sinav') return;
+      if (state.E === 200) state.activePreset = 'celik';
+      else if (state.E === 70) state.activePreset = 'alu';
+      else if (state.E === 110) state.activePreset = 'bakir';
+      else state.activePreset = '';
+    }
+
+    var pSlider = createSlider(shell.controls, {
+      label: 'Uç Yükü P', min: 2, max: 25, step: 1, value: state.P,
+      fmt: function (v) { return v + ' kN'; },
+      onChange: function (v) { state.P = v; refreshPresetTag(); syncUI(); }
+    });
+    var lSlider = createSlider(shell.controls, {
+      label: 'Kiriş Boyu L', min: 1, max: 5, step: 0.5, value: state.L,
+      fmt: function (v) { return v.toFixed(1) + ' m'; },
+      onChange: function (v) { state.L = v; xSlider.setValue(state.xFrac); refreshPresetTag(); syncUI(); }
+    });
+    var iSlider = createSlider(shell.controls, {
+      label: 'Atalet Momenti I', min: 1000, max: 10000, step: 500, value: state.I,
+      fmt: function (v) { return v + ' cm⁴'; },
+      onChange: function (v) { state.I = v; refreshPresetTag(); syncUI(); }
+    });
+    var xSlider = createSlider(shell.controls, {
+      label: 'Kesit Konumu x/L', min: 0, max: 1, step: 0.05, value: state.xFrac,
+      fmt: function (v) { return (v * state.L).toFixed(2) + ' m'; },
+      onChange: function (v) { state.xFrac = v; refreshPresetTag(); syncUI(); }
+    });
+
+    function computeStats() {
+      var P_N = state.P * 1000;
+      var E_Pa = state.E * 1e9;
+      var I_m4 = state.I * 1e-8;
+      var EI = E_Pa * I_m4;
+      var L = state.L;
+      var xProbe = state.xFrac * L;
+
+      function yAt(x) {
+        return (P_N / EI) * (-(L * x * x) / 2 + (x * x * x) / 6);
+      }
+      function slopeAt(x) {
+        return (P_N / EI) * (-L * x + (x * x) / 2);
+      }
+      function momentAt(x) {
+        return -state.P * (L - x);
+      }
+
+      var ymax_mm = Math.abs(yAt(L)) * 1000;
+      var yProbe_mm = Math.abs(yAt(xProbe)) * 1000;
+      var thetaTip_deg = Math.abs(slopeAt(L)) * (180 / Math.PI);
+
+      return {
+        EI: EI,
+        xProbe: xProbe,
+        yAt: yAt,
+        slopeAt: slopeAt,
+        momentAt: momentAt,
+        mWallAbs: state.P * L,
+        mProbe: momentAt(xProbe),
+        ymax_mm: ymax_mm,
+        yProbe_mm: yProbe_mm,
+        thetaTip_deg: thetaTip_deg
+      };
+    }
+
+    function momentColor(mNorm) {
+      var t = clamp(mNorm, 0, 1);
+      var r, g, b;
+      if (t < 0.5) {
+        var u = t * 2;
+        r = Math.round(lerp(95, 246, u));
+        g = Math.round(lerp(224, 190, u));
+        b = Math.round(lerp(158, 92, u));
+      } else {
+        var u2 = (t - 0.5) * 2;
+        r = Math.round(lerp(246, 255, u2));
+        g = Math.round(lerp(190, 107, u2));
+        b = Math.round(lerp(92, 97, u2));
+      }
+      return 'rgb(' + r + ',' + g + ',' + b + ')';
+    }
+
+    function syncUI() {
+      shell.setActiveMode(state.activePreset);
+      var st = computeStats();
+
+      shell.renderMetrics([
+        { k: 'Duvar Momenti |M(0)|', v: st.mWallAbs.toFixed(1) + ' kN·m', tone: 'v-led' },
+        { k: 'Kesit Momenti M(x)', v: st.mProbe.toFixed(1) + ' kN·m', tone: 'v-amber' },
+        { k: 'Maks. Sehim |y_max|', v: st.ymax_mm.toFixed(2) + ' mm', tone: 'v-mavi' },
+        { k: 'Kesit |y(x)| · Uç θ', v: st.yProbe_mm.toFixed(2) + ' mm · ' + st.thetaTip_deg.toFixed(2) + '°', tone: 'v-ok' }
+      ]);
+
+      shell.comment.innerHTML =
+        '<strong>E = ' + state.E + ' GPa · L³ etkisi:</strong> Duvar momentinin büyüklüğü <b>|M(0)| = ' +
+        st.mWallAbs.toFixed(1) + ' kN·m</b> iken uçtaki sehim <b>PL³/(3EI) = ' + st.ymax_mm.toFixed(2) + ' mm</b>. ' +
+        'Seçili kesitte (x = ' + st.xProbe.toFixed(2) + ' m) moment <b>' + st.mProbe.toFixed(1) + ' kN·m</b>, sehim <b>' +
+        st.yProbe_mm.toFixed(2) + ' mm</b>; boyu 2 katına çıkarmak sehimi <b>8×</b> büyütür.';
+
+      draw();
+    }
+
+    function draw() {
+      var setup = setupCanvas(shell.canvas, 340);
+      var ctx = setup.ctx, w = setup.w, h = setup.h;
+      ctx.fillStyle = '#14191F';
+      ctx.fillRect(0, 0, w, h);
+
+      var st = computeStats();
+      var splitX = Math.floor(w * 0.60);
+      ctx.strokeStyle = '#242B34';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(splitX, 12);
+      ctx.lineTo(splitX, h - 12);
+      ctx.stroke();
+
+      // ---- SOL %60: ANKASTRE KİRİŞ & EĞİLME ----
+      var wallX = 48;
+      var wallW = 16;
+      var tipX = Math.max(wallX + 110, splitX - 112);
+      var beamLenPx = tipX - wallX;
+      var beamY0 = 96;
+      var visTip = clamp(st.ymax_mm * 3.2, 16, 118);
+
+      ctx.fillStyle = '#E8E2D5';
+      ctx.font = '700 12px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Ankastre Kiriş Eğilmesi (E = ' + state.E + ' GPa)', 14, 24);
+
+      // Fixed wall block + hatching
+      var wallTop = beamY0 - 46;
+      var wallBot = beamY0 + 130;
+      ctx.fillStyle = '#1D252F';
+      ctx.fillRect(wallX - wallW, wallTop, wallW, wallBot - wallTop);
+      ctx.strokeStyle = '#4B5868';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      for (var hy = wallTop + 6; hy < wallBot; hy += 10) {
+        ctx.moveTo(wallX - wallW, hy);
+        ctx.lineTo(wallX, hy - 8);
+      }
+      ctx.stroke();
+      ctx.strokeStyle = '#7A899B';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(wallX, wallTop);
+      ctx.lineTo(wallX, wallBot);
+      ctx.stroke();
+
+      ctx.fillStyle = '#C9D3DF';
+      ctx.font = '700 10px monospace';
+      ctx.fillText('ANKASTRE (x=0)', 10, wallTop - 10);
+      ctx.fillStyle = '#6BC1F5';
+      ctx.font = '600 10px monospace';
+      ctx.fillText("y=0, y'=0", 10, wallBot + 14);
+
+      // Undeformed reference axis (y = 0)
+      ctx.save();
+      ctx.setLineDash([5, 4]);
+      ctx.strokeStyle = 'rgba(154, 168, 184, 0.45)';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(wallX, beamY0);
+      ctx.lineTo(tipX + 18, beamY0);
+      ctx.stroke();
+      ctx.restore();
+      ctx.fillStyle = '#8FA0B3';
+      ctx.font = '10px monospace';
+      ctx.fillText('y=0', wallX + 6, beamY0 - 6);
+
+      function shapeAt(u) {
+        return (3 * u * u - u * u * u) / 2;
+      }
+
+      // Bent beam ribbon segmented by N=48 colored by |M(x)|/(PL) = 1 - u
+      var N = 48;
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineWidth = 10;
+      for (var i = 0; i < N; i++) {
+        var u1 = i / N;
+        var u2 = (i + 1) / N;
+        var uMid = (u1 + u2) * 0.5;
+        var x1 = wallX + u1 * beamLenPx;
+        var y1 = beamY0 + visTip * shapeAt(u1);
+        var x2 = wallX + u2 * beamLenPx;
+        var y2 = beamY0 + visTip * shapeAt(u2);
+        ctx.strokeStyle = momentColor(1 - uMid);
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // Bent tip coordinates & downward force arrow P
+      var tipY = beamY0 + visTip;
+      drawArrow(ctx, tipX, tipY - 48, tipX, tipY - 8, '#FF6B61', 2.4, 8);
+      ctx.fillStyle = '#FF6B61';
+      ctx.font = '700 11px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('P = ' + state.P + ' kN', tipX, tipY - 54);
+
+      // Vertical red dashed deflection measurement line between original tip and bent tip
+      var measX = tipX + 16;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 107, 97, 0.5)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(tipX + 2, tipY);
+      ctx.lineTo(measX + 4, tipY);
+      ctx.moveTo(tipX + 2, beamY0);
+      ctx.lineTo(measX + 4, beamY0);
+      ctx.stroke();
+      ctx.setLineDash([4, 3]);
+      ctx.strokeStyle = '#FF6B61';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(measX, beamY0);
+      ctx.lineTo(measX, tipY);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#FF8A80';
+      ctx.font = '700 10px monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText('|y_max|', measX + 6, (beamY0 + tipY) * 0.5 - 2);
+      ctx.fillText('= ' + st.ymax_mm.toFixed(1) + ' mm', measX + 6, (beamY0 + tipY) * 0.5 + 10);
+
+      // Probe dot + tangent segment illustrating slope dy/dx
+      var uP = state.xFrac;
+      var probeX = wallX + uP * beamLenPx;
+      var probeY = beamY0 + visTip * shapeAt(uP);
+      var slopeScr = (visTip * 3 * uP * (1 - uP * 0.5)) / beamLenPx;
+      var tNorm = Math.hypot(1, slopeScr);
+      var tanLen = 22;
+      var tx = (1 / tNorm) * tanLen;
+      var ty = (slopeScr / tNorm) * tanLen;
+
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(probeX - tx, probeY - ty);
+      ctx.lineTo(probeX + tx, probeY + ty);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(probeX, probeY, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#F6BE5C';
+      ctx.fill();
+      ctx.strokeStyle = '#14191F';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      ctx.fillStyle = '#F6BE5C';
+      ctx.font = '700 10px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('x=' + st.xProbe.toFixed(2) + 'm', probeX, probeY + 18);
+
+      // Left area bottom caption
+      ctx.fillStyle = '#9AA8B8';
+      ctx.font = '600 10.5px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('M(L) = 0 ama biriken eğrilik yüzünden |y| uçta (x=L) maksimum!', 14, h - 14, splitX - 24);
+
+      // ---- SAĞ %36: İKİ SENKRON GRAFİK ----
+      var rLeft = splitX + Math.floor(w * 0.04);
+      var rW = Math.max(120, w - rLeft - 14);
+
+      // Top plot: M(x) = -P(L - x)
+      var mTitleY = 24;
+      var mAxisY = 52;
+      var mPlotH = 92;
+      ctx.fillStyle = '#E8E2D5';
+      ctx.font = '700 11px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Moment M(x) (duvarda max)', rLeft, mTitleY);
+
+      ctx.strokeStyle = '#3B4654';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(rLeft, mAxisY);
+      ctx.lineTo(rLeft + rW, mAxisY);
+      ctx.stroke();
+
+      var mPeakY = mAxisY + mPlotH;
+      var gradM = ctx.createLinearGradient(rLeft, mAxisY, rLeft + rW, mAxisY);
+      gradM.addColorStop(0, 'rgba(255, 107, 97, 0.42)');
+      gradM.addColorStop(1, 'rgba(246, 190, 92, 0.14)');
+      ctx.fillStyle = gradM;
+      ctx.beginPath();
+      ctx.moveTo(rLeft, mAxisY);
+      ctx.lineTo(rLeft, mPeakY);
+      ctx.lineTo(rLeft + rW, mAxisY);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = '#FF6B61';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(rLeft, mPeakY);
+      ctx.lineTo(rLeft + rW, mAxisY);
+      ctx.stroke();
+
+      ctx.fillStyle = '#FF8A80';
+      ctx.font = '600 10px monospace';
+      ctx.fillText('-' + st.mWallAbs.toFixed(0) + ' kN·m', rLeft + 4, mPeakY + 12);
+      ctx.fillStyle = '#8FA0B3';
+      ctx.textAlign = 'right';
+      ctx.fillText('0', rLeft + rW, mAxisY - 5);
+
+      var mpX = rLeft + uP * rW;
+      var mpY = mAxisY + (1 - uP) * mPlotH;
+      ctx.beginPath();
+      ctx.arc(mpX, mpY, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#F6BE5C';
+      ctx.fill();
+
+      // Bottom plot: y(x)
+      var yTitleY = 186;
+      var yAxisY = 208;
+      var yPlotH = 92;
+      ctx.fillStyle = '#E8E2D5';
+      ctx.font = '700 11px sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Sehim y(x) (uçta max)', rLeft, yTitleY);
+
+      ctx.strokeStyle = '#3B4654';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(rLeft, yAxisY);
+      ctx.lineTo(rLeft + rW, yAxisY);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(107, 193, 245, 0.25)';
+      ctx.beginPath();
+      ctx.moveTo(rLeft, yAxisY);
+      for (var j = 0; j <= 40; j++) {
+        var uj = j / 40;
+        ctx.lineTo(rLeft + uj * rW, yAxisY + shapeAt(uj) * yPlotH);
+      }
+      ctx.lineTo(rLeft + rW, yAxisY);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = '#6BC1F5';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (var k = 0; k <= 40; k++) {
+        var uk = k / 40;
+        var xk = rLeft + uk * rW;
+        var yk = yAxisY + shapeAt(uk) * yPlotH;
+        if (k === 0) ctx.moveTo(xk, yk);
+        else ctx.lineTo(xk, yk);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = '#6BC1F5';
+      ctx.font = '600 10px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('-' + st.ymax_mm.toFixed(1) + ' mm', rLeft + rW, yAxisY + yPlotH + 13);
+
+      var ypX = rLeft + uP * rW;
+      var ypY = yAxisY + shapeAt(uP) * yPlotH;
+      ctx.beginPath();
+      ctx.arc(ypX, ypY, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = '#F6BE5C';
+      ctx.fill();
+    }
+
+    syncUI();
+    var unbindResize = bindResize(shell.canvas.parentElement, draw);
+    return { destroy: function () { unbindResize(); } };
+  }
+
   global.DIF_SIMS = {
     mount: function (containerEl, simId, preset) {
       if (!containerEl) return { destroy: function () {} };
@@ -1922,6 +2350,7 @@
       if (simId === 'sivi') return mountSivi(containerEl, preset);
       if (simId === 'egik') return mountEgik(containerEl, preset);
       if (simId === 'atalet') return mountAtalet(containerEl, preset);
+      if (simId === 'kiris') return mountKiris(containerEl, preset);
       return mountDuvar(containerEl, preset);
     }
   };

@@ -560,6 +560,73 @@
       finalOde: R`$$I_{\text{taban}} = \int_0^h y^2 b\left(1-\frac{y}{h}\right)dy = \frac{bh^3}{12}, \qquad I_{\text{kutu}} = \frac{BH^3 - bh^3}{12}$$`,
       finalBc: R`$$\bar{y} = \frac{h}{3} \implies I_{\bar{x}} = \frac{bh^3}{12} - \frac{bh}{2}\left(\frac{h}{3}\right)^2 = \frac{bh^3}{36}$$`,
       methodTag: 'Değişken şerit integrali + Steiner'
+    },
+
+    {
+      id: 'kiris',
+      title: 'Kiriş Sehimi (2. Mertebe · Sınav Tipi)',
+      badge: 'M6 · Sınav Tipi',
+      kind: 'core',
+      prompt: R`Sınavda verilen $\frac{d^2y}{dx^2}=\frac{M(x)}{EI}$ denklemiyle ankastre konsol kirişin ($x=0$ sabit, $x=L$'de aşağı $P$ yükü) maksimum çökmesi $y_{\max}$'ı kur ve bul.`,
+      diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="150" rx="10" fill="#0f172a"/>
+  <rect x="42" y="25" width="12" height="90" fill="#334155" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="42" y1="35" x2="32" y2="45" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="42" y1="55" x2="32" y2="65" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="42" y1="75" x2="32" y2="85" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="42" y1="95" x2="32" y2="105" stroke="#64748b" stroke-width="1.3"/>
+  <line x1="54" y1="56" x2="295" y2="56" stroke="#94a3b8" stroke-width="3"/>
+  <path d="M 54 56 Q 175 58 295 104" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <line x1="295" y1="22" x2="295" y2="50" stroke="#f43f5e" stroke-width="2.5"/>
+  <polygon points="295,54 290,45 300,45" fill="#f43f5e"/>
+  <text x="303" y="38" fill="#fda4af" font-size="12" font-family="sans-serif">P</text>
+  <line x1="295" y1="56" x2="295" y2="104" stroke="#34d399" stroke-width="1.4" stroke-dasharray="2 2"/>
+  <text x="302" y="88" fill="#34d399" font-size="11">y_max</text>
+  <text x="58" y="46" fill="#cbd5e1" font-size="10">x=0 (y=0, y'=0)</text>
+  <text x="242" y="126" fill="#7dd3fc" font-size="10">x=L (M=0)</text>
+  <text x="80" y="136" fill="#fbbf24" font-size="10">y'' = M(x)/(EI),  M(x) = -P(L-x)</text>
+</svg>`,
+      stages: [
+        {
+          title: 'Adım 1 · Moment',
+          question: R`Boyu $L$ olan ankastre kirişin serbest ucuna ($x=L$) aşağı $P$ yükü etki ediyor. $x$ kesitindeki eğilme momenti $M(x)$ hangisidir?`,
+          opts: [
+            { label: R`$M(x) = -P(L - x) = -PL + Px$`, ok: true, fb: R`Doğru! $x$ kesitinin uçtaki $P$ kuvvetine kolu $(L-x)$'tir; duvarda ($x=0$) $M=-PL$, serbest uçta ($x=L$) $M=0$ olur.` },
+            { label: R`$M(x) = -PL$ (kiriş boyunca sabit)`, ok: false, fb: R`Moment sabit değildir! $x$ değiştikçe kuvvet kolu $(L-x)$ değişir.` },
+            { label: R`$M(x) = +Px$`, ok: false, fb: R`Bu ifadede $x=0$ duvarında moment sıfır, serbest uçta $PL$ çıkar — fiziksel olarak tam tersidir!` }
+          ]
+        },
+        {
+          title: 'Adım 2 · İntegral',
+          question: R`$\frac{d^2y}{dx^2} = \frac{P}{EI}(-L + x)$ denkleminde $E, I$ için sayı verilmemiş. $y(x)$'e geçmek için doğru adım nedir?`,
+          opts: [
+            { label: R`$E, I, P$'yi sabit taşıyıp iki kez integral al: $y(x) = \frac{P}{EI}\!\left(-\frac{Lx^2}{2}+\frac{x^3}{6}\right) + C_1 x + C_2$`, ok: true, fb: R`Aynen! Verilmeyen $E, I$ uydurulmaz, sembolik taşınır ve iki integral $C_1 x + C_2$ sabitlerini getirir.` },
+            { label: R`İki kez türev al: $y(x) = \frac{P}{EI}$`, ok: false, fb: R`Dersteki ilk tuzak! $y''$'den $y$'ye inmek için türev değil İNTEGRAL alınır.` },
+            { label: R`Tek integral yeterlidir: $y(x) = \frac{P}{EI}\left(-Lx + \frac{x^2}{2}\right) + C_1$`, ok: false, fb: R`Tek integral sadece eğimi ($dy/dx$) verir; çökme $y(x)$ için ikinci integral şarttır.` }
+          ]
+        },
+        {
+          title: 'Adım 3 · Sınır Şartı',
+          question: R`$C_1$ ve $C_2$'yi bulmak için ankastre mesnet ($x=0$) sınır şartları hangisidir?`,
+          opts: [
+            { label: R`$y(0) = 0$ ve $\left.\frac{dy}{dx}\right|_{x=0} = y'(0) = 0$`, ok: true, fb: R`Mükemmel! Ankastre duvarda ne çökme ($y=0$) ne de dönme ($y'=0$) vardır → $C_1=0, C_2=0$.` },
+            { label: R`$P = 0$ iken $y = 0$ ve $P = 0$ iken $y' = 0$`, ok: false, fb: R`Hoca'nın derste uyardığı tuzak! $P$ sabit parametredir, bağımsız değişken değildir; sınır şartı yalnız $x$ ile yazılır.` },
+            { label: R`$y(0) = 0$ ve $y(L) = 0$`, ok: false, fb: R`$x=L$ serbest uçtur; orada çökme sıfır değil tam tersine MAKSİMUMLUK noktasıdır!` }
+          ]
+        },
+        {
+          title: 'Adım 4 · Sonuç',
+          question: R`$y(x) = \frac{P}{EI}\!\left(-\frac{Lx^2}{2}+\frac{x^3}{6}\right)$ bulunduktan sonra maksimum çökme $y_{\max}$ nerede ve kaçtır?`,
+          opts: [
+            { label: R`Serbest uçta ($x=L$): $y_{\max} = y(L) = -\frac{PL^3}{3EI}$`, ok: true, fb: R`Tam isabet! $-\frac{1}{2}+\frac{1}{6}=-\frac{2}{6}=-\frac{1}{3}$ verir; eksi işareti aşağı yönlü çökmeyi gösterir.` },
+            { label: R`$x=L$'de $M(L)=0$ olduğu için $y_{\max}=0$ olur`, ok: false, fb: R`Moment ile çökme aynı şey değildir! Moment uçta sıfırdır ama biriken eğrilik yüzünden çökme uçta maksimumdur.` },
+            { label: R`Serbest uçta ($x=L$): $y_{\max} = -\frac{PL^3}{2EI}$`, ok: false, fb: R`$\frac{x^3}{6}$ terimini unuttun: $-\frac{1}{2}+\frac{1}{6} = -\frac{1}{3}$ yapar, $-\frac{1}{2}$ değil.` }
+          ]
+        }
+      ],
+      finalOde: R`$$\frac{d^2y}{dx^2}=\frac{-PL+Px}{EI} \implies y(x)=\frac{P}{EI}\!\left(-\frac{Lx^2}{2}+\frac{x^3}{6}\right)+C_1 x+C_2$$`,
+      finalBc: R`$$y(0)=0,\quad y'(0)=0 \implies C_1=C_2=0,\quad y_{\max}=y(L)=-\frac{PL^3}{3EI}$$`,
+      methodTag: '2 kez integral + Ankastre sınır şartları'
     }
   ];
 
@@ -738,6 +805,50 @@
         { text: R`Şeridi $dA = b\cdot y$ yazmak (doğrusu $b\,dy$) ve Hooke yasasında $\Delta L$'yi $y$'ye çevirmemek`, ok: true, fb: R`Kesinlikle! Kalınlık $dy$ olduğu için $dA=b\,dy$'dir ve integralin tek değişkenli olması için $\Delta L \propto y$ yazılmalıdır.` },
         { text: R`Sınırları $[-h/2, h/2]$ almak ve $b$'yi sabit tutmak`, ok: false, fb: R`Merkez ekseni için $[-h/2, h/2]$ sınırları ve $b$ genişliği tamamen doğrudur.` },
         { text: R`Kütle atalet momenti yerine $\int y^2\,dA$ kullanmak`, ok: false, fb: R`Kiriş eğilmesinde kullanılan zaten Alan Atalet Momenti $\int y^2\,dA$'dır.` }
+      ]
+    },
+    {
+      id: 'rd17',
+      tag: 'Kiriş · Sınır Şartı Tuzağı',
+      scenario: R`Ankastre kiriş sehim probleminde $y(x) = \frac{P}{EI}\left(-\frac{Lx^2}{2}+\frac{x^3}{6}\right) + C_1 x + C_2$ elde ediliyor. Bir öğrenci sınır şartı olarak "$P = 0$ iken $y = 0$" öneriyor.`,
+      question: R`Osman Hoca bu öneriye derste ne dedi?`,
+      opts: [
+        { text: R`Fiziksel olarak doğru ama ODE'nin sınır şartı DEĞİLDİR; sınır şartı bağımsız değişken $x$ ile yazılır ($y(0)=0, y'(0)=0$)`, ok: true, fb: R`Birebir hocanın sözü! $P$ bir parametredir; $C_1, C_2$'yi bulmak için $x$'e bağlı sınır şartları ($x=0$'da $y=0$ ve $y'=0$) şarttır.` },
+        { text: R`Doğrudur, $P=0$ yazılınca $C_1$ ve $C_2$ doğrudan bulunur`, ok: false, fb: R`$P=0$ koyarsan $y=C_1 x+C_2$ kalır; $x$ belirsiz olduğu için tek başına $C_1, C_2$ belirlenmez ve ODE'nin sınır şartı tanımına aykırıdır.` },
+        { text: R`Fiziksel olarak da yanlıştır, $P=0$ iken kiriş çöker`, ok: false, fb: R`Ağırlıksız modelde $P=0$ iken çökme olmaz; sorun fiziksel değil, $P$'nin bağımsız değişken olmamasıdır.` }
+      ]
+    },
+    {
+      id: 'rd18',
+      tag: 'Kiriş · Moment vs Çökme',
+      scenario: R`Ankastre konsol kirişte $M(x) = -P(L-x)$ olduğu için serbest uçta $M(L) = 0$ çıkar.`,
+      question: R`$x=L$ noktasında moment sıfır olmasına rağmen çökme $|y|$ neden tam bu noktada maksimumdur?`,
+      opts: [
+        { text: R`Moment başka, çökme başkadır: duvarda maksimum olan eğrilik ($y''=M/(EI)$) kiriş boyunca iki kez entegre edilerek serbest uçta en büyük yer değiştirmeyi biriktirir`, ok: true, fb: R`Mükemmel fiziksel sezgi! $x=0$'da eğrilik en büyük, $x=L$'de ise toplam eğim ve çökme en büyüktür.` },
+        { text: R`$M(L)=0$ olduğu için $x=L$'de çökme de aslında sıfırdır`, ok: false, fb: R`Cetveli masaya bastırıp ucundan ittiğinde en çok oynayan yer serbest uçtur!` },
+        { text: R`Çünkü $x=L$'de $EI$ sıfıra gider`, ok: false, fb: R`$E$ ve $I$ kiriş boyunca sabittir.` }
+      ]
+    },
+    {
+      id: 'rd19',
+      tag: 'Kiriş · Küçük Sehim',
+      scenario: R`Eğrilik geometrisinden $\frac{1}{R} = \frac{d^2y/dx^2}{[1+(dy/dx)^2]^{3/2}}$ elde edildi.`,
+      question: R`Bu doğrusal olmayan ifade mühendislik uygulamalarında nasıl $\frac{d^2y}{dx^2} = \frac{M}{EI}$ haline gelir?`,
+      opts: [
+        { text: R`Rijit mühendislik malzemelerinde eğim çok küçük olduğundan $(dy/dx)^2 \approx 0$ ihmal edilir ve payda $1$ olur`, ok: true, fb: R`Doğru! Küçük sehim yaklaşımı paydadaki $(y')^2$ terimini sıfırlayıp denklemi doğrusal yapar.` },
+        { text: R`Paydadaki $1$ ihmal edilip $(y')^3$ alınır`, ok: false, fb: R`$y' \ll 1$ olduğu için ihmal edilen terim $1$ değil $(y')^2$'dir.` },
+        { text: R`Kiriş boyu $L \to \infty$ kabul edilir`, ok: false, fb: R`Yaklaşım boyla değil eğimin küçüklüğüyle ($|y'| \ll 1$) ilgilidir.` }
+      ]
+    },
+    {
+      id: 'rd20',
+      tag: 'Sınav Formatı · 2. Mertebe',
+      scenario: R`Final sınavında 2. mertebe bir mühendislik problemi ($\frac{d^2y}{dx^2}=\frac{M}{EI}$ gibi) soruldu ve soruda $E$ ile $I$ için sayısal değer verilmedi.`,
+      question: R`Hocanın 14 Aralık dersindeki açıklamasına göre sınavda doğru strateji nedir?`,
+      opts: [
+        { text: R`Sıfırdan türetim istenmez (denklem verilir); $E, I$ sayısı yoksa uydurmadan sabit olarak taşıyıp $M(x)$, iki integral ve sınır şartlarıyla sembolik $y_{\max}$'ı bul`, ok: true, fb: R`Tam olarak hocanın istediği sınav davranışı: olmayan sayıyı uydurma, $E, I$'yı sabit taşı ve ODE'yi eksiksiz çöz!` },
+        { text: R`Çelik için $E=200\text{ GPa}$ ve $I=bh^3/12$ değerlerini kendin uydurup sayısal sonuç çıkar`, ok: false, fb: R`Hoca açıkça uyardı: "Verilmemiş bir şeyi sınavda yaratmaya kalkarsan o senin sorunun; $E$ ve $I$'yı sabit olarak taşıyacaksın!"` },
+        { text: R`$E$ ve $I$ verilmediği için soruyu 1. mertebeye indirip çöz`, ok: false, fb: R`2. mertebe denklemde iki kez integral alıp 2 sınır şartı koyman gerekir.` }
       ]
     }
   ];
@@ -1120,6 +1231,63 @@
             R`Steiner teoremi ($\bar{y}=${h}/3$): $I_{\bar{x}} = \frac{bh^3}{12} - \frac{bh}{2}\left(\frac{h}{3}\right)^2 = \frac{bh^3}{36} = ${fmt(Ixbar, 2)}\text{ cm}^4$.`
           ],
           summaryMath: R`$$I_{\text{taban}} = ${fmt(Itaban, 2)}\text{ cm}^4, \qquad I_{\bar{x}} = ${fmt(Ixbar, 2)}\text{ cm}^4$$`
+        };
+      }
+    },
+
+    {
+      id: 'gen-kiris',
+      title: 'Ankastre Kirişte Maksimum Sehim',
+      badge: 'M6 · Sayısal (2. Mertebe)',
+      make() {
+        const P_kN = pick([4, 6, 8, 10, 12, 15]);
+        const L = pick([2, 2.5, 3, 4]);
+        const E_GPa = pick([70, 200, 210]);
+        const I_cm4 = pick([2000, 4000, 5000, 8000]);
+
+        const P_N = P_kN * 1000;
+        const E_Pa = E_GPa * 1e9;
+        const I_m4 = I_cm4 * 1e-8;
+        const Mmax_kNm = P_kN * L;
+        const ymax_m = (P_N * Math.pow(L, 3)) / (3 * E_Pa * I_m4);
+        const ymax_mm = ymax_m * 1000;
+
+        return {
+          prompt: R`Sol ucu ($x=0$) duvara ankastre sabitlenmiş, boyu $L = ${fmt(L, 1)}\text{ m}$, elastisite modülü $E = ${E_GPa}\text{ GPa}$ ve kesit atalet momenti $I = ${I_cm4}\text{ cm}^4$ olan konsol kirişin serbest ucuna ($x=L$) aşağı doğru $P = ${P_kN}\text{ kN}$ tekil yük uygulanıyor. Verilen $\frac{d^2y}{dx^2}=\frac{M(x)}{EI}$ denkleminden duvardaki maksimum moment büyüklüğünü ($|M_{\max}|$) ve serbest uçtaki maksimum çökme büyüklüğünü ($|y_{\max}|$) hesaplayınız.`,
+          fields: [
+            {
+              key: 'Mmax',
+              label: 'Duvar momenti büyüklüğü |M_max|',
+              unit: 'kN·m',
+              ans: Number(Mmax_kNm.toFixed(2)),
+              tol: 0.2,
+              traps: [
+                { check: v => Math.abs(v - (-Mmax_kNm)) < 0.2, msg: R`Büyüklük ($|M_{\max}|$) istendiği için pozitif yazmalısın; işaretli değeri $-${fmt(Mmax_kNm, 1)}\text{ kN}\cdot\text{m}$'dir.` },
+                { check: v => Math.abs(v - P_kN * L * 1000) < 50, msg: R`Değeri $\text{N}\cdot\text{m}$ yazdın; $\text{kN}\cdot\text{m}$ için $1000$'e böl!` }
+              ]
+            },
+            {
+              key: 'ymax',
+              label: 'Maksimum çökme büyüklüğü |y_max|',
+              unit: 'mm',
+              ans: Number(ymax_mm.toFixed(2)),
+              tol: Math.max(0.25, ymax_mm * 0.03),
+              traps: [
+                { check: v => Math.abs(v - (-ymax_mm)) < Math.max(0.3, ymax_mm * 0.04), msg: R`Büyüklük ($|y_{\max}|$) istendiği için pozitif değer gir; aşağı yönlü işaretli değer $-${fmt(ymax_mm, 2)}\text{ mm}$'dir.` },
+                { check: v => Math.abs(v - ymax_m) < Math.max(0.002, ymax_m * 0.05), msg: R`Sonucu metre (m) olarak yazdın; mm için $1000$ ile çarp!` },
+                { check: v => Math.abs(v - ymax_mm * 3) < Math.max(0.6, ymax_mm * 0.1), msg: R`Paydadaki $3$ katsayısını unuttun! $y_{\max}=-\frac{PL^3}{3EI}$ olmalıdır.` },
+                { check: v => Math.abs(v - (ymax_mm * 3) / 2) < Math.max(0.5, ymax_mm * 0.08), msg: R`$1/3$ yerine $1/2$ kullandın! İntegralde $-\frac{L^3}{2}+\frac{L^3}{6}=-\frac{L^3}{3}$ gelir.` },
+                { check: v => Math.abs(v - ymax_mm / L) < Math.max(0.3, (ymax_mm / L) * 0.06), msg: R`$L^3$ yerine $L^2$ kullandın! Maksimum çökme boyun küpüyle ($L^3$) orantılıdır.` }
+              ]
+            }
+          ],
+          solutionSteps: [
+            R`SI dönüşümü: $P = ${P_N}\text{ N}$, $E = ${E_GPa}\times 10^9\text{ Pa}$, $I = ${I_cm4}\times 10^{-8}\text{ m}^4 = ${fmt(I_m4 * 1e5, 2)}\times 10^{-5}\text{ m}^4$.`,
+            R`Moment: $M(x) = -P(L-x) = -PL + Px \implies |M_{\max}| = |M(0)| = (${P_kN})(${fmt(L, 1)}) = ${fmt(Mmax_kNm, 2)}\text{ kN}\cdot\text{m}$.`,
+            R`İki kez integral + ankastre şartlar ($y(0)=0, y'(0)=0 \Rightarrow C_1=C_2=0$): $y(x) = \frac{P}{EI}\!\left(-\frac{Lx^2}{2}+\frac{x^3}{6}\right)$.`,
+            R`Serbest uç ($x=L$): $|y_{\max}| = \frac{PL^3}{3EI} = \frac{(${P_N})(${fmt(L, 1)})^3}{3(${E_GPa}\times 10^9)(${I_cm4}\times 10^{-8})} = ${fmt(ymax_m, 5)}\text{ m} = ${fmt(ymax_mm, 2)}\text{ mm}$.`
+          ],
+          summaryMath: R`$$|M_{\max}| = ${fmt(Mmax_kNm, 2)}\text{ kN}\cdot\text{m}, \qquad |y_{\max}| = \frac{PL^3}{3EI} = ${fmt(ymax_mm, 2)}\text{ mm}$$`
         };
       }
     }

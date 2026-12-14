@@ -176,7 +176,7 @@
       '<section class="hero">',
       '  <div class="kicker">MAT 219 · FİNAL MODELLEME ATÖLYESİ</div>',
       '  <h1>Fiziksel olaydan <em>diferansiyel denkleme</em></h1>',
-      '  <p class="ozet">Slayttaki 5 ana mühendislik modelini ve hocanın sınavda çevirebileceği 4 yakın varyasyonu tek bir 4 adımlı kalıpla, canlı fizik laboratuvarlarıyla ve adım adım denklem kurucusuyla kavra.</p>',
+      '  <p class="ozet">Dersteki ' + models.length + ' ana mühendislik modelini ve hocanın sınavda çevirebileceği ' + variations.length + ' yakın varyasyonu tek bir 4 adımlı kalıpla, canlı fizik laboratuvarlarıyla ve adım adım denklem kurucusuyla kavra.</p>',
       '  <div class="tuslar">',
       '    <a class="tus koyu" href="#/model/duvar"><span class="led"></span>M1\'den Başla</a>',
       '    <a class="tus" href="#/kur"><span class="led"></span>Denklemi Sen Kur</a>',
@@ -186,15 +186,15 @@
 
       '<div class="bolum-bas">',
       '  <div><span class="no">TEK KALIP</span><h2>4 Adımda Modelleme Reçetesi</h2></div>',
-      '  <span class="dim kucuk mono">Tüm 9 problem aynı iskeletle kurulur</span>',
+      '  <span class="dim kucuk mono">Tüm ' + (models.length + variations.length) + ' problem aynı iskeletle çözülür</span>',
       '</div>',
       '<div class="recete-grid">' + recipeHtml + '</div>',
       examFormatHtml,
 
-      '<div class="bant"><h2>5 Ana Slayt Modeli</h2><span>Doğrudan ders notlarından · Simülasyon + Türetim + Örnek</span></div>',
+      '<div class="bant"><h2>' + models.length + ' Ana Ders Modeli</h2><span>Doğrudan ders notlarından · Simülasyon + Türetim + Örnek</span></div>',
       '<div class="izgara">' + models.map(tileHtml).join('') + '</div>',
 
-      '<div class="bant"><h2>4 Yakın Sınav Varyasyonu · Hoca değiştirip sorarsa?</h2><span>Aynı fizik yasası, tek değişen koşul</span></div>',
+      '<div class="bant"><h2>' + variations.length + ' Yakın Sınav Varyasyonu · Hoca değiştirip sorarsa?</h2><span>Aynı fizik yasası, tek değişen koşul</span></div>',
       '<div class="izgara">' + variations.map(tileHtml).join('') + '</div>'
     ].join('');
   }
@@ -271,9 +271,9 @@
       '<div class="konu-serit">' + all.map(function (x) { return sidebarLink(x, true); }).join('') + '</div>',
       '<div class="konu-duzen">',
       '  <aside class="konu-sol">',
-      '    <div class="grup-bas">5 Ana Slayt Modeli</div>',
+      '    <div class="grup-bas">' + models.length + ' Ana Ders Modeli</div>',
            models.map(function (x) { return sidebarLink(x, false); }).join(''),
-      '    <div class="grup-bas">4 Yakın Sınav Varyasyonu</div>',
+      '    <div class="grup-bas">' + variations.length + ' Yakın Sınav Varyasyonu</div>',
            variations.map(function (x) { return sidebarLink(x, false); }).join(''),
       '  </aside>',
       '  <div class="konu-sag">',

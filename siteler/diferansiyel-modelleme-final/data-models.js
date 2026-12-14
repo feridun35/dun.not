@@ -34,14 +34,14 @@
 
   const examFormat = [
     {
-      tag: 'SINAV TİPİ 1 · KOMPLE MODELLE',
-      title: 'Sıfırdan Türetim (Hazır Formül Yok)',
-      body: R`Hoca derste açıkça vurguladı: "İkisini de sınavda soracağım." Temel yasalar ($F=ma$, $P\cdot A=mg$, enerji dengesi, $\sigma=ky$) dışında hazır formül beklemeden diferansiyel denklemi veya $I_x = \int y^2\,dA \to bh^3/12$ hesabını satır satır kurman istenir. $dA=b\,dy$ soruda verilmez!`
+      tag: 'SINAV TİPİ 1 · 1. MERTEBE KOMPLE MODELLE',
+      title: '1. Mertebe: Sıfırdan Denklem Kur',
+      body: R`Hoca 14 Aralık dersinde kesinleştirdi: "Kesinlikle bir tane 1. mertebe modelleme soracağız." Temel yasalar ($F=ma$, enerji dengesi, $dP=0$, $I_x=\int y^2\,dA$) dışında hazır formül veya $dA=b\,dy$ verilmeden diferansiyel denklemi sıfırdan kurman istenir.`
     },
     {
-      tag: 'SINAV TİPİ 2 · VERİLEN MODELİ ÇÖZ & TUZAK YAKALA',
-      title: 'Denklemi Uygula veya Sınır Şartını Denetle',
-      body: R`Hoca denklemi hazır verip sayısal çözmeni ya da "şu sınır şartı doğru mudur?" diye sorabilir. Derste verdiği 10 puanlık örnek tuzak: dönen kapta $r=R$'de $z=h_0$ yazmak YANLIŞTIR ($h_0$ durgun seviyedir, dönme eğrisinde değil!).`
+      tag: 'SINAV TİPİ 2 · 2. MERTEBE VERİLEN DENKLEMİ ÇÖZ & TUZAK YAKALA',
+      title: '2. Mertebe: Denklem Verilir, Sen Çöz & Sınır Şartı Koy',
+      body: R`Hoca açıkça söyledi: "2. mertebe için baştan çıkarın demem, çok ağır." Bunun yerine $\frac{d^2y}{dx^2}=\frac{M}{EI}$ gibi 2. mertebe denklemi + şekli hazır verir; verilmeyen $E, I$ sabitlerini sembolik taşıyıp $M(x)$ yazmanı, 2 kez integral alıp doğru sınır şartlarıyla $C_1, C_2$ ve $y_{\max}$'ı bulmanı (veya $r=R \Rightarrow z=h_0$ gibi sınır tuzağını yakalamanı) ister.`
     }
   ];
 
@@ -551,6 +551,114 @@
           why: R`Derste hocanın yanıtladığı kritik nokta: integralin yalnız $y$ üzerinden alınabilmesi için doğrusal uzama / üçgen benzerliği kullanılarak $\Delta L$ değişkeni $y$'ye bağlanır.`
         }
       ]
+    },
+    {
+      id: 'kiris',
+      no: 'M6',
+      kind: 'core',
+      badge: 'Mukavemet · 2. Mertebe',
+      title: 'Kiriş Eğilmesi ve Maksimum Sehim (Euler–Bernoulli)',
+      shortTitle: 'Kiriş Sehimi',
+      source: '14 Aralık 2026 Dersi · 2. Mertebe Modelleme',
+      simId: 'kiris',
+      simPreset: { P: 10, L: 3, E: 200, I: 4000, xFrac: 1 },
+      odeSummary: R`$$\frac{1}{R} = \frac{M}{EI} \;\xrightarrow{\text{küçük eğim}}\; \frac{d^2y}{dx^2} = \frac{M(x)}{EI} \implies y_{\max} = -\frac{PL^3}{3EI}$$`,
+      oneLiner: R`Mekanik ($\frac{1}{R}=\frac{M}{EI}$) ile eğrilik geometrisi ($\frac{1}{R}\approx y''$) birleşir; sınavda 2. mertebe denklem hazır verilir, $M(x)$, iki integral ve ankastre sınır şartlarıyla $y_{\max}$ bulunur.`,
+      intuition: R`Bir cetveli masanın kenarına sımsıkı bastırıp (ankastre mesnet, $x=0$) serbest ucundan ($x=L$) aşağı doğru $P$ kuvvetiyle bastır. Duvardaki noktada cetvel ne aşağı inebilir ($y(0)=0$) ne de dönebilir ($y'(0)=0$). Eğilme momenti duvarda en büyüktür ($|M|=PL$), serbest uçta sıfırdır ($M(L)=0$). Ancak eğrilik kiriş boyunca integralle biriktiği için en büyük çökme (sehim) serbest uçta ($x=L$) ortaya çıkar. Çelik/alüminyum gibi rijit malzemelerde eğim çok küçük olduğundan $(y')^2 \approx 0$ ihmal edilir ve denklem doğrusal $\frac{d^2y}{dx^2}=\frac{M}{EI}$ haline gelir (ANSYS ve Mukavemet II'nin temel denklemi).`,
+      steps: [
+        {
+          no: '1',
+          label: 'MEKANİK',
+          title: 'Mukavemet zinciri: ε → σ → dF → M',
+          body: R`Eğrilik yarıçapı $R$ ve açı $d\theta$ iken nötr eksen uzunluğu $L_0=R\,d\theta$, $y$ uzaklıktaki lifin uzunluğu $L=(R+y)\,d\theta$ olur. Birim uzama $\varepsilon=y/R$, Hooke yasası $\sigma=E\varepsilon=Ey/R$ ve kesit momenti $M=\int y\,\sigma\,dA=\frac{E}{R}\int y^2\,dA=\frac{EI}{R}$ elde edilir.`,
+          math: R`$$\varepsilon = \frac{y}{R} \;\to\; \sigma = \frac{Ey}{R} \;\to\; M = \frac{E}{R}\underbrace{\int y^2\,dA}_{I} \implies \frac{1}{R} = \frac{M}{EI}$$`
+        },
+        {
+          no: '2',
+          label: 'GEOMETRİ',
+          title: 'Eğrilik formülü ve küçük sehim yaklaşımı',
+          body: R`Yay uzunluğu $ds=R\,d\theta$ ile Pisagor'dan $\frac{ds}{dx}=\sqrt{1+(y')^2}$ ve $\theta=\arctan(y')$ türevinden tam eğrilik bulunur. Rijit mühendislik malzemelerinde eğim çok küçük olduğu için $\left(\frac{dy}{dx}\right)^2 \approx 0$ alınır ve denklem doğrusallaşır.`,
+          math: R`$$\frac{1}{R} = \frac{d^2y/dx^2}{\left[1+(dy/dx)^2\right]^{3/2}} \;\xrightarrow{y'\approx 0}\; \frac{d^2y}{dx^2} = \frac{M(x)}{EI}$$`
+        },
+        {
+          no: '3',
+          label: 'MOMENT & İNTEGRAL',
+          title: 'M(x) fonksiyonunu yaz ve iki kez integral al',
+          body: R`Sınavda 2. mertebe denklem hazır verilir; $E, I$ sayısı yoksa uydurmadan sabit olarak taşınır. Ankastre kirişte $x$ kesitindeki moment $M(x)=-P(L-x)=-PL+Px$ yazılır ve $y(x)$'e inmek için türev değil İKİ KEZ İNTEGRAL alınır.`,
+          math: R`$$\frac{dy}{dx} = \frac{P}{EI}\!\left(-Lx + \frac{x^2}{2}\right) + C_1, \qquad y(x) = \frac{P}{EI}\!\left(-\frac{Lx^2}{2} + \frac{x^3}{6}\right) + C_1 x + C_2$$`
+        },
+        {
+          no: '4',
+          label: 'SINIR ŞARTI',
+          title: 'Ankastre uçta (x=0) C₁, C₂ bul ve y_max çıkar',
+          body: R`2. mertebe denklem için bağımsız değişken $x$ cinsinden 2 sınır şartı gerekir. Ankastre mesnette ($x=0$) çökme ve dönme yoktur: $y(0)=0 \Rightarrow C_2=0$ ve $y'(0)=0 \Rightarrow C_1=0$. Maksimum çökme serbest uçta ($x=L$) bulunur.`,
+          math: R`$$y(x) = \frac{P}{EI}\!\left(-\frac{Lx^2}{2}+\frac{x^3}{6}\right) \implies y_{\max} = y(L) = -\frac{PL^3}{3EI}$$`
+        }
+      ],
+      kanca: R`Sınavda 2. mertebe denklem $\frac{d^2y}{dx^2}=\frac{M}{EI}$ HAZIR VERİLİR! Sayı yoksa $E, I$'yı sabit taşı; $M(x)=-PL+Px$ yaz; iki kez İNTEGRAL al; ankastre $y(0)=0, y'(0)=0$ koy → $y_{\max}=-\frac{PL^3}{3EI}$!`,
+      tuzak: R`Derste çıkan 3 büyük tuzak: (1) $y''$'den $y$'ye giderken türev değil İNTEGRAL al; (2) "$P=0$ iken $y=0$" fiziksel olarak doğru ama diferansiyel denklemin sınır şartı DEĞİLDİR (sınır şartı yalnız $x$ ile $y, y'$ arasında yazılır!); (3) "$x=L$'de moment sıfır, çökme neden maksimum?" yanılgısına düşme — moment duvarda max, çökme serbest uçta birikir!`,
+      example: {
+        title: 'Derste Çözülen Sınav Tipi Örnek · Ankastre Konsol Kiriş',
+        given: [
+          R`Verilen ODE: $\frac{d^2y}{dx^2} = \frac{M(x)}{EI}$`,
+          R`Ankastre uç: $x = 0$ (sabit mesnet)`,
+          R`Serbest uç ($x = L$): aşağı tekil yük $P$`,
+          R`$E, I, P, L$ sembolik (sayısal kontrol: $P=10\text{ kN}, L=3\text{ m}, E=200\text{ GPa}, I=4000\text{ cm}^4$)`
+        ],
+        question: R`Verilen 2. mertebe diferansiyel denklemi kullanarak ankastre kirişin elastik eğrisini $y(x)$ ve serbest uçtaki maksimum çökme miktarını $y_{\max}$ sembolik olarak bulunuz (ardından verilen sayılarla mm cinsinden kontrol ediniz).`,
+        steps: [
+          {
+            q: R`1. $E$ ve $I$ için sayı verilmemişken ne yapmalı ve $x$ kesitindeki moment $M(x)$ nasıl yazılır?`,
+            a: R`Verilmeyen $E$ ve $I$ sabit olarak aynen taşınır (uydurulmaz). $x$ kesitinden serbest uca uzaklık $(L-x)$ olduğundan $M(x) = -P(L-x) = -PL + Px$ yazılır: $\frac{d^2y}{dx^2} = \frac{P}{EI}(-L+x)$.`
+          },
+          {
+            q: R`2. $\frac{d^2y}{dx^2}$'den $y(x)$'e geçmek için iki kez integral alındığında ne elde edilir?`,
+            a: R`1. integral (eğim): $\frac{dy}{dx} = \frac{P}{EI}(-Lx + \frac{x^2}{2}) + C_1$. 2. integral (sehim): $y(x) = \frac{P}{EI}(-\frac{Lx^2}{2} + \frac{x^3}{6}) + C_1 x + C_2$.`
+          },
+          {
+            q: R`3. $C_1$ ve $C_2$'yi bulmak için doğru sınır şartları nedir (ve neden "$P=0 \Rightarrow y=0$" yazılmaz)?`,
+            a: R`Sınır şartı bağımsız değişken $x$ üzerinden yazılır ($P$ sabit parametredir). Ankastre uçta ($x=0$) çökme ve eğim sıfırdır: $y(0)=0 \implies C_2=0$ ve $y'(0)=0 \implies C_1=0$.`
+          },
+          {
+            q: R`4. Maksimum çökme $y_{\max}$ nerede oluşur ve sembolik + sayısal değeri kaçtır?`,
+            a: R`En büyük çökme serbest uçta ($x=L$) oluşur: $y_{\max}=y(L)=\frac{P}{EI}(-\frac{L^3}{2}+\frac{L^3}{6})=-\frac{PL^3}{3EI}$. Sayısal kontrol ($I=4000\times 10^{-8}=4\times 10^{-5}\text{ m}^4$): $y_{\max}=-\frac{(10^4)(3^3)}{3(200\times 10^9)(4\times 10^{-5})}=-0{,}01125\text{ m}=-11{,}25\text{ mm}$.`
+          }
+        ],
+        result: R`$$y(x) = \frac{P}{EI}\!\left(-\frac{Lx^2}{2}+\frac{x^3}{6}\right), \qquad y_{\max} = -\frac{PL^3}{3EI}\;(\approx -11{,}25\text{ mm})$$`,
+        slideNote: R`14 Aralık 2026 dersinde Osman Hoca'nın tahtada birebir çözdüğü final tipi 2. mertebe sorudur. Eksi işareti çökmenin aşağı ($-y$) yönde olduğunu gösterir.`
+      },
+      quiz: [
+        {
+          q: R`Ankastre kiriş denkleminde $C_1, C_2$'yi bulmak için "$P=0$ iken $y=0$" yazmak neden HATALIDIR?`,
+          opts: [
+            R`Fiziksel olarak yanlış olduğu için`,
+            R`$P$ sabit yük parametresidir; sınır şartı yalnız bağımsız değişken $x$ ile $y, y'$ arasında yazılır ($y(0)=0, y'(0)=0$)`,
+            R`Çünkü kirişte her zaman $C_1=C_2=1$ alınır`
+          ],
+          ans: 1,
+          why: R`Hoca derste özellikle uyardı: sınır şartı diferansiyel denklemin bağımsız değişkeni ($x$) ile bağımlı değişkeni ($y, y'$) arasında yazılmalıdır.`
+        },
+        {
+          q: R`Tam eğrilik formülü $\frac{1}{R}=\frac{y''}{[1+(y')^2]^{3/2}}$ mühendislikte neden $\frac{d^2y}{dx^2}$ olarak sadeleştirilir?`,
+          opts: [
+            R`Rijit mühendislik malzemelerinde eğim çok küçük olduğundan $(dy/dx)^2 \approx 0$ ihmal edilir`,
+            R`Elastisite modülü $E=0$ alındığı için`,
+            R`Sadece $x=0$ noktasında geçerli olduğu için`
+          ],
+          ans: 0,
+          why: R`Küçük sehim varsayımında eğim $y'\approx 0$ ve karesi $(y')^2\approx 0$ olduğundan payda $1$'e eşitlenir.`
+        },
+        {
+          q: R`Ankastre kirişin serbest ucunda ($x=L$) moment $M(L)=0$ iken çökme $|y|$ neden tam orada maksimumdur?`,
+          opts: [
+            R`Hesap hatasıdır; maksimum çökme $x=0$'da olur`,
+            R`Moment ile çökme farklıdır: moment duvarda maksimumdur ama eğrilik kiriş boyunca iki kez entegre edilerek uçta birikir`,
+            R`Çünkü serbest uçta $E$ ve $I$ sıfır olur`
+          ],
+          ans: 1,
+          why: R`Eğrilik $y''=M/(EI)$ duvarda en büyüktür; bu eğrilik kiriş boyunca eğime ($y'$), eğim de çökmeye ($y$) birikerek uçta maksimuma ulaşır.`
+        }
+      ]
     }
   ];
 
@@ -1039,6 +1147,26 @@
       phrase: 'Durgun yükseklik h₀ sınır tuzağı',
       math: R`$z_s(R) \neq h_0,\quad z_s(0) = h_c$`,
       note: R`$h_0$ dönmeden önceki durgun seviyedir; paraboloidin $r=R$ kenarı $h_0$’dan yüksektir, sınır şartı olarak $z_s(R)=h_0$ yazılmaz!`
+    },
+    {
+      phrase: 'Küçük sehim / küçük eğim varsayımı (kiriş)',
+      math: R`$\left(\frac{dy}{dx}\right)^2 \approx 0 \implies \frac{1}{R} \approx \frac{d^2y}{dx^2}$`,
+      note: R`Rijit mühendislik malzemelerinde eğim çok küçük olduğundan tam eğrilik paydası $1$ alınır.`
+    },
+    {
+      phrase: 'Ankastre (sabit) mesnet sınır şartları',
+      math: R`$y(0) = 0, \quad \left.\frac{dy}{dx}\right|_{x=0} = 0$`,
+      note: R`Duvara sabitlenen uçta hem çökme ($y$) hem dönme eğimi ($y'$) sıfırdır.`
+    },
+    {
+      phrase: 'Sınır şartı değişken kuralı (hoca tuzağı)',
+      math: R`$y(x_0), \; y'(x_0)$ — $P=0$ YAZILMAZ!`,
+      note: R`Sınır şartı mutlaka bağımsız değişken ($x$) ile bağımlı değişken ($y, y'$) arasında yazılır; yük $P$ parametredir.`
+    },
+    {
+      phrase: 'Ankastre konsol kiriş momenti ve maksimum sehim',
+      math: R`$M(x) = -P(L-x), \quad y_{\max} = -\frac{PL^3}{3EI}$`,
+      note: R`Moment duvarda max ($-PL$), uçta sıfır; çökme ise uçta ($x=L$) maksimumdur.`
     }
   ];
 
@@ -1090,6 +1218,14 @@
       ode: R`$I_x = \int_A y^2\,dA$`,
       bc: R`Sınırlar $y_{\min}\to y_{\max}$`,
       method: 'Belirli integral (+ Steiner teoremi)'
+    },
+    {
+      model: 'M6 · Kiriş Sehimi (2. Mertebe)',
+      slice: R`Nötr eksen yayı $ds = R\,d\theta$, lif $y$`,
+      law: R`$\frac{1}{R}=\frac{M}{EI}$ + küçük eğim ($y'\approx 0$)`,
+      ode: R`$\frac{d^2y}{dx^2} = \frac{M(x)}{EI}$ (sınavda verilir)`,
+      bc: R`Ankastre: $y(0)=0,\; y'(0)=0$`,
+      method: R`$M(x)$ yaz + 2 kez integral → $y(L)$`
     }
   ];
 
@@ -1236,7 +1372,31 @@
       id: 'fc24',
       cat: 'Sınav Formatı',
       q: R`Osman Hoca finalde modelleme konusunda hangi 2 soru tipini soracağını söyledi?`,
-      a: R`1) Sıfırdan komple modelleme (hazır formül veya $dA=b\,dy$ verilmeden türetim), 2) Verilen modeli çözme veya sınır şartı tuzağını ($r=R \Rightarrow z=h_0$ yanlışı gibi) yakalama.`
+      a: R`1) 1. mertebe sıfırdan komple modelleme (hazır formül veya $dA=b\,dy$ olmadan türetim), 2) 2. mertebe verilen denklemi ($y''=M/(EI)$ gibi) $M(x)$, integral ve sınır şartlarıyla çözme veya sınır tuzağını yakalama.`
+    },
+    {
+      id: 'fc25',
+      cat: 'M6 · Kiriş Sehimi',
+      q: R`Kiriş eğilmesi denkleminde $\frac{1}{R} = \frac{M}{EI}$ hangi 4 adımlı Mukavemet zincirinden çıkar?`,
+      a: R`Birim uzama ($\varepsilon=y/R$) → Hooke gerilmesi ($\sigma=Ey/R$) → Eleman kuvveti ($dF=\sigma\,dA$) → Toplam moment ($M=\int y\,dF=\frac{EI}{R}$).`
+    },
+    {
+      id: 'fc26',
+      cat: 'M6 · Kiriş Sehimi',
+      q: R`Tam eğrilik $\frac{1}{R}=\frac{y''}{[1+(y')^2]^{3/2}}$ neden mühendislikte $y''$ olarak yazılır?`,
+      a: R`Rijit metal/mühendislik malzemelerinde eğim çok küçük olduğundan $\left(\frac{dy}{dx}\right)^2 \approx 0$ ihmal edilir.`
+    },
+    {
+      id: 'fc27',
+      cat: 'M6 · Hoca Tuzağı',
+      q: R`Ankastre kiriş sorusunda "$P=0$ iken $y=0$" neden sınır şartı olarak KULLANILAMAZ?`,
+      a: R`Fiziksel olarak doğru olsa da $P$ bağımsız değişken değil sabit parametredir. Sınır şartı yalnız $x$ ile $y, y'$ arasında yazılır: $y(0)=0$ ve $y'(0)=0$.`
+    },
+    {
+      id: 'fc28',
+      cat: 'M6 · Kiriş Sehimi',
+      q: R`Uçtan $P$ yüklü, boyu $L$ olan ankastre konsol kirişte $M(x)$ ve maksimum çökme $y_{\max}$ formülleri nedir?`,
+      a: R`$M(x)=-P(L-x)=-PL+Px$ ve $y_{\max}=y(L)=-\frac{PL^3}{3EI}$. (Moment $x=L$'de sıfır olsa da çökme orada maksimumdur!)`
     }
   ];
 
