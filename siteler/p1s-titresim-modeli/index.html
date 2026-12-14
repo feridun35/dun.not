@@ -293,6 +293,19 @@
       <p>Motor durup kalkarken içindeki <b>rotor da hızlanmalı.</b> Kayış kasnağı çevirmek için rotoru da döndürmek zorunda; rotor <b>atalet momenti</b> $J$ ile direnir (ne olduğu Bölüm 3'teki kartta).</p>
       <p>Kafayla birlikte motorun içi de bir <b>ağırlık</b> gibi davranır.</p>
     </article>
+    <article class="kart sezgi">
+      <h3><span class="n">6.1b</span>Sözle: F ve M nereden geliyor?</h3>
+      <p><b>Önce tork.</b> Tork, döndürme etkisidir: <b>kuvvet × kol uzunluğu</b>. Somunu uzun anahtarla sökmek kolaydır, çünkü aynı torku daha az kuvvetle üretirsin. Motor kasnağa bir tork $T$ verir. Kasnağın kenarı, yani kayışın değdiği yer, merkezden $r$ uzakta. Tork = kuvvet × $r$ olduğu için kayışa düşen kuvvet <b>$F=T/r$</b>. Kasnak çok küçük (6,4 mm), yani kol kısa: küçük bir tork bile kayışta büyük kuvvet olur.</p>
+      <p><b>Sonra $M=J/r^2$, üç adımda.</b> Kayışın ucunu $a$ ivmesiyle hızlandırmak istiyoruz. Rotor buna ne kadar direnir?</p>
+      <ol style="padding-left:1.6em;margin:8px 0">
+        <li><b>Kasnak ne kadar hızlı dönmeli?</b> Kasnak bir tur dönünce kayış bir çevre ($2\pi r$) kadar gider. Yani kayış $a$ ile hızlanıyorsa kasnak $a/r$ açısal ivmeyle döner. Kasnak küçük olduğu için çok hızlı döner. <b>(1. bölme: $r$)</b></li>
+        <li><b>Rotoru böyle döndürmek için ne kadar tork gerekir?</b> Dönmedeki Newton: tork = atalet momenti × açısal ivme, yani $J\cdot a/r$.</li>
+        <li><b>Bu tork kayışın ucunda ne kadar kuvvet eder?</b> Yukarıdaki gibi tork bölü $r$: $\dfrac{J\,a/r}{r}=\dfrac{J}{r^2}\,a$. <b>(2. bölme: $r$)</b></li>
+      </ol>
+      <p>Sonuç <b>kuvvet = $\dfrac{J}{r^2}$ × ivme</b>. Bu tam olarak "kuvvet = kütle × ivme" biçimi. Demek ki kayışın ucundan bakınca dönen rotor, <b>$J/r^2$ kütleli bir ağırlık gibi</b> hissedilir. Ona $M$ diyoruz. Gerçekte orada bir kutu yok, motor gövdesi de kıpırdamıyor; $M$ yalnızca "rotoru döndürmenin zorluğu, kayışın ucundan ölçülünce" demek. $r$ iki kez bölündüğü için küçük kasnak bu etkiyi çok büyütür: 60 g·cm²'lik minik rotor, kayış ucunda ≈ 0,15 kg gibi davranır (iki motorla 0,29 kg).</p>
+      <p><b>Kayış da geri çeker.</b> Kayış kafayı çekerken aynı kuvvetle ($N$) kasnağı da geri çeker. Bu yüzden motor tarafının denklemi $M\ddot u=F-N$ olur: motorun itmesi eksi kayışın geri çekmesi. Aşağıdaki 6.2–6.4 aynı şeyin formülle yazılmış hâli.</p>
+      <p><b>Hoca "bu nereden geldi?" derse:</b> "Rotorun dönme denklemi $J\ddot\theta=T-rN$. Kasnak $\theta$ kadar dönünce kayış $u=r\theta$ kadar gider, yani $\ddot\theta=\ddot u/r$. Bunu yerine koyup $r$'ye bölünce $\frac{J}{r^2}\ddot u=\frac{T}{r}-N$ çıkıyor. Bu $F=ma$ biçiminde olduğu için $J/r^2$'ye eşdeğer kütle $M$, $T/r$'ye kayışı çeken kuvvet $F$ diyorum."</p>
+    </article>
     <figure class="fig">
       <svg viewBox="0 0 560 250" role="img" aria-label="Kasnak: motor torku T dairesel ok, kayış kuvveti N kasnağın kenarında ters yönde">
         <circle cx="170" cy="140" r="72" class="k fk"/><circle cx="170" cy="140" r="78" class="k th dash"/><circle cx="170" cy="140" r="12" class="k fy"/>
