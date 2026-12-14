@@ -284,6 +284,25 @@
       </tbody>
     </table></div>
   </div>
+  <div class="kart sezgi" style="margin:12px 0">
+    <h3>Kayışı kütleli alsaydık ne değişirdi?</h3>
+    <p><b>Olay:</b> Kütleli kayışın her parçası, kendisi de hızlanmak için kuvvet ister. Kayışın motor ucunu çektiğinde çekiş kafaya bir anda ulaşmaz; kayış boyunca bir dalga gibi ilerler. Uzun bir yayın ucunu sallayınca hareketin yay boyunca yürüdüğünü görürsün, onun gibi.</p>
+    <p><b>Sayfada değişecek yerler:</b></p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Yer</th><th>Kütlesiz (bizim model)</th><th>Kütleli kayış</th></tr></thead>
+      <tbody>
+        <tr><td>5.1 dilim</td><td>$\sum F=0$, kayış boyunca $N$ her yerde aynı</td><td>$\sum F=(\text{dilimin kütlesi})\times(\text{ivmesi})$, yani $N$ kayış boyunca değişir</td></tr>
+        <tr><td>5.3 yay sabiti</td><td>Bütün kayış tek bir yay: $k=EA/L$</td><td>Kayış tek yay olmaktan çıkar; her noktası ayrı hareket eder</td></tr>
+        <tr><td>Bölüm 7 denklemler</td><td>İki cisim, iki bilinmeyen: $u(t)$, $x(t)$</td><td>Kayışın her noktası da bilinmeyen olur: kayma hem konuma hem zamana bağlı, $u(x,t)$</td></tr>
+        <tr><td>Bölüm 9 sonuç</td><td>Tek bir 4. mertebe adi diferansiyel denklem</td><td><b>Kısmi</b> diferansiyel denklem (dalga denklemi): türev hem $t$'ye hem kayış boyuna göre</td></tr>
+        <tr><td>Bölüm 12 çözüm</td><td>Karakteristik denklem + belirsiz katsayılar</td><td>Bu yöntemler yetmez; dersimizin konusu dışında</td></tr>
+        <tr><td>Bölüm 13 frekans</td><td>Tek sallanma frekansı ($\approx60$ Hz)</td><td>Sonsuz sayıda frekans çıkar (kayışın kendi titreşimleri). En düşüğü bizim 60 Hz'e çok yakın ve biraz altında, öbürleri çok daha yüksek</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Ders içinde kalan kısa yol:</b> Kayışın kütlesinin bir kısmını iki uçtaki kütlelere ($m$ ve $M$) ekleriz. Bilinen kural: bir ucu sabit bir yayda yayın kütlesinin <b>üçte biri</b> ucundaki kütleye eklenir. O zaman denklem ve elle çözüm aynen kalır; yalnız $m$ ve $M$ biraz büyür, $\omega$ biraz küçülür.</p>
+    <p><b>Neden ihmal ettik:</b> P1S'te kayışın toplam kütlesi birkaç on gram, kafa ise yaklaşık 400 g. Kısa yolla eklenecek kütle birkaç gram kalır, frekans yaklaşık %1 düşer (kaba tahmin, kayış kütlesi ölçülmedi). Bu, kafa kütlesi ve $k$ tahminlerimizdeki belirsizlikten çok daha küçük.</p>
+    <p><b>Hoca sorarsa:</b> "Kayışı kütleli alsaydım dalga denklemi çıkardı ve sonsuz sayıda frekans olurdu. Kayış kafaya göre çok hafif olduğu için ilk frekans neredeyse değişmez. İstersem kayış kütlesinin bir kısmını uçlardaki kütlelere ekleyerek aynı modelle düzeltebilirim."</p>
+  </div>
   <div class="kanca"><span class="etik">Kanca</span><span class="t">Her varsayımı "neden" ile söyleyebilirsen hoca seni yakalayamaz.</span></div>
   <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Sönümü neden elle çözümde attık?</span><span class="pl">+</span></button><div class="ma" hidden>En kötü durumu görmek için. Sönüm sallanmayı azaltır, yani sönümsüz hâl güvenli tarafta kalır. Sönümlü hâl MATLAB'de ode45 ile.</div></div>
 </section>
