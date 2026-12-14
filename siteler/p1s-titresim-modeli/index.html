@@ -193,14 +193,19 @@
     <article class="kart duz"><h3>a · Gerçek parçalar: ne var?</h3>
       <p>Yazıcının içindekiler olduğu gibi. Motorun <b>gövdesi çerçeveye vidalı, hiç kıpırdamaz</b>. Dönen tek şey içindeki <b>rotor</b>. Rotorun miline takılı dişli <b>kasnak</b> kayışı sarar, kayışın öbür ucu kafayı çeker.</p></article>
     <article class="kart duz"><h3>a → b · Ne attık, neden?</h3>
-      <p><b>Motor gövdesini attık:</b> kıpırdamadığı için hareketi etkilemez. <b>Nozul ve fanın şeklini attık:</b> hareket için yalnız kafanın toplam kütlesi $m$ önemli. <b>Kayışı yay çizdik:</b> çekince az uzar ve lastik gibi geri çeker, sertliği $k$. Rotor ile kasnak tek bir tekerlek oldu: dönmeye direnci $J$, yarıçapı $r$.</p></article>
+      <p><b>Motor gövdesini attık:</b> kıpırdamadığı için hareketi etkilemez. <b>Nozul ve fanın şeklini attık:</b> hareket için yalnız kafanın toplam kütlesi $m$ önemli. <b>Kayışı yay çizdik:</b> çekince az uzar ve lastik gibi geri çeker, sertliği $k$. Rotor ile kasnak tek bir tekerlek oldu: dönmeye direnci, yani <b>atalet momenti</b> $J$ (hemen aşağıdaki kart), yarıçapı $r$.</p></article>
     <article class="kart duz"><h3>b → c · Dönen tekerlek neden blok oldu?</h3>
       <p>b'de iki farklı hareket var: tekerlek <b>dönüyor</b>, kafa <b>düz kayıyor</b>. Tek denklemde birleştirmek için dönmeyi düz yola çeviriyoruz: kasnak $\theta$ kadar dönünce sarılan kayış ucu $u=r\theta$ kadar ilerler. <b>$u$ bu kayış ucunun konumu</b>, motor gövdesinin değil. Rotorun hızlanmaya direnci kayış ucunda bir ağırlık gibi hissedilir: $M=J/r^2$, motor torku da bir çekme kuvveti: $F=T/r$. Yani <b>$M$ gerçek bir kutu değil</b>, dönen rotorun kayış ucundan görünen hâli (nereden çıktığı Bölüm 6'da).</p></article>
   </div>
+  <article class="kart sezgi"><h3>Atalet momenti ($J$) nedir?</h3>
+    <p><b>Düz harekette kütle</b>, bir şeyi hızlandırmanın ne kadar zor olduğudur: boş alışveriş arabasını itmek kolay, dolusunu zor. <b>Dönmede bunun karşılığı atalet momentidir</b>: bir şeyi döndürmeye başlatmak ya da durdurmak ne kadar zor.</p>
+    <p>Yalnız ağırlığa değil, <b>ağırlığın eksenden ne kadar uzakta olduğuna</b> bağlıdır. Bir sopayı ortasından tutup bileğinle çevirmek kolay. Aynı ağırlığı sopanın iki ucuna bağlarsan çevirmeye başlatmak çok zorlaşır, kütle değişmediği hâlde. Ağırlık eksenden uzaklaştıkça direnç <b>uzaklığın karesiyle</b> artar.</p>
+    <p>Formül en son: $J=\sum m\,(\text{eksene uzaklık})^2$, birimi kg·m². Dolu bir disk için $J=\tfrac12 m R^2$. Newton'un dönme hâli: düzde $F=m\,a$ ise dönmede $T=J\,\ddot\theta$ (tork = atalet momenti × açısal ivme).</p>
+    <p>Bizde: motorun rotoru kendi ekseni etrafında döner, her birinin $J$'si ≈ 60 g·cm² (tahmin). Çok küçük görünür, ama kayışın ucundan bakınca ($M=J/r^2$) ciddi bir ağırlık gibi davranır: nedeni Bölüm 6'da.</p></article>
   <h3 style="margin-top:18px">Semboller, günlük dille</h3>
   <div class="sembol-izgara">
     <div class="sembol"><div class="sy">$m$</div><div class="sd"><b>kafanın kütlesi</b>nozul, fan, ekstrüder · <em>tahmin ≈ 0,4 kg</em></div></div>
-    <div class="sembol"><div class="sy">$J$</div><div class="sd"><b>iki rotorun toplam ataleti</b>"dönmeye karşı direnci" · <em>tahmin ≈ 2 × 60 g·cm²</em></div></div>
+    <div class="sembol"><div class="sy">$J$</div><div class="sd"><b>iki rotorun toplam atalet momenti</b>"dönmeye karşı direnci" · <em>tahmin ≈ 2 × 60 g·cm²</em></div></div>
     <div class="sembol"><div class="sy">$r$</div><div class="sd"><b>kasnak yarıçapı</b>≈ 6,4 mm (20 dişli GT2)</div></div>
     <div class="sembol"><div class="sy">$T,\,F$</div><div class="sd"><b>motor torku, kayışı çeken kuvvet</b>$F=T/r$</div></div>
     <div class="sembol"><div class="sy">$k$</div><div class="sd"><b>kayışın sertliği</b>yay sabiti</div></div>
@@ -285,7 +290,7 @@
   <div class="kartlar">
     <article class="kart">
       <h3><span class="n">6.1</span>Önce sezgi</h3>
-      <p>Motor durup kalkarken içindeki <b>rotor da hızlanmalı.</b> Kayış kasnağı çevirmek için rotoru da döndürmek zorunda; rotor "ataletiyle" direnir.</p>
+      <p>Motor durup kalkarken içindeki <b>rotor da hızlanmalı.</b> Kayış kasnağı çevirmek için rotoru da döndürmek zorunda; rotor <b>atalet momenti</b> $J$ ile direnir (ne olduğu Bölüm 3'teki kartta).</p>
       <p>Kafayla birlikte motorun içi de bir <b>ağırlık</b> gibi davranır.</p>
     </article>
     <figure class="fig">
