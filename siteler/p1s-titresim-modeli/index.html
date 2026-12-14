@@ -121,6 +121,12 @@
         <text x="272" y="128" class="sm">ideal duvar</text><text x="272" y="143" class="sm">(kesikli)</text>
       </svg>
     </figure></article>
+    <article class="kart duz tam">
+      <h3>Hız mı, ivme mi? (1.4'teki "çok büyük ivme")</h3>
+      <p><b>Hız</b>, konumun ne kadar çabuk değiştiği: 300 mm/s = her saniye 300 mm yol. <b>İvme</b>, hızın ne kadar çabuk değiştiği. Arabada gaza basınca koltuğa yaslanırsın; o his ivmedir, hız değil.</p>
+      <p><b>Sayıyla (örnek):</b> 300 mm/s ile giden kafayı 15 ms'de (0,015 s) durdurursan hız 0,015 s'de 300 mm/s değişir. İvme = $300/0{,}015=20\,000$ mm/s². Bu, P1S'in üretici sınırı olan değer (Bölüm 15). Birimi mm/s²: "her saniye hız şu kadar değişiyor".</p>
+      <p><b>Neden köşede kötü:</b> ivme büyüdükçe kayış daha çok gerilir, ucundaki kafa daha çok geride kalır; motor durunca da o gerilme kafayı ileri-geri sallar. Sonraki bölümler bunu formüle çeviriyor.</p>
+    </article>
     <article class="kart tam">
       <h3><span class="n">1.5</span>Neden önemli?</h3>
       <p>Dalgayı önlemenin iki yolu var: <b>yavaş frenle</b> (az ivme → yavaş baskı) ya da <b>akıllı frenle</b> (input shaping; P1S açılışta titreşim kalibrasyonu yapar).</p>
@@ -144,6 +150,14 @@
     <div class="ak" role="listitem"><div class="an">DURAK 6</div><div class="ab">Başlangıç şartı</div><div class="ak-bizde"><i>bizde</i>her şey durgun</div></div>
     <div class="ak" role="listitem"><div class="an">DURAK 7</div><div class="ab">Çöz</div><div class="ak-bizde"><i>bizde</i>elle + MATLAB</div></div>
     <div class="ak" role="listitem"><div class="an">DURAK 8</div><div class="ab">Yorumla</div><div class="ak-bizde"><i>bizde</i>sallanma, ivme ve hız sınırı</div></div>
+  </div>
+  <div class="kart duz" style="margin:12px 0">
+    <h3>Durak 4 ve 5'teki üç yasa, bir kelime</h3>
+    <p><b>Newton:</b> $F=m\,a$. Bir şeye ne kadar kuvvet uygularsan, kütlesi kadar zor hızlanır. Boş arabayı itmek kolay, dolusunu zor.</p>
+    <p><b>Hooke:</b> kuvvet = sertlik × uzama. Yayı 1 cm uzatınca 5 N çekiyorsa 2 cm'de 10 N çeker. Kayış için bu yasa Bölüm 5'te.</p>
+    <p><b>Tork:</b> dönmedeki kuvvet; tork = atalet × açısal ivme. Ayrıntısı Bölüm 3'teki atalet momenti kartında.</p>
+    <p><b>ODE ve mertebe:</b> "Diferansiyel denklem", bilinmeyen bir fonksiyonu ($x(t)$) ve türevlerini içeren denklemdir. <b>Mertebe</b>, denklemde görünen en yüksek türevin kaçıncı olduğudur. $\ddot x$ (iki türev) varsa 2. mertebe, $x^{(4)}$ (dört türev) varsa 4. mertebe. Mertebe önemli, çünkü <b>kaç sabit ve kaç başlangıç şartı gerektiğini</b> söyler: 4. mertebe → 4 sabit, 4 şart (Bölüm 11-12).</p>
+    <p><b>Hoca sorarsa:</b> "Bu denklemin mertebesi nedir?" → "Görünen en yüksek türeve bakarım: $x^{(4)}$, yani dördüncü."</p>
   </div>
   <div class="kanca"><span class="etik">Kanca</span><span class="t">Hoca "nereden çıkardın" derse: hangi duraktayım, hangi yasayı uyguladım — onu söyle.</span></div>
   <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>"Bu denklemi nereden çıkardın?" sorusuna ilk cümlen ne olmalı?</span><span class="pl">+</span></button><div class="ma" hidden>"Durak 4'teyim, şu yasayı uyguladım": örneğin kafa için Newton, F = m·a; kayış için Hooke. Önce durağı, sonra yasayı söyle.</div></div>
@@ -254,6 +268,22 @@
     <article class="var"><h3><span class="n">7</span>Sürtünme yok</h3><dl><dt>Varsayım</dt><dd>Ray sürtünmesini yazmıyoruz.</dd><dt>Makul</dt><dd>Ray sürtünmesi küçük.</dd><dt class="bz">Bozulur</dt><dd>Kirli ya da yağsız rayda.</dd></dl></article>
     <article class="var"><h3><span class="n">8</span>Başta her şey durgun</h3><dl><dt>Varsayım</dt><dd>Kayışta ön gerginlik dışında ek uzama yok.</dd><dt>Makul</dt><dd>Hareket durgun halden başlıyor.</dd><dt class="bz">Bozulur</dt><dd>Önceki hareketin sallanması sönmeden yeni hareket başlarsa.</dd></dl></article>
   </div>
+  <div class="kart duz" style="margin:12px 0">
+    <h3>Varsayımlar denklemde nereye giriyor?</h3>
+    <p>Her varsayım, ileride yazacağın bir formülü basitleştirir. Hoca "bunu neden böyle yazdın" derse hangisinin hangi satıra karşılık geldiğini söyle:</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th>Varsayım</th><th>Formülde karşılığı</th></tr></thead>
+      <tbody>
+        <tr><td>Kayış kütlesiz</td><td>Dilimde $\sum F=0$, yani kayış boyunca $N$ aynı (5.1)</td></tr>
+        <tr><td>Doğrusal elastik</td><td>Kuvvet $=k\,(u-x)$; $u-x$ ile orantılı, karesi ya da başka bir şey değil (5.2, 7)</td></tr>
+        <tr><td>Kafa rijit</td><td>Kafa tek sayı: $m$ ve tek konum $x$</td></tr>
+        <tr><td>Sabit $F$</td><td>Sağ taraf sabit bir sayı: $\omega^2a$ (Bölüm 9, 10)</td></tr>
+        <tr><td>Sönüm yok</td><td>Denklemde $x'''$ terimi yok; yoksa sönümlü hâl olurdu (Bölüm 9 kutusu)</td></tr>
+        <tr><td>Sürtünme yok</td><td>Kafa denkleminde kayış kuvvetinden başka kuvvet yok</td></tr>
+        <tr><td>Başta her şey durgun</td><td>4 başlangıç şartının hepsi 0 (Bölüm 11)</td></tr>
+      </tbody>
+    </table></div>
+  </div>
   <div class="kanca"><span class="etik">Kanca</span><span class="t">Her varsayımı "neden" ile söyleyebilirsen hoca seni yakalayamaz.</span></div>
   <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Sönümü neden elle çözümde attık?</span><span class="pl">+</span></button><div class="ma" hidden>En kötü durumu görmek için. Sönüm sallanmayı azaltır, yani sönümsüz hâl güvenli tarafta kalır. Sönümlü hâl MATLAB'de ode45 ile.</div></div>
 </section>
@@ -276,10 +306,29 @@
       </svg>
       <figcaption>Dilimin sol yüzü sola, sağ yüzü sağa çekilir. Dilim kütlesiz.</figcaption>
     </figure>
+    <article class="kart sezgi tam">
+      <h3>Önce kelimeler, sonra formül</h3>
+      <p><b>İç kuvvet $N$.</b> Kayışı bir yerinden kesip iki yarıya ayırdığını düşün. İki yarı birbirini ne kadar kuvvetle çekiyor? O kuvvet $N$ (newton). İpi iki kişi çekerken ipin içinde duyulan gerginlik gibi.</p>
+      <p><b>Dilim, $dx$.</b> $x$, kayış boyunca konum. $dx$ onun üzerinde çok küçük bir uzunluk, yani bir "dilim". Neden küçük parça? Çünkü küçücük bir parçada yasayı yazmak kolay. Bu, Bölüm 2'deki reçetenin 3. durağı.</p>
+      <p><b>Kesit alanı $A$.</b> Kayışı enine kesersen kesilen yüzün alanı (genişlik × kalınlık). Kalın halat ince ipten zor uzar: kesit büyüdükçe kayış sertleşir.</p>
+      <p><b>Elastisite modülü $E$.</b> Malzemenin sertliği. Aynı boyutta bir çelik çubuğu ve bir kauçuk şeridi aynı kuvvetle çekersen kauçuk çok daha fazla uzar. Çeliğin $E$'si büyük, kauçuğunki küçük. $E$ ile $A$ hep çarpım olarak ($EA$) gelir: "malzeme ne kadar sert × ne kadar kalın".</p>
+      <p><b>Birim uzama $\varepsilon$ (epsilon).</b> Uzamanın boya oranı. 100 mm'lik parça 0,1 mm uzarsa $\varepsilon=0{,}1/100=0{,}001$. Birimi yok (mm bölü mm).</p>
+      <p><b>Gerilme $\sigma$ (sigma).</b> Birim alana düşen kuvvet: $\sigma=N/A$. Aynı kuvvet ince kayışı daha çok zorlar.</p>
+      <p><b>$du/dx$ ne demek?</b> $u(x)$, kayışın $x$ noktasının yerinden ne kadar kaydığı. $du/dx$ "$x$ biraz ilerleyince $u$ ne kadar değişiyor" demek: komşu iki noktanın kayma farkı bölü aralarındaki mesafe. 100 mm ötedeki nokta buradakinden 0,1 mm fazla kaymışsa, aradaki kayış 0,1 mm uzamıştır ve $du/dx=0{,}001$. Yani <b>$du/dx$ birim uzamanın kendisi.</b></p>
+      <p><b>Gösterim.</b> $d/dx$, "$x$'e göre türev" demek. Bölüm 3'teki nokta ($\dot x$) zamana göre türevdi; burada değişken zaman değil, kayış boyunca konum. İleride $x'$, $x''$ gibi üst çizgili yazılışlar da göreceksin: <b>üst çizgi ile nokta aynı şey</b> (zamana göre türev), yalnız üç ve dört türevde nokta dizmek zor olduğu için çizgi kullanılıyor.</p>
+    </article>
     <article class="kart dar">
       <h3><span class="n">5.1</span>İp boyunca gerilme aynı</h3>
       <p>Dilim kütlesiz, yani kuvvetler dengede. Sözle: <b>ip boyunca gerilme aynıdır.</b></p>
       $$N(x+dx)-N(x)=0\;\Rightarrow\;\frac{dN}{dx}=0$$
+    </article>
+    <article class="kart duz tam">
+      <h4 style="margin:0 0 6px">5.1'i sözle oku</h4>
+      <p><b>Nereden geliyor:</b> Newton, $F=m\,a$. Dilim kütlesiz ($m=0$), yani toplam kuvvet sıfır olmak zorunda.</p>
+      <p><b>Kuvvetler:</b> dilimin sol yüzünü $N(x)$ sola, sağ yüzünü $N(x+dx)$ sağa çekiyor. Net kuvvet = sağa olan − sola olan: $N(x+dx)-N(x)=0$.</p>
+      <p><b>$dN/dx$ ne:</b> $N(x+dx)-N(x)$ farkını $dx$'e böl; "$N$ kayış boyunca ne kadar değişiyor" demek. Sonuç sıfır: <b>$N$ hiç değişmiyor, her yerde aynı sayı.</b></p>
+      <p><b>Neden yaptık:</b> artık kayışın neresine bakarsak bakalım kuvvet aynı. Tek bir $N$ ile devam edebiliriz. Gündelik örnek: ipi iki ucundan 10 N ile çekersen ipin her noktası 10 N taşır.</p>
+      <p><b>Hoca sorarsa:</b> "Dilim kütlesiz olduğu için $\sum F=0$; buradan $N$ sabit çıkıyor."</p>
     </article>
     <article class="kart dar">
       <h3><span class="n">5.2</span>Hooke: uzama kuvvetle orantılı</h3>
@@ -287,16 +336,47 @@
       $$N=EA\,\frac{du}{dx}$$
       <details class="neden"><summary>E ve A ne?</summary><div class="nb">$E$ kayışın elastisite modülü (cam elyafı teller), $A$ kesit alanı.</div></details>
     </article>
+    <article class="kart duz tam">
+      <h4 style="margin:0 0 6px">5.2: üç küçük yasa zincir yapıyor</h4>
+      <ol style="padding-left:1.6em;margin:8px 0">
+        <li><b>Birim uzama:</b> $\varepsilon=du/dx$ (yukarıda: komşu noktaların kayma farkı bölü aralık).</li>
+        <li><b>Gerilme:</b> $\sigma=E\varepsilon$. Bu, Hooke'un malzeme için yazılışı. Yay için "kuvvet = sertlik × uzama" demiştik; burada "gerilme = $E$ × birim uzama". Aynı fikir, yalnız kayışın boyuna ve kalınlığına bağlı olmayacak biçimde.</li>
+        <li><b>Kuvvet:</b> $N=\sigma A$ (gerilme × kesit alanı; $\sigma=N/A$'nın tersi).</li>
+      </ol>
+      <p>Birleştir: $N=\sigma A=E\varepsilon A=EA\,\dfrac{du}{dx}$.</p>
+      <p><b>Sayıyla:</b> $\varepsilon=0{,}001$ ise $\sigma=0{,}001\,E$. Aynı $N$ için $EA$ iki kat büyürse $du/dx$ yarıya iner: sert kayış az uzar.</p>
+      <p><b>Neden yaptık:</b> kuvvet ile uzama arasında köprü kurduk. "Kayış bir yaydır" demenin dayanağı bu.</p>
+      <p><b>Hoca sorarsa:</b> "Hooke'u malzeme düzeyinde yazdım: gerilme = $E$ × birim uzama."</p>
+    </article>
     <article class="kart dar">
       <h3><span class="n">5.3</span>Uzun kayış daha yumuşak</h3>
       <p>$N$ sabit → $du/dx$ sabit → $u(x)=\frac{N}{EA}x+C$. $L$ boyundaki parçanın toplam uzaması $\delta$:</p>
       $$\delta=\frac{N\,L}{EA}\;\Rightarrow\;k=\frac{EA}{L}$$
       <details class="neden"><summary>Neden?</summary><div class="nb">Aynı kuvvetle uzun parça daha çok uzar; yani aynı uzamayı vermek için daha az kuvvet yeter. Sertlik uzunlukla ters orantılı.</div></details>
     </article>
+    <article class="kart duz tam">
+      <h4 style="margin:0 0 6px">5.3: $k=EA/L$ nasıl çıktı</h4>
+      <ol style="padding-left:1.6em;margin:8px 0">
+        <li>5.1'den $N$ her yerde aynı sayı. 5.2'den $du/dx=\dfrac{N}{EA}$. $E$ ve $A$ de kayış boyunca sabit, yani $du/dx$ <b>sabit</b>.</li>
+        <li>Türevi sabit olan fonksiyon düz bir çizgidir. İntegral al: $u(x)=\dfrac{N}{EA}\,x+C$. $C$, integral sabiti.</li>
+        <li><b>Toplam uzama $\delta$ (delta)</b> = iki uçtaki kayma farkı = $u(L)-u(0)=\dfrac{N}{EA}\,L$. $C$ çıkarmada gitti.</li>
+        <li>Yay için $N=k\,\delta$ idi, yani $\delta=N/k$. Bunu $\delta=\dfrac{NL}{EA}$ ile eşitle: $\dfrac1k=\dfrac{L}{EA}$, yani $k=\dfrac{EA}{L}$.</li>
+      </ol>
+      <p><b>Sayıyla:</b> kayış iki kat uzunsa $k$ yarıya iner. Bölüm 13'te kullanılan $k\approx24\,000$ N/m, "1 mm uzatmak için yaklaşık 24 N" demek.</p>
+      <p><b>Neden yaptık:</b> kayışın gerçek yapısını (uzunluk, malzeme, kalınlık) tek bir yay sabitine çevirdik; artık kayış yerine "$k$'lık yay" yazıyoruz.</p>
+      <p><b>Hoca sorarsa:</b> "$\delta=NL/EA$ ile $N=k\delta$'yı eşitleyince $k=EA/L$."</p>
+    </article>
     <article class="kart dar">
       <h3><span class="n">5.4</span>İki yandan tutuş: paralel yay</h3>
       <p>Kafanın iki yanında $L_1$ ve $L_2=L-L_1$ boyunda iki parça var. Kafa sağa gidince biri uzar, biri kısalır; <b>ikisi de kafayı geri çeker.</b></p>
       $$k=\frac{EA}{L_1}+\frac{EA}{L_2}=\frac{EA\,L}{L_1(L-L_1)}$$
+    </article>
+    <article class="kart duz tam">
+      <h4 style="margin:0 0 6px">5.4: iki yay yan yana</h4>
+      <p>Kafa kayışı iki parçaya böler: $L_1$ ve $L_2=L-L_1$. Her parçanın sertliği 5.3'ten: $EA/L_1$ ve $EA/L_2$. Kafa biraz kayınca ikisi de kafayı geri çeker (kayış ön gerginlikle takılı, iki parça da gergin kalır). Kuvvetler toplanır, yani <b>sertlikler toplanır</b>. İki lastiği yan yana tutup birlikte çekmek gibi: tek lastikten zor.</p>
+      <p><b>Cebir:</b> $\dfrac1{L_1}+\dfrac1{L_2}=\dfrac{L_2+L_1}{L_1L_2}=\dfrac{L}{L_1(L-L_1)}$. Çünkü $L_1+L_2=L$.</p>
+      <p><b>Ortada ($L_1=L/2$):</b> $\dfrac{EA}{L/2}\cdot2=\dfrac{4EA}{L}$. Kenara yaklaşınca kısa parça çok sert olur, $k$ büyür. Paydadaki $L_1(L-L_1)$ ortada en büyük, o yüzden $k$ ortada en küçük. Aşağıdaki grafik bu "U"yu çiziyor; dikey eksen $k/(EA/L)=L^2/(L_1(L-L_1))$ ve ortada değeri 4.</p>
+      <p><b>Neden önemli:</b> sertlik azaldıkça sallanma kötüleşir (Bölüm 13: $\omega^2$ küçülür, genlik $2a/\omega^2$ büyür). En kötü yer tablanın ortası.</p>
     </article>
     <div class="etkilesim tam">
       <h3 style="margin:0 0 6px">Kafayı kaydır, sertliğe bak</h3>
@@ -350,7 +430,13 @@
     <div class="tur-k"><div class="tb"><span class="tn">6.3</span><strong>Dönmeyi düz harekete çevir</strong></div><p class="sz">Kasnak $\theta$ kadar dönerse kayış $u=r\theta$ kadar gider.</p>$$\ddot\theta=\frac{\ddot u}{r}$$</div>
     <div class="tur-k"><div class="tb"><span class="tn">6.4</span><strong>Yerine koy, r'ye böl</strong></div><p class="sz">$J\ddot u/r = T - rN$ denklemini $r$'ye bölünce:</p>$$\frac{J}{r^2}\,\ddot u=\frac{T}{r}-N\;\Rightarrow\;\boxed{M\ddot u=F-N},\quad M=\frac{J}{r^2},\; F=\frac{T}{r}$$
       <details class="neden"><summary>Neden J/r²?</summary><div class="nb">Yukarıdaki üç satır: $\ddot\theta=\ddot u/r$'yi tork denklemine koyup $r$'ye bölünce $J/r^2$ kütle gibi çıkar.</div></details></div>
-    <div class="tur-k mavi"><div class="tb"><span class="tn">6.5</span><strong>Sayı</strong></div><p class="sz">Saf X'te iki motor birlikte döndüğü için $J$ iki rotorun toplamı: $J\approx2\times60\ \text{g·cm}^2=1{,}2\cdot10^{-5}\ \text{kg·m}^2$, $r=6{,}4$ mm → $M\approx0{,}29$ kg (tahmin). <b>Kasnak küçük olduğu için $r^2$ paydada çok küçük;</b> küçük bir rotor bile kayışa göre "ağır" görünür. Kafanın kütlesinin üçte biri kadar.</p></div>
+    <div class="tur-k mavi"><div class="tb"><span class="tn">6.5</span><strong>Sayı</strong></div><p class="sz">Saf X'te iki motor birlikte döndüğü için $J$ iki rotorun toplamı: $J\approx2\times60\ \text{g·cm}^2=1{,}2\cdot10^{-5}\ \text{kg·m}^2$, $r=6{,}4$ mm → $M\approx0{,}29$ kg (tahmin). <b>Kasnak küçük olduğu için $r^2$ paydada çok küçük;</b> küçük bir rotor bile kayışa göre "ağır" görünür. Kafanın kütlesinin yaklaşık dörtte üçü kadar (0,29 / 0,4 ≈ 0,73).</p></div>
+  </div>
+  <div class="kart duz" style="margin:12px 0">
+    <h3>6.2–6.5 için küçük eklemeler</h3>
+    <p><b>6.2'deki işaretler:</b> rotoru iki tork zorlar. Motor torku $T$ ileri sürer (+). Kayış, kasnağın kenarından, $r$ kolunda $N$ kuvvetiyle geri çeker: ters tork $r\,N$ (−). Net tork, $J\ddot\theta$'ya eşit. Bu, 6.1b'deki "motorun itmesi eksi kayışın geri çekmesi"nin dönme dilinde yazılışı.</p>
+    <p><b>6.3 neden iki türev:</b> $u=r\theta$ ve $r$ sabit. Bir türev: $\dot u=r\dot\theta$ (hız). İki türev: $\ddot u=r\ddot\theta$ (ivme). Buradan $\ddot\theta=\ddot u/r$.</p>
+    <p><b>6.5'te birim dönüşümü:</b> 1 g·cm² = $10^{-3}$ kg × $10^{-4}$ m² = $10^{-7}$ kg·m². Yani 120 g·cm² = $1{,}2\cdot10^{-5}$ kg·m². $r^2=(6{,}4\cdot10^{-3})^2\approx4{,}1\cdot10^{-5}$ m². Bölünce $M\approx0{,}29$ kg. Birim kontrolü: kg·m² / m² = kg; gerçekten kütle çıkıyor.</p>
   </div>
   <div class="kanca"><span class="etik">Kanca</span><span class="t">Dönen rotor, kayışın gözünde $M=J/r^2$ kütleli bir blok.</span></div>
   <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Neden $J/r^2$?</span><span class="pl">+</span></button><div class="ma" hidden>$J\ddot\theta=T-rN$ ve $\theta=u/r$. Yerine koyup $r$'ye bölünce $M\ddot u=F-N$, $M=J/r^2$.</div></div>
@@ -392,6 +478,16 @@
       $$m\ddot x=k(u-x)$$
     </article>
   </div>
+  <div class="kart sezgi" style="margin:12px 0">
+    <h3>Denklemlerin her terimi nereden?</h3>
+    <p><b>$u$ ve $x$:</b> $u$, kayışın motor (kasnak) tarafındaki ucunun konumu. $x$, kafanın konumu. İkisi de başlangıçtaki yerinden ölçülür, sağa pozitif.</p>
+    <p><b>$u-x$:</b> kayışın uzaması. Kayışın bir ucu $u$'da, öbürü $x$'te; aradaki fark kayışın normalden ne kadar uzadığı. $u=x$ ise kayış ne uzamış ne kısalmış.</p>
+    <p><b>$k(u-x)$:</b> Hooke. Sertlik × uzama = kayıştaki çekme kuvveti (Bölüm 5'teki $N$ bu kuvvet). Sayıyla: kayış 10 µm ($10^{-5}$ m) uzamışsa ve $k\approx24\,000$ N/m ise kuvvet yaklaşık 0,24 N.</p>
+    <p><b>Kafa için:</b> kafaya tek kuvvet var, kayışın çekmesi, ileri yönde. Newton: $m\ddot x=k(u-x)$. Kafa yalnızca kayış çektiği kadar hızlanır.</p>
+    <p><b>Motor tarafı için:</b> iki kuvvet var: motorun itmesi $F$ (ileri) ve kayışın geri çekmesi $k(u-x)$ (geri). Net kuvvet $F-k(u-x)$. Newton: $M\ddot u=F-k(u-x)$. Bu, 6.4'teki $M\ddot u=F-N$ ile aynı; yalnız $N$ yerine $k(u-x)$ yazdık.</p>
+    <p><b>Neden iki ayrı denklem:</b> iki ayrı cisim var, her birinin kendi Newton'u. Ortak terim $k(u-x)$: kayış iki ucuna aynı kuvvetle çeker (Newton'un 3. yasası). Bölüm 9'da iki denklemi birleştirmenin anahtarı bu ortak terim.</p>
+    <p><b>Hoca sorarsa:</b> "Bu denklem nereden?" → "Durak 4: serbest cisim diyagramı çizdim, her cisme Newton'u uyguladım. Kuvvet Hooke'tan, $k(u-x)$."</p>
+  </div>
   <div class="kanca"><span class="etik">Kanca</span><span class="t">İki cisim, iki Newton. Kayış ikisine aynı kuvveti ters yönde uygular.</span></div>
   <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>$u>x$ iken kayış motoru ve kafayı hangi yöne çeker?</span><span class="pl">+</span></button><div class="ma" hidden>Motoru geri (sola), kafayı ileri (sağa); büyüklükleri aynı, $k(u-x)$.</div></div>
 </section>
@@ -427,6 +523,22 @@
       </table></div>
     </article>
   </div>
+  <div class="kart sezgi" style="margin:12px 0">
+    <h3>Bölüm 8'in formülleri, tek tek</h3>
+    <h4 style="margin:12px 0 6px">8.2 · $m\ddot x+kx=k\,u(t)$</h4>
+    <p><b>Nereden:</b> Bölüm 7'deki kafa denklemi $m\ddot x=k(u-x)$'i aç: $m\ddot x=ku-kx$. $kx$'i sola at: $m\ddot x+kx=ku$.</p>
+    <p><b>Neden $u(t)$:</b> "motor kusursuz" dediğimiz için kayışın ucunun konumu zamanın bilinen bir fonksiyonu. Bilinmeyen yalnız $x$ kalıyor; tek denklem yetiyor.</p>
+    <p><b>Mertebe:</b> en yüksek türev $\ddot x$, yani 2. mertebe. Yay ucuna bağlı bir kütle; yayın ucunu biz oynatıyoruz.</p>
+    <h4 style="margin:12px 0 6px">$\omega^2=k/m$ ve $\omega$ ne demek</h4>
+    <p><b>Nereden:</b> yayın ucunu tutarsan sağ taraf 0 olur: $m\ddot x+kx=0$, yani $\ddot x=-(k/m)\,x$. $x=\cos\omega t$ dene: $\ddot x=-\omega^2\cos\omega t$. İkisini eşitle: $\omega^2=k/m$.</p>
+    <p><b>$\omega$ (omega), açısal frekans:</b> birimi rad/s. Salınımı çemberde dönen bir nokta gibi düşün; tam tur $2\pi$ radyan. $\omega$, "saniyede kaç radyan dönüyor". Gündelik ölçü <b>frekans</b> $f=\omega/2\pi$ (Hz, saniyede kaç tam salınım). <b>Periyot</b> $T=1/f=2\pi/\omega$ (bir salınım kaç saniye).</p>
+    <p><b>Sayıyla:</b> $m=0{,}4$ kg, $k\approx23\,893$ N/m → $\omega^2\approx59\,700$, $\omega\approx244$ rad/s, $f\approx39$ Hz. İki kütleli modelde (rotor da sayılınca) $\omega\approx377$ rad/s, $f=60$ Hz, $T\approx16{,}7$ ms.</p>
+    <h4 style="margin:12px 0 6px">$\omega^2=k\left(\frac1m+\frac1M\right)$ neden böyle</h4>
+    <p>İki kütlenin ikisi de yerinden oynuyor. Kayış hem kafayı hem motor tarafını kendine çekiyor, yani <b>uzama daha çabuk geri döner</b>, salınım daha hızlı olur. $M\to\infty$ giderse $1/M\to0$ ve tek kütleli $k/m$'ye dönülür. İki kütle birlikte, kayış tek yay ve daha yüksek frekans: 39 Hz yerine 60 Hz.</p>
+    <details class="neden"><summary>İstersen kanıtı</summary><div class="nb"><p>Kayışın uzaması $d=u-x$. İvmeleri farkı: $\ddot d=\ddot u-\ddot x$. Motor kuvveti kalkmış ($F=0$) olsun. Bölüm 7'den $\ddot x=\dfrac{k\,d}{m}$ ve $\ddot u=-\dfrac{k\,d}{M}$.</p><p>Çıkar: $\ddot d=-k\left(\dfrac1M+\dfrac1m\right)d$. Bu $\ddot d=-\omega^2d$ biçiminde, yani $\omega^2=k\left(\dfrac1m+\dfrac1M\right)$.</p></div></details>
+    <h4 style="margin:12px 0 6px">8.4 tablosundaki "Mertebe"</h4>
+    <p>Tek kütle: en yüksek türev $\ddot x$ → 2. mertebe. İki kütle: Bölüm 9'da göreceğimiz gibi $x^{(4)}$ çıkıyor → 4. mertebe. İlişki satırı: $M$ çok büyükse ikinci kütle "duvar" gibi davranır, model tek kütleye iner.</p>
+  </div>
   <div class="kanca"><span class="etik">Kanca</span><span class="t">Tek kütle = büyük modelin M → ∞ hâli. Büyük model ona bir kat ekler.</span></div>
   <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>İki kütleli modelde $M\to\infty$ olursa $\omega^2$ ne olur?</span><span class="pl">+</span></button><div class="ma" hidden>$1/M\to0$ olur, $\omega^2\to k/m$ kalır: tek kütleli model.</div></div>
 </section>
@@ -435,27 +547,76 @@
 <section class="bol" id="s9" data-durak="5">
   <div class="bolum-bas"><span class="no">Bölüm 9</span><h2>İki denklemi teke indir → 4. mertebe</h2></div>
   <p class="ozet" style="margin-bottom:4px">Her satır ayrı kart. <b style="color:var(--led-yazi)">Kırmızı</b> terim o adımda değişen yer.</p>
+  <div class="kart sezgi" style="margin:12px 0">
+    <h3>Önce gösterim: $x^{\prime\prime\prime},\ x^{(4)}$ ne demek</h3>
+    <p>Konum $x$. Bir kez türev: hız, $\dot x=x'$. İki kez: ivme, $\ddot x=x''$. Üç kez: $x'''$, ivmenin değişim hızı (mühendislikte "sarsıntı", jerk). Dört kez: $x^{(4)}$. Parantez içindeki sayı "kaç kez türev" demek, kuvvet değil: $x^{(4)}$, $x^4$ değildir. Noktayla üst çizgi aynı şey; dört nokta üst üste yazmak zor olduğu için çizgi ve parantez kullanıyoruz.</p>
+  </div>
+  <div class="kart sezgi" style="margin:12px 0">
+    <h3>Büyük resim: 4. mertebe nereden çıkıyor?</h3>
+    <ol style="padding-left:1.6em;margin:8px 0">
+      <li><b>Elimizde iki denklem, iki bilinmeyen var:</b> $u(t)$ ve $x(t)$. Bize kafanın hareketi ($x$) lazım; $u$ yalnız yardımcı.</li>
+      <li><b>Plan:</b> $u$'yu denklemlerden çıkarıp yalnız $x$'li tek bir denklem elde etmek. Bunu yerine koyarak yapacağız.</li>
+      <li><b>Engel:</b> kafa denkleminde $u$'nun kendisi var ($m\ddot x=k(u-x)$). Elimizde ise $u$ için bir ifade değil, $\ddot u$ için bir ifade çıkacak (1. adım). O yüzden kafa denklemini <b>iki kez türevleyip</b> $\ddot u$'yu ortaya çıkarıyoruz (2. adım).</li>
+      <li><b>Sonuç:</b> $m\ddot x$'in iki türevi $m\,x^{(4)}$ oldu. Yani en yüksek türev 2'den 4'e çıktı. Kısaca: 2 (kafa denklemi) + 2 (türevleme) = 4. Mertebe 4 olduğu için 4 sabit ve 4 başlangıç şartı gerekecek.</li>
+    </ol>
+    <p><b>Hoca sorarsa:</b> "Neden 4. mertebe?" → "$u$'yu atmak için kafa denkleminin iki türevini aldım; $\ddot x$'in iki türevi $x^{(4)}$."</p>
+  </div>
   <div class="tur">
     <div class="tur-k"><div class="tb"><span class="tn">1</span><strong>İki denklemi topla</strong></div><p class="sz">Yay terimleri birbirini götürür.</p>
       $$M\ddot u+m\ddot x=F\;\textcolor{#C4241A}{-k(u-x)+k(u-x)}=F\quad\Rightarrow\quad \ddot u=\frac{F-m\ddot x}{M}$$
-      <details class="neden" open><summary>Neden?</summary><div class="nb">İç kuvvetler toplamda sıfır; toplam kuvvet toplam kütleyi iter.</div></details></div>
+      <details class="neden" open><summary>Neden?</summary><div class="nb">İç kuvvetler toplamda sıfır; toplam kuvvet toplam kütleyi iter.</div></details><details class="neden" open><summary>Bu adım ne yapıyor?</summary><div class="nb">
+      <p>Elimizde iki denklem var: kafa $m\ddot x=k(u-x)$ ve motor tarafı $M\ddot u=F-k(u-x)$. İkisini alt alta topluyoruz.</p>
+      <p><b>Neden topluyoruz:</b> yay kuvveti $k(u-x)$ kafa denkleminde artı, motor denkleminde eksi (Bölüm 7: kayış iki ucuna aynı kuvvetle çeker). Toplayınca kırmızı iki terim birbirini götürür. Geriye yalnız dışarıdan gelen $F$ kalır: $M\ddot u+m\ddot x=F$.</p>
+      <p><b>Sonra:</b> bu denklemden $\ddot u$'yu yalnız bırakıyoruz. $m\ddot x$'i sağa at, $M$'ye böl: $\ddot u=\dfrac{F-m\ddot x}{M}$. Bunu 3. adımda kullanacağız.</p>
+      <p><b>Sayıyla:</b> kafa hiç hızlanmasa ($\ddot x=0$) $\ddot u=F/M$ olur; motor tarafı tek başına hızlanır.</p></div></details></div>
     <div class="tur-k"><div class="tb"><span class="tn">2</span><strong>Kafa denkleminin iki kez türevini al</strong></div>
       $$m\,x^{(4)}=k\left(\textcolor{#C4241A}{\ddot u}-\ddot x\right)$$
-      <details class="neden" open><summary>Neden?</summary><div class="nb">$\ddot u$'yu içeri sokabilmek için kafa denkleminde $\ddot u$'ya ihtiyaç var; $u$'nun kendisi değil ivmesi elimizde. $F$ sabit olduğu için türevde kaybolmaz; sorun yok.</div></details></div>
+      <details class="neden" open><summary>Neden?</summary><div class="nb">$\ddot u$'yu içeri sokabilmek için kafa denkleminde $\ddot u$'ya ihtiyaç var; $u$'nun kendisi değil ivmesi elimizde.</div></details><details class="neden" open><summary>Bu adım ne yapıyor?</summary><div class="nb">
+      <p>Kafa denkleminde $\ddot u$ yok, $u$ var. 1. adımda ise $\ddot u$ için bir ifade bulduk. İkisini buluşturmak için kafa denklemini $t$'ye göre <b>iki kez türevliyoruz</b>.</p>
+      <p><b>Türev almak neden serbest:</b> iki şey her an eşitse, değişim hızları da eşittir. Denklemin iki tarafını da aynı işleme sokuyoruz.</p>
+      <p><b>Sol:</b> $m\ddot x$ → bir türev $m\,x'''$ → ikinci türev $m\,x^{(4)}$. <b>Sağ:</b> $k(u-x)$ → $k(\dot u-\dot x)$ → $k(\textcolor{#C4241A}{\ddot u}-\ddot x)$. Kırmızı $\ddot u$ ortaya çıktı. $m$ ve $k$ sabit sayılar, türevde dışarıda kalıyor.</p>
+      <p><b>Neden iki kez:</b> $u$'nun iki türevi $\ddot u$. Bir kez türevlesek $\dot u$ çıkardı, işimize yaramazdı.</p>
+      <p>Bu adımda $F$ görünmüyor; 3. adımda $\ddot u$ ile birlikte girecek.</p></div></details></div>
     <div class="tur-k"><div class="tb"><span class="tn">3</span><strong>$\ddot u$'yu yerine koy</strong></div>
-      $$m\,x^{(4)}=k\left[\textcolor{#C4241A}{\frac{F-m\ddot x}{M}}-\ddot x\right]=\frac{kF}{M}-k\left(\frac mM+1\right)\ddot x$$</div>
+      $$m\,x^{(4)}=k\left[\textcolor{#C4241A}{\frac{F-m\ddot x}{M}}-\ddot x\right]=\frac{kF}{M}-k\left(\frac mM+1\right)\ddot x$$
+      <details class="neden" open><summary>Bu adım ne yapıyor?</summary><div class="nb">
+      <p>2. adımdaki kırmızı $\ddot u$'nun yerine 1. adımda bulduğumuz $\dfrac{F-m\ddot x}{M}$'yi yazdık. Artık denklemde $u$ hiç yok; yalnız $x$ ve türevleri var. <b>Tek bilinmeyenli tek denklem.</b></p>
+      <p><b>Cebir:</b> köşeli parantezde $\dfrac{F-m\ddot x}{M}=\dfrac FM-\dfrac mM\ddot x$. $k$ ile çarp: $\dfrac{kF}{M}-k\dfrac mM\ddot x-k\ddot x$. $\ddot x$'li iki terimi birleştir: $-k\left(\dfrac mM+1\right)\ddot x$.</p>
+      <p><b>"4. mertebe nereden çıktı?"</b> Sol tarafta $m\,x^{(4)}$ var. Bu, $u$'yu atmak için iki kez türev almamızın bedeli: kafa denklemi 2. mertebeydi, iki türev daha ekledik, 4 oldu.</p></div></details></div>
     <div class="tur-k"><div class="tb"><span class="tn">4</span><strong>$m$'ye böl</strong></div>
-      $$x^{(4)}+\textcolor{#C4241A}{k\left(\frac1m+\frac1M\right)}\,\ddot x=\frac{kF}{M\,m}$$</div>
+      $$x^{(4)}+\textcolor{#C4241A}{k\left(\frac1m+\frac1M\right)}\,\ddot x=\frac{kF}{M\,m}$$
+      <details class="neden" open><summary>Bu adım ne yapıyor?</summary><div class="nb">
+      <p>$m$'ye bölüyoruz ki $x^{(4)}$'ün katsayısı 1 olsun. Standart biçim: en yüksek türevin başında sayı yok.</p>
+      <p><b>Cebir:</b> $\dfrac km\cdot\dfrac mM=\dfrac kM$ ve $\dfrac km\cdot1=\dfrac km$. $\ddot x$'in katsayısı $k\left(\dfrac1M+\dfrac1m\right)$. Terimi sola taşıyınca işareti artıya döner. Sağ taraf: $\dfrac{kF}{M\,m}$.</p>
+      <p>Kırmızı katsayı bu adımda ortaya çıktı; bir sonraki adımda ona $\omega^2$ diyeceğiz.</p></div></details></div>
     <div class="tur-k"><div class="tb"><span class="tn">5</span><strong>Kısaltmalar</strong></div>
       $$\omega^2=k\left(\frac1m+\frac1M\right),\qquad a=\frac{F}{M+m}$$
       <p class="sz">Kontrol:</p>
-      $$\omega^2 a=\frac{k(M+m)}{Mm}\cdot\frac{F}{M+m}=\frac{kF}{Mm}\;\checkmark$$</div>
+      $$\omega^2 a=\frac{k(M+m)}{Mm}\cdot\frac{F}{M+m}=\frac{kF}{Mm}\;\checkmark$$
+      <details class="neden" open><summary>Bu adım ne yapıyor?</summary><div class="nb">
+      <p>Kısaltma yalnız okumayı kolaylaştırır; yeni bilgi yok.</p>
+      <p><b>$\omega^2$:</b> $\ddot x$'in önündeki katsayı. Bölüm 8'deki tek kütleli $k/m$'nin iki kütleli hâli.</p>
+      <p><b>$a$:</b> $F/(M+m)$, toplam kuvvet bölü toplam kütle. İki kütle sanki yapışıkmış gibi hızlansaydı ortak ivmeleri bu olurdu.</p>
+      <p><b>Kontrol satırı:</b> $\dfrac1m+\dfrac1M=\dfrac{M+m}{Mm}$ olduğundan $\omega^2a=\dfrac{k(M+m)}{Mm}\cdot\dfrac F{M+m}$ ve $(M+m)$ sadeleşir: $\dfrac{kF}{Mm}$. Sağ taraf aynen $\omega^2a$ çıktı. Bu yüzden sağ tarafı $\omega^2a$ yazabiliyoruz.</p></div></details></div>
   </div>
   <div class="kutu-buyuk"><div class="f-bas">6 · Sonuç</div>$$x^{(4)}+\omega^{2}\,\ddot x=\omega^{2}a$$</div>
+  <div class="kart sezgi" style="margin:12px 0">
+    <h3>Sonucu sözle oku</h3>
+    <p>Sol taraf kafanın hareketini anlatıyor: $x^{(4)}$ ve $\omega^2\ddot x$. Sağ taraf motorun sabit itmesi: $\omega^2a$, sabit bir sayı.</p>
+    <p><b>Sağlama:</b> kayış çok sert olsaydı kafa motoru aynen izler, ivmesi sabit $a$ olurdu. O zaman $x^{(4)}=0$ ve $\omega^2\ddot x=\omega^2a$: denklem sağlanıyor. Yani $\ddot x=a$ bu denklemin çözümünün bir parçası olacak; Bölüm 12'deki $at^2/2$ buradan geliyor.</p>
+    <p><b>Neden yeni denklem:</b> artık $u$ yok, yalnız kafanın $x(t)$'si var. Bölüm 10-12'de bunu çözeceğiz.</p>
+  </div>
   <div class="fiz">
     <article class="kart dar"><h3>$a$ nedir?</h3><p>İki kütlenin <b>birlikte hızlandığı ortak ivme.</b> Motor kuvveti iki kütleye bölünüyor; $M/(M+m)\approx$ %42'si rotorları hızlandırmaya gidiyor (tahmin).</p></article>
     <article class="kart dar"><h3>$\omega$ nedir?</h3><p>Kafanın <b>sallanma açısal frekansı</b>; $f=\omega/2\pi$ Hz. Ayrıca $\omega^2=k/\mu$, $\mu=\dfrac{Mm}{M+m}$ "indirgenmiş kütle".</p></article>
     <article class="kart dar tam" style="background:var(--mavi-bg);border-color:rgba(30,95,138,.3)"><h3><span class="rozet bilgi">bilgi kutusu</span> Sönümlü hâl (çözülmez)</h3><p>Kayışa iç sönüm $c$ eklenince, $2\zeta\omega=c/\mu$ olmak üzere:</p>$$x^{(4)}+2\zeta\omega\,x^{\prime\prime\prime}+\omega^2\ddot x=\omega^2 a$$</article>
+  </div>
+  <div class="kart duz" style="margin:12px 0">
+    <h3>$\omega$, $\mu$, $\zeta$ için ek notlar</h3>
+    <p><b>$\omega$ ve $f$:</b> $\omega$ rad/s (açısal frekans), $f=\omega/2\pi$ Hz, periyot $T=1/f$. Bölüm 8'de ayrıntısı var. Bizde $\omega\approx377$ rad/s → $f=60$ Hz → $T\approx16{,}7$ ms.</p>
+    <p><b>İndirgenmiş kütle $\mu$:</b> $\dfrac1\mu=\dfrac1m+\dfrac1M$, yani $\omega^2=k/\mu$. İki kütleyi tek bir "etkin" kütleye çevirmenin yolu. Sayıyla: $\mu=\dfrac{0{,}29\cdot0{,}4}{0{,}69}\approx0{,}168$ kg; $\omega^2=23\,893/0{,}168\approx142\,000$.</p>
+    <p><b>Sönüm, $\zeta$ (zeta):</b> kauçuk kayış esnerken içinde sürtünme olur, enerji ısıya gider; sallanma yavaş yavaş söner. $c$, sönüm katsayısı: sönüm kuvveti, kayışın uzama hızıyla orantılı ($c\times$ hız). $\zeta$ ise birimsiz bir ölçü: $\zeta=0$ hiç sönüm yok (elle çözümümüz), $\zeta=1$ sallanmadan yerine oturur, arası sallanarak söner. Sayfadaki ayar çubuğu 0 ile 0,2 arası; gerçek değer ölçülmedi.</p>
+    <p><b>$x'''$ terimi nereden:</b> sönüm kuvveti hıza bağlı olduğu için birleştirirken bir türev daha getirir. $2\zeta\omega$ yalnız $c/\mu$'yü düzenli yazmanın yolu. Bu hâli elle çözmüyoruz; MATLAB'de sayısal çözüyoruz (Bölüm 13'teki canlı deney de öyle).</p>
   </div>
   <div class="kanca"><span class="etik">Kanca</span><span class="t">İki tane 2. mertebe → birini ötekine göm → bir tane 4. mertebe.</span></div>
   <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Neden 4. mertebe?</span><span class="pl">+</span></button><div class="ma" hidden>İki kütle, her biri 2. mertebe; birleşince 2 + 2 = 4.</div></div>
@@ -470,6 +631,16 @@
     <div class="etk"><div class="e1">etiket 3</div><div class="e2"><b>sabit katsayılı</b></div><div class="e3">$\omega^2$ bir sayı</div></div>
     <div class="etk"><div class="e1">etiket 4</div><div class="e2"><b>homojen değil</b></div><div class="e3">sağda sabit $\omega^2 a$</div></div>
   </div>
+  <div class="kart sezgi" style="margin:12px 0">
+    <h3>Dört etiket ne demek, neden bakıyoruz?</h3>
+    <p>Denklemin türü, hangi yöntemin çalışacağını belirler. Doktorun önce teşhis koyması gibi: önce etiket, sonra yöntem.</p>
+    <p><b>4. mertebe:</b> en yüksek türev $x^{(4)}$. 4 sabit, 4 başlangıç şartı.</p>
+    <p><b>Lineer:</b> $x$ ve türevleri yalnız tek başına, birinci kuvvette ve yalnız katsayılarla çarpılmış hâlde (birbirleriyle çarpılmamış). $\ddot x^2$ ya da $x\,\dot x$ ya da $\sin x$ olsaydı lineer olmazdı. Önemi: lineer denklemde çözümler toplanabilir.</p>
+    <p><b>Sabit katsayılı:</b> $x$'lerin önündeki sayılar ($1$ ve $\omega^2$) zamana bağlı değil. Önemi: çözüm $e^{rt}$ biçiminde aranabilir (Bölüm 12).</p>
+    <p><b>Homojen değil:</b> sağ taraf 0 olsaydı homojen olurdu. Burada sağ taraf $\omega^2a$, sıfır olmayan sabit; motorun sürekli itmesi.</p>
+    <p><b>Neden "genel çözüm = homojen + özel"?</b> Lineer olduğu için. Homojen çözümü ($x_h$) denkleme koyarsan sol taraf 0 çıkar. Özel çözümü ($x_p$) koyarsan sol taraf tam sağ tarafı verir. İkisinin toplamını koyarsan $0+\text{sağ taraf}$ = sağ taraf: toplam da çözüm. Homojen kısım 4 sabit taşır; şartlar onları seçer.</p>
+    <p><b>Hoca sorarsa:</b> "Bu denklemi nasıl tanıdın?" → dört etiketi say, ardından yöntemi söyle.</p>
+  </div>
   <p class="ozet" style="margin:12px 0 4px"><b>Reçete:</b> genel çözüm = homojen çözüm + özel çözüm.</p>
   <h3>Derste öğretilen yöntemlerden hangisi?</h3>
   <div class="scroll"><table class="sade">
@@ -481,6 +652,13 @@
       <tr><td>Parametrelerin değişimi</td><td><span class="rozet tahmin">gerekmiyor</span></td><td>çalışır ama 4. mertebede çok uzun</td></tr>
     </tbody>
   </table></div>
+  <div class="kart duz" style="margin:12px 0">
+    <h3>Tablodaki yöntemler kısaca</h3>
+    <p><b>Rasyonel kök testi:</b> karakteristik polinomun kökünü tahmin etmek için ders yöntemi. Burada gerekmiyor; $r^2$ ortak çarpan olarak dışarı çıkıyor ve elde $r^2\,(r^2+\omega^2)=0$ kalıyor, kökler görünüyor.</p>
+    <p><b>Karakteristik denklem:</b> homojen denklemde $x=e^{rt}$ denemek; $r$ için bir polinom elde edilir. Katlı kök ve karmaşık kök kuralları Bölüm 12'de.</p>
+    <p><b>Belirsiz katsayılar:</b> sağ taraf basit bir fonksiyonsa (burada sabit) özel çözümün biçimini tahmin etmek, katsayısını yerine koyarak bulmak.</p>
+    <p><b>Parametrelerin değişimi:</b> sağ taraf ne olursa olsun çalışan genel yöntem, ama 4. mertebede dört fonksiyon ve integraller çıkar. Sağ taraf sabit olduğu için gerekmiyor.</p>
+  </div>
   <div class="kanca"><span class="etik">Kanca</span><span class="t">4. mertebe, lineer, sabit katsayılı, homojen değil: genel çözüm = homojen + özel.</span></div>
   <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Bu denklemde hangi iki yöntemi kullanacağız?</span><span class="pl">+</span></button><div class="ma" hidden>Karakteristik denklem (homojen kısım için) ve belirsiz katsayılar (sağ taraf sabit olduğu için).</div></div>
 </section>
@@ -495,6 +673,20 @@
     <div class="ic-k"><svg data-ic="3" viewBox="0 0 220 110" role="img" aria-label="Kayış gevşemiş: u eşittir x"></svg><div class="ik">$x''(0)=0$</div><div class="id">Kayış henüz uzamamış ($u=x$), kafayı çeken kuvvet yok → ivme yok.</div></div>
     <div class="ic-k"><svg data-ic="4" viewBox="0 0 220 110" role="img" aria-label="Kayışın uzama hızı sıfır"></svg><div class="ik">$x'''(0)=0$</div><div class="id">Kayışın uzama hızı sıfır ($\dot u=\dot x$) → ivme de değişmiyor.</div></div>
   </div>
+  <div class="kart sezgi" style="margin:12px 0">
+    <h3>Başlangıç şartları: neden 4 tane, neden hepsi 0</h3>
+    <p><b>Neden 4:</b> 4. mertebe denklemi çözmek, dört kez integral almak gibi. Her integral bir sabit getirir; 4 sabit çıkar ($C_1,\dots,C_4$). Her sabiti bir şart belirler. Şart, "$t=0$ anında sistem nasıldı" sorusunun cevabı.</p>
+    <p><b>Gösterim:</b> $x'(0)$, $x$'in türevinin $t=0$'daki değeri. Üst çizgi nokta ile aynı: $x'=\dot x$, $x''=\ddot x$. $(0)$ "şu an, hareket başlarken" demek.</p>
+    <p><b>Her şart:</b></p>
+    <ol style="padding-left:1.6em;margin:8px 0">
+      <li>$x(0)=0$: konum. Kafayı başlangıç noktası olarak seçtik.</li>
+      <li>$x'(0)=0$: hız. Kafa duruyor.</li>
+      <li>$x''(0)=0$: ivme. Kafa denklemi $m\ddot x=k(u-x)$. $t=0$'da kayış henüz fazladan uzamamış, $u=x$, sağ taraf 0, yani ivme 0.</li>
+      <li>$x'''(0)=0$: ivmenin değişim hızı. Kafa denkleminin bir türevi $m\,x'''=k(\dot u-\dot x)$. $t=0$'da motor da kafa da duruyor, $\dot u=\dot x=0$, sağ taraf 0.</li>
+    </ol>
+    <p><b>Dördüncü türev sıfır değil:</b> motor itmeye başlayınca $\ddot u=F/M$ sıfırdan farklı; bu, $x^{(4)}(0)=\omega^2a\neq0$ yapıyor. Yani kafa hareketine dördüncü türevde başlıyor: önce yalnız $x^{(4)}$ var, ivme sonra, hız sonra, konum en son. Kısa süre sonra kafa $\dfrac{\omega^2a}{24}\,t^4$ gibi çok yavaş açılıyor (Bölüm 12'deki sonucu seriye açarsan çıkar). Pratikte: kayış gerilmeden kafa kıpırdamaz.</p>
+    <p><b>Hoca sorarsa:</b> "Neden dört şart?" → "Dördüncü mertebe, dört sabit."</p>
+  </div>
   <div class="kanca"><span class="etik">Kanca</span><span class="t">Her şart bir cümle: yer, hız, kayış gerilmemiş, kayış gerilmeye başlamamış.</span></div>
   <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>$x''(0)=0$ neden?</span><span class="pl">+</span></button><div class="ma" hidden>Kayış gerilmemiş, kafaya kuvvet yok; kuvvet yoksa ivme de yok.</div></div>
 </section>
@@ -507,18 +699,52 @@
     $$r^4+\omega^2r^2=0\;\Rightarrow\;r^2\,(r^2+\omega^2)=0$$
     <p><b>$r=0$ iki katlı</b> → katlı kök kuralı: 1 ve $t$ → $C_1+C_2t$. <b>$r=\pm i\omega$</b> ($\alpha=0,\ \beta=\omega$) → karmaşık kök kuralı: $C_3\cos\omega t+C_4\sin\omega t$.</p>
     $$x_h=C_1+C_2t+C_3\cos\omega t+C_4\sin\omega t$$
-    <p class="dim">4. mertebe → 4 sabit ✓</p></div>
+    <p class="dim">4. mertebe → 4 sabit ✓</p>
+    <details class="neden" open><summary>Bu adımı aç</summary><div class="nb">
+      <p><b>Neden $e^{rt}$?</b> Sabit katsayılı lineer denklemde bu fonksiyon türevde bozulmaz, yalnız $r$ ile çarpılır: $x'=r\,e^{rt}$, $x''=r^2e^{rt}$, $x^{(4)}=r^4e^{rt}$. Denkleme koyunca her terimde $e^{rt}$ ortak çıkar.</p>
+      <p><b>Karakteristik denklem:</b> $(r^4+\omega^2r^2)\,e^{rt}=0$. $e^{rt}$ hiçbir zaman 0 olmaz, o yüzden $r^4+\omega^2r^2=0$. Bu, $r$ için bir polinom: <b>karakteristik denklem</b>. Ortak çarpan $r^2$: $r^2\,(r^2+\omega^2)=0$.</p>
+      <p><b>Kökler:</b> $r^2=0$ → $r=0$, iki kez (çarpan karesi olduğu için "iki katlı"). $r^2+\omega^2=0$ → $r^2=-\omega^2$ → $r=\pm i\omega$. Burada $i=\sqrt{-1}$; negatif sayının karekökü olduğu için kök <b>karmaşık</b>.</p>
+      <p><b>Katlı kök neden 1 ve $t$ veriyor?</b> $r=0$ için $e^{0\cdot t}=1$: bir sabit çözüm. İki katlı olduğu için bir çözüm daha lazım ve aynı olamaz; ikincisi $t$. Sezgi: $x''=0$ denklemini düşün (kökü $r=0$ iki katlı). İki kez integral: $x=C_1+C_2t$. Yani düz çizgi: biri sabit, biri eğimli.</p>
+      <p><b>Karmaşık kök neden $\cos$ ve $\sin$ veriyor?</b> $r=\alpha\pm i\beta$ köklerinin gerçek çözümleri $e^{\alpha t}\cos\beta t$ ve $e^{\alpha t}\sin\beta t$. Burada $\alpha=0$ (gerçek kısım yok) ve $\beta=\omega$, yani $e^{0}=1$ ve çözüm salt $\cos\omega t$, $\sin\omega t$: sönmeyen, büyümeyen salınım. (Arka planda Euler: $e^{i\omega t}=\cos\omega t+i\sin\omega t$.) Sınama: $x=\cos\omega t$ → $x''=-\omega^2\cos\omega t$, $x^{(4)}=\omega^4\cos\omega t$; $\omega^4\cos-\omega^2\cdot\omega^2\cos=0$ ✓.</p>
+      <p><b>$C_1,\dots,C_4$:</b> keyfi sabit sayılar. Denklem tek bir fonksiyon değil, bir çözüm ailesi veriyor; başlangıç şartları hangisini seçeceğimizi söyler. 4. mertebe → 4 sabit.</p>
+    </div></details></div>
   <div class="tahta"><div class="tb"><span class="tn">2</span><strong>Özel kısım (belirsiz katsayılar)</strong></div>
     <p>Sağ taraf sabit → normalde $x_p=A$. Ama sabit $x_h$'de var ($C_1$) → $t$ ile çarp → $At$, o da var ($C_2t$) → bir daha $t$ ile çarp → <b>$x_p=At^2$</b>. Kural: kök 0 kaç katlıysa $t$'nin o kuvveti.</p>
     <p>Yerine koy: $x_p''=2A$, $x_p^{(4)}=0$:</p>
-    $$\omega^2\cdot 2A=\omega^2a\;\Rightarrow\;A=\frac a2$$</div>
+    $$\omega^2\cdot 2A=\omega^2a\;\Rightarrow\;A=\frac a2$$
+    <details class="neden" open><summary>Bu adımı aç</summary><div class="nb">
+      <p><b>Belirsiz katsayılar neden:</b> sağ taraf $\omega^2a$ sabit; özel çözümün de sabit gibi basit bir biçimde olmasını bekleriz. Biçimi tahmin ediyoruz, katsayının değeri "belirsiz" ($A$), sonra yerine koyarak buluyoruz.</p>
+      <p><b>Neden $A$ olmadı (çakışma kuralı):</b> $x_p=A$ koysan türevleri 0, sol taraf $0$ çıkar, sağ taraf $\omega^2a\neq0$: sağlanmaz. Sebep: sabit zaten $x_h$'nin parçası ($C_1$). Homojen çözümler sol tarafa her zaman 0 verir, sağ tarafı hiç veremez. $At$ de aynı: $x_p''=0$, o da $x_h$'de var ($C_2t$).</p>
+      <p><b>Kural:</b> tahminin homojen çözümle çakışıyorsa $t$ ile çarp, çakışma bitene kadar. $A\to At\to At^2$. $At^2$ homojen çözümde yok, ve $x_p''=2A\neq0$: sol taraf sıfır olmuyor.</p>
+      <p><b>Yerine koy:</b> $x_p=At^2$ için $x_p''=2A$, $x_p^{(4)}=0$. Denklem: $0+\omega^2\cdot2A=\omega^2a$ → $A=a/2$. Yani $x_p=\dfrac a2t^2$. (Bu $A$, kesit alanı ya da genlik değil; yalnız bu adımın katsayısı.)</p>
+      <p><b>Anlamı:</b> $\dfrac a2t^2$, sabit $a$ ivmesiyle giden bir cismin konumu. Sallanmayı çıkarınca kalan, iki kütlenin birlikte hızlanması.</p>
+    </div></details></div>
   <div class="tahta"><div class="tb"><span class="tn">3</span><strong>Genel çözüm</strong></div>
-    $$x=\frac{at^2}{2}+C_1+C_2t+C_3\cos\omega t+C_4\sin\omega t$$</div>
+    $$x=\frac{at^2}{2}+C_1+C_2t+C_3\cos\omega t+C_4\sin\omega t$$
+    <p>Genel çözüm = özel + homojen (Bölüm 10: lineer olduğu için toplanır). Henüz 4 bilinmeyen sabit var.</p></div>
   <div class="tahta"><div class="tb"><span class="tn">4</span><strong>Şartlar</strong></div>
     <p>Türevleri yaz, $t=0$ koy:</p>
     $$\begin{aligned}x'&=at+C_2-C_3\omega\sin\omega t+C_4\omega\cos\omega t\\ x''&=a-C_3\omega^2\cos\omega t-C_4\omega^2\sin\omega t\\ x'''&=C_3\omega^3\sin\omega t-C_4\omega^3\cos\omega t\end{aligned}$$
-    $$\begin{aligned}x(0)=0&\;\Rightarrow\;C_1+C_3=0\\ x'(0)=0&\;\Rightarrow\;C_2+\omega C_4=0\\ x''(0)=0&\;\Rightarrow\;C_3=a/\omega^2\\ x'''(0)=0&\;\Rightarrow\;C_4=0\;\Rightarrow\;C_2=0,\ C_1=-a/\omega^2\end{aligned}$$</div>
+    $$\begin{aligned}x(0)=0&\;\Rightarrow\;C_1+C_3=0\\ x'(0)=0&\;\Rightarrow\;C_2+\omega C_4=0\\ x''(0)=0&\;\Rightarrow\;C_3=a/\omega^2\\ x'''(0)=0&\;\Rightarrow\;C_4=0\;\Rightarrow\;C_2=0,\ C_1=-a/\omega^2\end{aligned}$$
+    <details class="neden" open><summary>Bu adımı aç</summary><div class="nb">
+      <p><b>Türevler:</b> terim terim alınır. $(at^2/2)'=at$, $(C_2t)'=C_2$, sabit $C_1$ türevde gider. $\cos\omega t$ ve $\sin\omega t$ için zincir kuralı: içteki $\omega t$'nin türevi $\omega$ dışarı çıkar. $(\cos\omega t)'=-\omega\sin\omega t$, $(\sin\omega t)'=\omega\cos\omega t$. Her türevde bir $\omega$ daha birikiyor.</p>
+      <p><b>$t=0$ koy:</b> $\sin0=0$, $\cos0=1$. Bu yüzden her şartta işe yarayan terimler kalıyor.</p>
+      <p><b>Hangi sırayla çözülür:</b> aşağıdan yukarı kolay.</p>
+      <ol style="padding-left:1.6em;margin:8px 0">
+        <li>$x'''(0)=0$: $-C_4\omega^3=0$ → $C_4=0$.</li>
+        <li>$x'(0)=0$: $C_2+\omega C_4=0$ → $C_2=0$.</li>
+        <li>$x''(0)=0$: $a-C_3\omega^2=0$ → $C_3=a/\omega^2$.</li>
+        <li>$x(0)=0$: $C_1+C_3=0$ → $C_1=-a/\omega^2$.</li>
+      </ol>
+      <p><b>Fiziksel anlam:</b> $C_3$ ve $C_1$ aynı büyüklükte, zıt işaretli: kafa hareketine başlarken sallanma terimi tam sıfırdan başlıyor. $C_2=C_4=0$: başlangıçta hız ya da ivme "armağanı" yok.</p>
+    </div></details></div>
   <div class="kutu-buyuk"><div class="f-bas">5 · Sonuç</div>$$x(t)=\frac{a\,t^2}{2}-\frac{a}{\omega^2}\left(1-\cos\omega t\right)$$</div>
+  <div class="kart sezgi" style="margin:12px 0">
+    <h3>Sonucu sözle oku</h3>
+    <p>$C_1+C_3\cos\omega t=-\dfrac{a}{\omega^2}+\dfrac{a}{\omega^2}\cos\omega t=-\dfrac{a}{\omega^2}(1-\cos\omega t)$. Böylece bulduğumuz sonuç: <b>düzgün hızlanma</b> ($at^2/2$) eksi <b>sallanma</b> ($\frac{a}{\omega^2}(1-\cos\omega t)$).</p>
+    <p><b>Sağlama 1:</b> $t=0$'da $x=0$ ✓. <b>Sağlama 2:</b> kayış sonsuz sert olsaydı ($\omega\to\infty$), sallanma terimi 0'a gider ve geriye $at^2/2$ kalır: kafa motoru aynen izler ✓. <b>Sağlama 3:</b> küçük $t$ için $\cos\omega t\approx1-\omega^2t^2/2+\omega^4t^4/24$; yerine koyunca $x\approx\dfrac{\omega^2a}{24}t^4$: Bölüm 11'deki "kafa dördüncü türevde başlıyor" ile uyumlu.</p>
+    <p><b>Hoca sorarsa:</b> "Sabitleri nasıl buldun?" → "Genel çözümü ve üç türevini yazdım, $t=0$ koydum, dört şart dört sabiti verdi."</p>
+  </div>
   <p class="dogru-not">Doğrulama: sympy dsolve ile aynı; iki ana denkleme geri konunca sağlıyor.</p>
   <div class="kanca"><span class="etik">Kanca · 3 kural</span><span class="t">Katlı kök → 1, t · Karmaşık kök → cos, sin · Çakışma → t ile çarp.</span></div>
   <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Özel çözümde neden $A$ değil $At^2$?</span><span class="pl">+</span></button><div class="ma" hidden>Sabit ve $t$ homojen çözümde zaten var (0 iki katlı kök), o yüzden iki kez $t$ ile çarpılır.</div></div>
@@ -533,6 +759,8 @@
       <div class="kutu-buyuk" style="margin:6px 0 10px;padding:6px 12px">$$x(t)=\textcolor{#FFFFFF}{\frac{a t^2}{2}}\textcolor{#FF6B61}{-\frac{a}{\omega^2}(1-\cos\omega t)}$$</div>
       <p><b>Düzgün hızlanma</b> (beyaz terim): iki kütlenin ortak hareketi, grafikte kesikli çizgi.</p>
       <p><b>Sallanma</b> (kırmızı terim): kafa bu çizginin etrafında, geride, 0 ile $2a/\omega^2$ arasında salınır.</p>
+      <p><b>$1-\cos\omega t$ ne yapar:</b> $\cos\omega t$ $+1$ ile $-1$ arasında gidip gelir, yani $1-\cos\omega t$ 0 ile 2 arasında. Önündeki $\dfrac{a}{\omega^2}$ ile çarpınca sallanma terimi 0 ile $2a/\omega^2$ arasında kalır. "Geride" çünkü eksi işaretli.</p>
+      <p><b>Neden iki parça:</b> iki kütlenin ağırlık merkezi düzgün hızlanır ($at^2/2$). Kafa o merkezin etrafında yay gibi gidip gelir. Canlı deneydeki "$x-x_{cm}$" grafiği yalnız ikinci parçayı çiziyor.</p>
     </article>
     <figure class="fig">
       <div class="cv-sar"><canvas id="cv-iki" data-ar="2.1" data-ar-m="0.95" role="img" aria-label="Sonucun iki parçası: ortak düzgün hızlanma ve sallanma"></canvas></div>
@@ -544,6 +772,12 @@
       <p><b>$t_1$ periyodun tam katıysa dalga sıfır:</b> kafa sallanmadan sabit hıza geçer. P1S'in titreşim kalibrasyonu (input shaping) bu fikre dayanır: makine kendi $\omega$'sını ölçer, motor komutunu buna göre düzenler.</p>
       $$A=\frac{2a}{\omega^2}\left|\sin\frac{\omega t_1}{2}\right|$$
       $$\omega t_1=2\pi n\;\Rightarrow\;A=0$$
+      <p><b>$A$ ne:</b> hızlanma bittikten sonra kafanın, kütle merkezi çizgisi etrafındaki en büyük sapması (genlik, mm).</p>
+      <p><b>Nereden geliyor (kısa özet):</b> hızlanma sırasında salınım $-\dfrac a{\omega^2}$ çevresinde, yani kayış hep uzamış duruyor. Hızlanma bitince bu "denge" 0'a kayar; kafa o anki yerinden ve hızından yeni dengenin etrafında salınmaya başlar. Salınımın genliği = $\sqrt{(\text{denge}'\text{ye uzaklık})^2+(\text{hız}/\omega)^2}$. Değerleri koyunca $\dfrac a{\omega^2}\sqrt{2-2\cos\omega t_1}$ çıkar ve $2-2\cos\theta=4\sin^2(\theta/2)$ eşitliğiyle $A=\dfrac{2a}{\omega^2}\left|\sin\dfrac{\omega t_1}2\right|$ olur.</p>
+      <p><b>Mutlak değer $|\;|$:</b> işareti atar. $\sin$ negatif de çıkabilir ama genlik bir uzunluk, eksi olamaz.</p>
+      <p><b>$\omega t_1$ ne:</b> hızlanma süresince salınımın ilerlediği açı (radyan). $\omega t_1=2\pi n$ ($n=1,2,3,\dots$) = salınım tam $n$ tur atmış, yani $t_1=nT$: <b>süre periyodun tam katı</b>. Bu durumda $\sin(\pi n)=0$ ve $A=0$. Fiziği: hızlanma bittiği anda kafa, kütle merkezine göre tam yerinde (sapma 0) ve ona göre hareketsiz (göreli hız 0); kayışta fazladan gerilme kalmamış, titreşecek bir şey yok.</p>
+      <p><b>Sayıyla ($f=60$ Hz, $a=20$ m/s²):</b> $T=16{,}7$ ms. $t_1=16{,}7$ ms ya da $33{,}3$ ms ise $A=0$. En kötü: $\omega t_1=\pi$, yani $t_1=T/2\approx8{,}3$ ms; $A=2a/\omega^2\approx0{,}28$ mm.</p>
+      <p><b>Hoca sorarsa:</b> "Neden $2\pi n$?" → "$\sin(\omega t_1/2)$'nin sıfır olması için $\omega t_1/2=\pi n$ gerekiyor."</p>
     </article>
     <article class="kart tam">
       <h3><span class="n">13.3</span>Hız sınırı</h3>
@@ -551,9 +785,23 @@
       $$a_{max} = \frac{A_{izin}\,\omega^2}{2}$$
       <p>$s$ uzunluğundaki çizgide yarı yolda hızlanıp yarı yolda yavaşlarsan $v^2=a\cdot s$:</p>
       $$v(s) = \min\left(500\ \text{mm/s},\ \sqrt{a_{max}\, s}\right)$$
+      <p><b>$a_{max}$ nereden:</b> $A=\dfrac{2a}{\omega^2}|\sin(\dots)|$ en çok $\dfrac{2a}{\omega^2}$ olur ($|\sin|\le1$). Bu en kötü genliği $A_{izin}$'e eşitle: $\dfrac{2a}{\omega^2}=A_{izin}$ → $a_{max}=\dfrac{A_{izin}\omega^2}{2}$. $A_{izin}$, baskıda kabul ettiğimiz en büyük dalga (sayfada 0,02 mm). Sayıyla: $0{,}02\cdot10^{-3}\cdot142\,000/2\approx1{,}42$ m/s².</p>
+      <p><b>$v^2=a\,s$ nereden:</b> sabit ivmeyle giden cisim için $v^2=2\,a\,d$ (hızın karesi = 2 × ivme × yol). Çizginin yarısında ($d=s/2$) hızlanıp yarısında yavaşlarsan tepe hız $v^2=2a\cdot s/2=a\,s$. Buradan $v=\sqrt{a\,s}$.</p>
+      <p><b>$\sqrt{\ }$ ve $\min$:</b> iki sınır var, hangisi küçükse o geçerli. <b>$\sqrt{a_{max}s}$</b>: ivme sınırı yüzünden kısa çizgide o kadar hıza çıkamazsın. <b>500 mm/s</b>: makinenin en büyük hızı. $\min$ = "iki sayıdan küçüğü".</p>
+      <p><b>Sayıyla</b> ($a_{max}=1420$ mm/s²): $s=20$ mm → $\sqrt{28\,400}\approx169$ mm/s. $s=100$ mm → $\sqrt{142\,000}\approx377$ mm/s. $s=1000$ mm → $\sqrt{1\,420\,000}\approx1192$, ama $\min$ 500'ü seçer. Geçiş: $500^2/1420\approx176$ mm. Bundan uzun çizgilerde hız 500'de kalır.</p>
     </article>
   </div>
 
+  <div class="kart duz" style="margin:12px 0">
+    <h3>Canlı denemede ne okuyacaksın?</h3>
+    <p><b>İvme $a$, kütleler, $k$, $t_1$:</b> modelin girdileri. $t_1$ hızlanma süresi.</p>
+    <p><b>Sönüm $\zeta$:</b> sallanmanın ne kadar çabuk bittiği. 0 = elle çözümümüz (sönümsüz). Büyüdükçe dalga daha çabuk sönüyor. Gerçek değeri ölçülmedi.</p>
+    <p><b>$f=\omega/2\pi$ ve Periyot:</b> saniyede kaç salınım (Hz) ve bir salınımın süresi (ms). Periyot $=1/f$.</p>
+    <p><b>En kötü genlik $2a/\omega^2$:</b> hangi $t_1$ olursa olsun dalga bundan büyük olmaz. <b>Bu $t_1$ için genlik:</b> seçtiğin $t_1$'deki $A$.</p>
+    <p><b>$a_{max}$, hız:</b> 13.3'teki formüllerin sonucu.</p>
+    <p><b>"RK4, dt = 10 µs":</b> bilgisayar denklemi 10 µs'lik küçük adımlarla sayısal çözüyor. Elle çözümle $\zeta=0$'da çakışmasını bekleyen bir doğrulama. Bu yöntemi elle kullanmıyoruz.</p>
+    <p><b>"$t_1$'i periyoda eşitle" düğmesi:</b> $\omega t_1=2\pi$ yapar: genlik sıfıra iner (13.2).</p>
+  </div>
   <div class="sim-kutu canli" id="canli">
     <div class="sim-bas"><span class="sim-ad">CANLI DENEY · iki kütleli sistem</span><span class="sim-ipucu">RK4 · dt = 10 µs · A_izin = 0,02 mm</span></div>
     <div class="sim-kontroller">
@@ -611,7 +859,25 @@
     <button class="flip" type="button" aria-expanded="false"><span class="fq">Tek kütleli modelle ilişkisi?</span><span class="fa">$M\to\infty$ özel hâli.</span><span class="fh">cevap için tıkla</span></button>
     <button class="flip" type="button" aria-expanded="false"><span class="fq">Gerçekte neye yarıyor?</span><span class="fa">Input shaping; ivme ve hız sınırı.</span><span class="fh">cevap için tıkla</span></button>
     <button class="flip" type="button" aria-expanded="false"><span class="fq">Bu model neyi bilmiyor?</span><span class="fa">$f$ ve $\zeta$ ölçülmedi (ringing test baskısıyla ölçülecek: $f=v\cdot N/D$), kütleler tahmin.</span><span class="fh">cevap için tıkla</span></button>
+  <div class="kart duz" style="margin:12px 0">
+    <h3>Kartların uzun cevapları</h3>
+    <ol style="padding-left:1.6em;margin:8px 0">
+      <li><b>Neden 4. mertebe?</b> Kafa denklemi 2. mertebe ama içinde $u$ var. $u$'yu atmak için denklemi iki kez türevlerim, $\ddot u$ çıkar; onu toplam denklemden ($\ddot u=(F-m\ddot x)/M$) yerine koyarım. $m\ddot x$'in iki türevi $x^{(4)}$ olur: 2 + 2.</li>
+      <li><b>Neden $t^2$?</b> Sağ taraf sabit, ilk tahmin $A$. Ama $r=0$ iki katlı kök olduğu için sabit ($C_1$) ve $t$ ($C_2t$) zaten homojen çözümde var. Çakışmadığı ilk biçim $At^2$; ayrıca $x_p''=2A\neq0$.</li>
+      <li><b>$x''(0)=0$ neden?</b> Kafa denklemi $m\ddot x=k(u-x)$. $t=0$'da kayış gerilmemiş, $u=x$, sağ taraf 0.</li>
+      <li><b>Motor neden sabit kuvvet?</b> Step motor sınırında itebildiği kadar iter: en sert hızlanma, en kötü sallanma. Yüksek hızda tork düşer, ama hızlanma kısa sürdüğü için ihmal ediyoruz.</li>
+      <li><b>Sönümü neden attın?</b> Sönüm sallanmayı azaltır; atarsam hesap güvenli tarafta kalır. Sönümlü hâli MATLAB'de ode45 ile (sayısal çözücü) gösteriyorum.</li>
+      <li><b>$M$ nereden?</b> Rotorun dönme denklemi $J\ddot\theta=T-rN$. Kasnak $\theta$ döner, kayış $u=r\theta$ gider: $\ddot\theta=\ddot u/r$. Koyup $r$'ye bölünce $\dfrac J{r^2}\ddot u=\dfrac Tr-N$. Bu $F=ma$ biçiminde: $M=J/r^2$, $F=T/r$.</li>
+      <li><b>$k$ nereden?</b> Kayıştan $dx$ dilimi kesilir. Kütlesiz, o yüzden $N$ sabit. Hooke: $N=EA\,du/dx$. İntegral: $\delta=NL/EA$. $N=k\delta$ ile karşılaştırınca $k=EA/L$. Kafanın iki yanındaki parçalar paralel: sertlikler toplanır.</li>
+      <li><b>Neden parametrelerin değişimi değil?</b> Sağ taraf sabit. Belirsiz katsayılarda tek tahmin ($At^2$) yetiyor. Parametrelerin değişimi 4. mertebede dört fonksiyon ve integral getirir.</li>
+      <li><b>Tek kütleli modelle ilişkisi?</b> $\omega^2=k(1/m+1/M)$'de $M\to\infty$ olursa $1/M\to0$ ve $\omega^2\to k/m$. Motor kusursuz demek.</li>
+      <li><b>Gerçekte neye yarıyor?</b> $a_{max}=A_{izin}\omega^2/2$ ve $v=\min(500,\sqrt{a_{max}s})$ ile ivme ve hız sınırı. $t_1=nT$ seçilirse dalga sıfır: input shaping'in temeli.</li>
+      <li><b>Bu model neyi bilmiyor?</b> $f$ ve $\zeta$ ölçülmedi, kütleler tahmin. Ringing testinde $f=v\cdot N/D$: kafa $v$ hızıyla giderken $D$ uzunlukta $N$ dalga sayarsan bir dalga $D/N$ uzunlukta, geçmesi $(D/N)/v$ saniye. Bu bir periyot, ters çevirince $f=vN/D$. (Burada $N$ dalga sayısı; kayıştaki $N$ kuvvetiyle karışmasın.)</li>
+    </ol>
   </div>
+</section>
+
+<!-- ═══════════ 15 ═══════════ -->  </div>
 </section>
 
 <!-- ═══════════ 15 ═══════════ -->
@@ -631,6 +897,17 @@
         <tr><td>$\zeta$</td><td class="m">—</td><td><span class="rozet yok">ölçülmedi</span></td></tr>
       </tbody>
     </table></div>
+  </div>
+  <div class="kart duz" style="margin:12px 0">
+    <h3>Örnek satırı, adım adım</h3>
+    <p>Aşağıdaki kancadaki sayılar şöyle çıkar ($f=60$ Hz varsayımıyla):</p>
+    <ol style="padding-left:1.6em;margin:8px 0">
+      <li>$\omega=2\pi f=2\pi\cdot60\approx377$ rad/s, $\omega^2\approx142\,000$.</li>
+      <li>En kötü genlik: $\dfrac{2a}{\omega^2}=\dfrac{2\cdot20}{142\,000}\approx2{,}8\cdot10^{-4}$ m $=0{,}28$ mm.</li>
+      <li>$a_{max}=\dfrac{A_{izin}\omega^2}{2}=\dfrac{0{,}02\cdot10^{-3}\cdot142\,000}{2}\approx1{,}42$ m/s².</li>
+      <li>100 mm çizgi: $v=\sqrt{1420\cdot100}\approx377$ mm/s.</li>
+    </ol>
+    <p><b>Tablodan not:</b> $J$ için "NEMA17" step motorların standart gövde boyudur (42 mm flanş); tipik değer bir kataloğa değil genel bilgiye dayanıyor, o yüzden "tahmin". Sayfadaki $k\approx23\,893$ N/m değeri, $m=0{,}4$ kg ve $M=0{,}29$ kg ile tam 60 Hz verecek biçimde seçilmiş görünüyor: önce $f$ varsayıldı, $k$ ondan çıktı. Gerçek $k$ ve $f$ ringing testiyle ölçülünce her şey değişir.</p>
   </div>
   <div class="kanca"><span class="etik">Örnek</span><span class="t">60 Hz, A_izin = 0,02 mm: 20 m/s²'de dalga ≈ 0,28 mm; a_max ≈ 1,42 m/s²; 100 mm çizgide ≈ 377 mm/s.</span></div>
 </section>
