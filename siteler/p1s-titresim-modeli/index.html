@@ -200,7 +200,31 @@
   <article class="kart sezgi"><h3>Atalet momenti ($J$) nedir?</h3>
     <p><b>Düz harekette kütle</b>, bir şeyi hızlandırmanın ne kadar zor olduğudur: boş alışveriş arabasını itmek kolay, dolusunu zor. <b>Dönmede bunun karşılığı atalet momentidir</b>: bir şeyi döndürmeye başlatmak ya da durdurmak ne kadar zor.</p>
     <p>Yalnız ağırlığa değil, <b>ağırlığın eksenden ne kadar uzakta olduğuna</b> bağlıdır. Bir sopayı ortasından tutup bileğinle çevirmek kolay. Aynı ağırlığı sopanın iki ucuna bağlarsan çevirmeye başlatmak çok zorlaşır, kütle değişmediği hâlde. Ağırlık eksenden uzaklaştıkça direnç <b>uzaklığın karesiyle</b> artar.</p>
-    <p>Formül en son: $J=\sum m\,(\text{eksene uzaklık})^2$, birimi kg·m². Dolu bir disk için $J=\tfrac12 m R^2$. Newton'un dönme hâli: düzde $F=m\,a$ ise dönmede $T=J\,\ddot\theta$ (tork = atalet momenti × açısal ivme).</p>
+    <div class="kart duz" style="margin:14px 0">
+      <h4 style="margin:0 0 6px">Önce: harfin üstündeki noktalar ne demek?</h4>
+      <p>Nokta, <b>"zamanla ne kadar hızlı değişiyor"</b> demek (zamana göre türev). <b>Bir nokta = hız</b>, <b>iki nokta = ivme</b>.</p>
+      <p>$x$ konumsa $\dot x$ hızı, $\ddot x$ ivmesi. $\theta$ (teta) dönme açısıysa $\dot\theta$ dönme hızı, $\ddot\theta$ dönmenin hızlanması, yani <b>açısal ivme</b>. Sayfadaki bütün $\ddot x$, $\ddot u$, $\ddot\theta$ böyle okunur.</p>
+    </div>
+    <h4 style="margin:16px 0 6px">Formül 1 · $J=\sum m\,(\text{eksene uzaklık})^2$</h4>
+    <p><b>Ne diyor:</b> Dönen cismi kafanda çok sayıda küçük parçaya böl. Her parçanın kütlesini, dönme eksenine olan uzaklığının <b>karesiyle</b> çarp. Sonra hepsini topla. Baştaki $\sum$ (sigma) işareti "hepsini topla" demek.</p>
+    <p><b>Neden kare:</b> Uzaklık 2 katına çıkınca o parçanın katkısı 4 katına çıkar. Sopa örneğinde: uçlara bağlı iki tane 100 g ağırlık eksenden 10 cm uzaktaysa $J=2\times0{,}1\times0{,}1^2=0{,}002$ kg·m². Ağırlıkları 20 cm'ye kaydırırsan $J=0{,}008$: <b>aynı ağırlık, 4 kat zor döner.</b> Birim de buradan: kütle × uzaklık² = kg·m².</p>
+    <h4 style="margin:16px 0 6px">Formül 2 · $J=\tfrac12\,m\,R^2$</h4>
+    <p><b>Ayrı bir kural değil.</b> Formül 1'i dolu bir diske uygulayıp bütün parçaları toplarsan sonuç hep bu çıkar; diskler için hazır kısayol. $m$ diskin kütlesi, $R$ yarıçapı.</p>
+    <p><b>Neden yarım:</b> Diskin parçalarının bir kısmı merkeze yakın, az katkı yapıyor. Bütün kütle kenarda olsaydı (bisiklet jantı gibi) $J=mR^2$ olurdu. Biz rotorun $J$'sini hesaplamıyoruz; step motorların tipik değerini alıyoruz.</p>
+    <h4 style="margin:16px 0 6px">Formül 3 · $T=J\,\ddot\theta$</h4>
+    <p><b>Newton'un $F=m\,a$'sının dönmedeki eşi.</b> Düz hareketteki her şeyin dönmede bir karşılığı var:</p>
+    <div class="scroll"><table class="tbl">
+      <thead><tr><th></th><th>Düz hareket</th><th>Dönme</th></tr></thead>
+      <tbody>
+        <tr><td>nerede</td><td>konum $x$</td><td>açı $\theta$</td></tr>
+        <tr><td>ne kadar hızlı</td><td>hız $\dot x$</td><td>dönme hızı $\dot\theta$</td></tr>
+        <tr><td>ne kadar hızlanıyor</td><td>ivme $\ddot x$</td><td>açısal ivme $\ddot\theta$</td></tr>
+        <tr><td>hızlanmaya direnç</td><td>kütle $m$</td><td>atalet momenti $J$</td></tr>
+        <tr><td>iten / döndüren</td><td>kuvvet $F$</td><td>tork $T$</td></tr>
+        <tr><td><b>Newton</b></td><td>$F=m\,\ddot x$</td><td>$T=J\,\ddot\theta$</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Cümleyle:</b> Bir şeyi ne kadar sert döndürmeye başlatmak istiyorsan ($\ddot\theta$) ve o şey dönmeye ne kadar direniyorsa ($J$), o kadar tork ($T$) gerekir.</p>
     <p>Bizde: motorun rotoru kendi ekseni etrafında döner, her birinin $J$'si ≈ 60 g·cm² (tahmin). Çok küçük görünür, ama kayışın ucundan bakınca ($M=J/r^2$) ciddi bir ağırlık gibi davranır: nedeni Bölüm 6'da.</p></article>
   <h3 style="margin-top:18px">Semboller, günlük dille</h3>
   <div class="sembol-izgara">
@@ -209,6 +233,7 @@
     <div class="sembol"><div class="sy">$r$</div><div class="sd"><b>kasnak yarıçapı</b>≈ 6,4 mm (20 dişli GT2)</div></div>
     <div class="sembol"><div class="sy">$T,\,F$</div><div class="sd"><b>motor torku, kayışı çeken kuvvet</b>$F=T/r$</div></div>
     <div class="sembol"><div class="sy">$k$</div><div class="sd"><b>kayışın sertliği</b>yay sabiti</div></div>
+    <div class="sembol"><div class="sy">$\dot x,\,\ddot x$</div><div class="sd"><b>harfin üstündeki nokta</b>bir nokta = hız, iki nokta = ivme ($\ddot\theta$: açısal ivme)</div></div>
     <div class="sembol"><div class="sy">$u,\,x$</div><div class="sd"><b>kasnakta kayışın konumu, kafanın konumu</b>$u-x$ = kayışın uzaması</div></div>
   </div>
   <div class="kanca"><span class="etik">Kanca</span><span class="t">Bütün yazıcı = iki ağırlık + arada bir yay.</span></div>
