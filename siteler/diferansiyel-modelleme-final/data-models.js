@@ -6,29 +6,60 @@
       no: '01',
       title: 'İnce Dilim / Eleman Kes',
       short: 'Sonsuz küçük kontrol hacmi seç',
-      desc: R`Sistemi bir anda bütün olarak çözmeye çalışma. Fiziksel büyüklüğün (sıcaklık, basınç, gerilme) değiştiği doğrultuda kalınlığı $\Delta x$, $\Delta r$ veya genişliği $dA$ olan ince bir dilim ya da serbest cisim diyagramı çiz.`,
-      example: R`Duvar: $\Delta x$ dilimi · Boru: $r \to r+\Delta r$ kabuk · Kiriş: $y$ mesafede $dA$ şeridi · Eğik düzlem: blok SCD`
+      desc: R`Sistemi bir anda bütün olarak çözmeye çalışma. Fiziksel büyüklüğün (basınç, hız, gerilme) değiştiği doğrultuda küçük bir eleman, şerit $dA$ ya da serbest cisim diyagramı çiz.`,
+      example: R`Dönen kap: $(r,z)$ akışkan elemanı · Eğik düzlem: blok SCD · Atalet momenti: $y$ mesafede $dA=b\,dy$ şeridi`
     },
     {
       no: '02',
       title: 'Fiziksel Dengeyi Yaz',
-      short: 'Giren − Çıkan + Üretim = Birikim',
-      desc: R`Seçtiğin elemana etki eden temel koruma yasasını kur. Isıda enerji dengesi, akışkanda Euler basınç gradyanı, mekanikte Newton $F = ma$, mukavemette ise eğilme momenti $dM = y\,dF$ yazılır.`,
-      example: R`$\dot{Q}_x - \dot{Q}_{x+\Delta x} + \dot{g}A\Delta x = \rho C A\Delta x \frac{\Delta T}{\Delta t}$ veya $m a = \sum F$`
+      short: 'Temel koruma / mekanik yasasını kur',
+      desc: R`Seçtiğin elemana etki eden temel koruma yasasını kur. Akışkanda Euler basınç gradyanı, mekanikte Newton $F = ma$, mukavemette ise eğilme momenti $dM = y\,dF$ yazılır.`,
+      example: R`Dönen kap: $P_z=-\rho g,\; P_r=\rho\omega^2 r$ · Eğik düzlem: $ma=\sum F$ · Atalet: $dM=y(ky\,dA)$`
     },
     {
       no: '03',
       title: 'Limite / İntegrale Git',
-      short: 'Fark oranını türeve çevir',
-      desc: R`Dilim kalınlığını sıfıra yaklaştır ($\Delta \to 0$) ve kurucu yasayı yerleştir (Fourier yasası, zincir kuralı $a = v\frac{dv}{dx}$, ya da izobar şartı $dP = 0$). Kısmi farklar diferansiyel denkleme dönüşür.`,
-      example: R`$\lim_{\Delta x\to 0}\frac{\dot{Q}_{x+\Delta x}-\dot{Q}_x}{\Delta x} = \frac{\partial \dot{Q}}{\partial x}$ ve $\dot{Q} = -kA\frac{\partial T}{\partial x}$`
+      short: '1. mertebe ODE veya kesit integrali kur',
+      desc: R`Zincir kuralı $a = v\frac{dv}{dx}$, serbest yüzey şartı $dP = 0$ veya kesit üzerinden toplama ($\int y^2\,dA$) ile değişkenleri ayırıp 1. mertebe denklemi çöz.`,
+      example: R`Dönen kap: $\frac{dz}{dr}=\frac{r\omega^2}{g}$ · Eğik düzlem: $v\frac{dv}{dx}=-g(\sin\theta\pm\mu\cos\theta)$ · Atalet: $I_x=\int y^2\,dA$`
     },
     {
       no: '04',
       title: 'Sadeleştir & Sınır Koşulu Koy',
       short: 'Fiziksel ipuçlarını sıfırla, birimi metre yap',
-      desc: R`Soru metnindeki "sürekli rejim" ($\partial/\partial t = 0$), "ısı üretimsiz" ($\dot{g} = 0$) veya "tepe noktası" ($v = 0$) ipuçlarını yerleştir. İntegral sabitlerini bulmadan önce tüm santimetreleri metreye çevir.`,
-      example: R`$\frac{d^2T}{dx^2} = 0 \implies T(x) = C_1 x + C_2$, ardından $T(0)$ ve $T(L)$ ile $C_1, C_2$ bulunur.`
+      desc: R`Soru metnindeki "sabit $\omega$" ($\partial P/\partial\theta=0$), "tepe noktası" ($v = 0$) veya hacim korunumu ipuçlarını yerleştir. İntegral sabitlerini bulmadan önce tüm santimetreleri metreye çevir.`,
+      example: R`$r=0 \Rightarrow z=h_c$ + hacim korunumu ($h_0$ tuzağına düşme!) · Eğik düzlem: $v(0)=v_0,\; v(x_{\max})=0$`
+    }
+  ];
+
+  const solveRecipe = [
+    {
+      no: '01',
+      title: "Verilen ODE'yi Sadeleştir",
+      short: 'Sürekli rejim, kaynak ve M(x) yerleştir',
+      desc: R`Sınavda 2. mertebe denklem hazır verilir. Metindeki "sürekli rejim" ($\partial/\partial t=0$), "ısı üretimsiz" ($\dot{g}=0$) veya $M(x)$ ifadesini yerleştir; verilmeyen $E, I$ sabitlerini sembolik taşı.`,
+      example: R`$y'' = \frac{M(x)}{EI}$ veya $\frac{d}{dr}(rT')=0$`
+    },
+    {
+      no: '02',
+      title: 'İntegral / Mertebe Düşür',
+      short: 'Türev alma, 2 kez integral uygula',
+      desc: R`2. mertebe denklemden fonksiyona inmek için türev değil iki kez integral (veya $rT'=C_1$ mertebe düşürme) uygula; $C_1, C_2$ sabitlerini mutlaka koru.`,
+      example: R`$T''=0 \to C_1 x+C_2$ · $(rT')'=0 \to C_1\ln r+C_2$ · $(r^2T')'=0 \to -\frac{C_1}{r}+C_2$`
+    },
+    {
+      no: '03',
+      title: 'Doğru Sınır Şartlarıyla C₁, C₂ Bul',
+      short: 'Bağımsız değişkenle 2 sınır şartı yaz',
+      desc: R`2. mertebe için bağımsız değişken ($x$ veya $r$) cinsinden 2 sınır şartı yaz ($P=0$ gibi sabit parametre şartı yazılmaz!), santimetreleri metreye çevir.`,
+      example: R`Ankastre: $y(0)=0,\; y'(0)=0$ · Duvar/Boru: $T(r_1)=T_1,\; T(r_2)=T_2$`
+    },
+    {
+      no: '04',
+      title: 'İstenen Büyüklüğü Hesapla',
+      short: 'Maksimum değer veya ısı hızını çıkar',
+      desc: R`Bulduğun çözümden istenen kritik değeri ($y_{\max}=y(L)$, $T_{\max}=T(L/2)$ veya Fourier ile $\dot{Q}$) çıkar ve birimi (mm, kW) kontrol et.`,
+      example: R`$y_{\max}=-\frac{PL^3}{3EI}$ · $T_{\max}=T_s+\frac{\dot{g}L^2}{8k}$ · $\dot{Q}=-2\pi k L C_1$`
     }
   ];
 
@@ -47,203 +78,10 @@
 
   const models = [
     {
-      id: 'duvar',
-      no: 'M1',
-      kind: 'core',
-      badge: 'Isı İletimi · Kartezyen',
-      title: 'Geniş Düzlem Duvarda 1B Isı İletimi',
-      shortTitle: 'Düzlem Duvar',
-      source: 'Final Slayt 1 · Bölüm 1.1',
-      simId: 'duvar',
-      simPreset: { T1: 100, T2: 20, gdot: 0 },
-      odeSummary: R`$$\frac{\partial^2 T}{\partial x^2} + \frac{\dot{g}}{k} = \frac{1}{\alpha}\frac{\partial T}{\partial t} \;\xrightarrow{\text{sürekli, }\dot{g}=0}\; \frac{d^2T}{dx^2} = 0$$`,
-      oneLiner: R`Kesit alanı $A$ sabit kaldığı için ısı üretimsiz sürekli rejimde sıcaklık duvar boyunca düz bir doğru çizer.`,
-      intuition: R`Geniş bir duvarda ısı soldan sağa akarken geçtiği kapı alanı $A$ hiç değişmez. İçeride yeni ısı üretilmiyor ve duvar artık ısınmıyorsa, her dilime giren ısı aynen çıkar. Akı sabit kaldığından sıcaklık eğimi de sabit kalır.`,
-      steps: [
-        {
-          no: '1',
-          label: 'DİLİM',
-          title: 'Kalınlığı Δx olan ince bir duvar dilimi kes',
-          body: R`Duvar kalınlığı $x$ doğrultusunda değiştiği için alanı $A$, kalınlığı $\Delta x$ olan bir kontrol hacmi seçeriz. Dilim hacmi $V = A\Delta x$ olur.`,
-          math: R`$$V_{\text{dilim}} = A\,\Delta x$$`
-        },
-        {
-          no: '2',
-          label: 'DENGE',
-          title: 'Enerji korunumu dengesini kur',
-          body: R`Dilime $x$'ten giren ısı hızından $x+\Delta x$'ten çıkan ısıyı çıkarır, varsa içerideki ısı üretimini ekleriz. Net fazlalık dilimin iç enerjisini (sıcaklığını) artırır.`,
-          math: R`$$\dot{Q}_x - \dot{Q}_{x+\Delta x} + \dot{g}A\Delta x = \rho C A\Delta x \frac{T_{t+\Delta t} - T_t}{\Delta t}$$`
-        },
-        {
-          no: '3',
-          label: 'LİMİT',
-          title: 'AΔx ile böl, limite git ve Fourier yasasını koy',
-          body: R`Tüm terimleri $A\Delta x$'e bölüp $\Delta x \to 0, \Delta t \to 0$ limiti alırız. Alan $A$ sabit olduğu için Fourier yasasındaki $A$ türev dışına çıkar; $\alpha = k/(\rho C)$ ısıl yayınımdır.`,
-          math: R`$$-\frac{1}{A}\frac{\partial \dot{Q}}{\partial x} + \dot{g} = \rho C\frac{\partial T}{\partial t}, \quad \dot{Q} = -kA\frac{\partial T}{\partial x} \implies \frac{\partial^2 T}{\partial x^2} + \frac{\dot{g}}{k} = \frac{1}{\alpha}\frac{\partial T}{\partial t}$$`
-        },
-        {
-          no: '4',
-          label: 'SADELEŞTİR',
-          title: 'Sürekli rejim ve ısı üretimsiz şartını uygula',
-          body: R`Sürekli rejimde zaman türevi sıfırlanır ($\partial T/\partial t = 0$), ısı üretimi yoksa $\dot{g} = 0$ olur. İki kez integral alarak doğrusal profili elde ederiz.`,
-          math: R`$$\frac{d^2T}{dx^2} = 0 \implies T(x) = C_1 x + C_2$$`
-        }
-      ],
-      kanca: R`Alan $A$ sabittir, türevin dışına çıkar! Bu yüzden 1B düzlem duvarda diferansiyel denklem doğrudan $T'' = 0$ olur ve sıcaklık grafiği daima bir doğrudur.`,
-      tuzak: R`Fourier yasasındaki eksi işaretini ($\dot{Q} = -kA\,T'$) unutmak! Sıcaklık azaldığı için $T' < 0$ çıkar; baştaki eksi ile çarpılınca $\dot{Q} > 0$ elde edilir.`,
-      example: {
-        title: 'Sayısal Örnek · Tek Katmanlı Tuğla Duvar',
-        given: [
-          R`Kalınlık $L = 0{,}20\text{ m}$`,
-          R`Isı iletim katsayısı $k = 1{,}2\text{ W/(m}\cdot^\circ\text{C)}$`,
-          R`Yüzey alanı $A = 15\text{ m}^2$`,
-          R`Sınırlar: $T(0) = 100^\circ\text{C}$, $T(0{,}20) = 20^\circ\text{C}$`
-        ],
-        question: R`Sürekli rejimde sıcaklık dağılımını $T(x)$ ve duvardan geçen ısı transfer hızını $\dot{Q}$ bulunuz.`,
-        steps: [
-          {
-            q: '1. Genel diferansiyel denklem ve çözüm yapısı nedir?',
-            a: R`Sürekli ($\partial/\partial t=0$) ve ısı üretimsiz ($\dot{g}=0$) olduğu için $\frac{d^2T}{dx^2} = 0 \implies T(x) = C_1 x + C_2$.`
-          },
-          {
-            q: R`2. İlk sınır koşulu $T(0) = 100^\circ\text{C}$ ne verir?`,
-            a: R`$T(0) = C_1(0) + C_2 = 100 \implies C_2 = 100^\circ\text{C}$.`
-          },
-          {
-            q: R`3. İkinci sınır koşulu $T(0{,}20) = 20^\circ\text{C}$ ile $C_1$ nasıl bulunur?`,
-            a: R`$0{,}20\,C_1 + 100 = 20 \implies C_1 = \frac{-80}{0{,}20} = -400\ ^\circ\text{C/m}$. Profil: $T(x) = -400x + 100$.`
-          },
-          {
-            q: '4. Fourier yasasından ısı transfer hızı $\dot{Q}$ kaç W çıkar?',
-            a: R`$\dot{Q} = -kA\frac{dT}{dx} = -(1{,}2)(15)(-400) = 7200\text{ W} = 7{,}2\text{ kW}$. (Kontrol: $kA\frac{T_1-T_2}{L} = 7200\text{ W}$.)`
-          }
-        ],
-        result: R`$$T(x) = -400x + 100\ ^\circ\text{C}, \qquad \dot{Q} = 7200\text{ W} = 7{,}2\text{ kW}$$`,
-        slideNote: R`Slayt 1.1'de genel enerji dengesi türetilir; bu sayısal örnek sürekli + ısı üretimsiz ($T''=0$) durumunu gösterir.`
-      },
-      quiz: [
-        {
-          q: R`Isı üretimsiz sürekli bir düzlem duvarda sıcaklık profili $T(x)$ nasıl değişir?`,
-          opts: [
-            R`Logaritmik ($\ln x$) olarak eğrilir`,
-            R`Doğrusal ($C_1 x + C_2$) olarak azalır veya artar`,
-            R`Parabolik ($x^2$) tepe yapar`
-          ],
-          ans: 1,
-          why: R`$A$ sabit ve $\dot{g}=0$ iken $\frac{d^2T}{dx^2}=0$ çıkar; bunun iki kez integrali daima doğrudur.`
-        },
-        {
-          q: R`Sıcaklık $x$ boyunca artıyorsa ($dT/dx > 0$), ısı akışı hangi yöndedir?`,
-          opts: [
-            R`$-x$ yönünde (sıcaktan soğuğa doğru)`,
-            R`$+x$ yönünde`,
-            R`Isı akışı sıfırdır`
-          ],
-          ans: 0,
-          why: R`Fourier yasası $\dot{Q} = -kA\frac{dT}{dx}$ gereği $dT/dx > 0$ ise $\dot{Q} < 0$ yani akış $-x$ yönündedir.`
-        }
-      ]
-    },
-    {
-      id: 'boru',
-      no: 'M2',
-      kind: 'core',
-      badge: 'Isı İletimi · Silindirik',
-      title: 'Uzun Silindirik Boruda 1B Isı İletimi',
-      shortTitle: 'Silindirik Boru',
-      source: 'Final Slayt 1 · Bölüm 1.2',
-      simId: 'boru',
-      simPreset: { geom: 'silindir', r1: 6, r2: 8, T1: 150, T2: 60 },
-      odeSummary: R`$$\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial T}{\partial r}\right) + \frac{\dot{g}}{k} = \frac{1}{\alpha}\frac{\partial T}{\partial t} \;\xrightarrow{\text{sürekli, }\dot{g}=0}\; \frac{d}{dr}\left(r\frac{dT}{dr}\right) = 0$$`,
-      oneLiner: R`Dışa gidildikçe ısı geçiş alanı $A(r)=2\pi rL$ büyüdüğü için sıcaklık doğrusal değil logaritmik düşer.`,
-      intuition: R`Borunun iç çeperi dar, dış çeperi geniştir. Aynı ısı miktarı dışarı doğru çıkarken daha geniş bir silindir yüzeyine yayılır. Alan büyüdükçe ısı akısı azalır ve sıcaklık eğrisi içte dik, dışta yatık bir $\ln r$ eğrisi oluşturur.`,
-      steps: [
-        {
-          no: '1',
-          label: 'KABUK',
-          title: 'Yarıçapı r ile r+Δr arasında ince silindirik kabuk kes',
-          body: R`Uzunluğu $L$ olan boruda ısı yalnız radyal ($r$) yönde akar. $r$ konumundaki ısı geçiş alanı $r$'ye bağlıdır: $A(r) = 2\pi r L$.`,
-          math: R`$$A(r) = 2\pi r L, \qquad V_{\text{kabuk}} \approx 2\pi r L\,\Delta r$$`
-        },
-        {
-          no: '2',
-          label: 'DENGE',
-          title: 'Kabuk üzerinde radyal enerji dengesini yaz',
-          body: R`İç yüzeyden ($r$) giren ısı, dış yüzeyden ($r+\Delta r$) çıkar; içerideki ısı üretimi ve enerji birikimi yine hacimle ($2\pi r L\Delta r$) çarpılır.`,
-          math: R`$$\dot{Q}_r - \dot{Q}_{r+\Delta r} + \dot{g}(2\pi r L\Delta r) = \rho C(2\pi r L\Delta r)\frac{T_{t+\Delta t} - T_t}{\Delta t}$$`
-        },
-        {
-          no: '3',
-          label: 'LİMİT',
-          title: '2πLΔr ile böl, limite git; r türev içinde kalır!',
-          body: R`Fourier yasasında $\dot{Q}_r = -k(2\pi r L)\frac{\partial T}{\partial r}$ yazdığımızda $2\pi k L$ sabittir ama $r$ değişkeni $\partial/\partial r$ operatörünün içinde kalır.`,
-          math: R`$$\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial T}{\partial r}\right) + \frac{\dot{g}}{k} = \frac{1}{\alpha}\frac{\partial T}{\partial t}$$`
-        },
-        {
-          no: '4',
-          label: 'ÇÖZÜM',
-          title: 'Sürekli ve ısı üretimsiz halde iki kez integralle',
-          body: R`Denklem $rT'' + T' = 0$ biçimindedir. İlk integral $rT' = C_1$ verir; $r$'ye bölüp ikinci kez integrallediğimizde $\ln r$ çıkar.`,
-          math: R`$$\frac{d}{dr}\left(r\frac{dT}{dr}\right) = 0 \implies r\frac{dT}{dr} = C_1 \implies T(r) = C_1\ln r + C_2$$`
-        }
-      ],
-      kanca: R`Silindirde alan $A(r) = 2\pi r L$ sabit değildir! Bu yüzden $r$ türevin dışına çıkmaz ve doğrudan $\frac{d}{dr}(r\frac{dT}{dr}) = 0 \implies T(r) = C_1\ln r + C_2$ doğar.`,
-      tuzak: R`Yarıçapları santimetre cinsinden bırakmak ($r_1 = 6$ yerine $0{,}06\text{ m}$ yazmamak)! $C_1$ orandan dolayı değişmese de $C_2$ ve birim tutarlılığı için $r_1, r_2$ daima metreye çevrilmelidir.`,
-      example: {
-        title: 'Slayt Sayısal Örneği · Buhar Borusu',
-        given: [
-          R`Boru uzunluğu $L = 20\text{ m}$, iletim katsayısı $k = 20\text{ W/(m}\cdot^\circ\text{C)}$`,
-          R`İç yarıçap $r_1 = 6\text{ cm} = 0{,}06\text{ m}$, dış yarıçap $r_2 = 8\text{ cm} = 0{,}08\text{ m}$`,
-          R`Sınır sıcaklıkları: $T(0{,}06) = 150^\circ\text{C}$, $T(0{,}08) = 60^\circ\text{C}$`
-        ],
-        question: R`Sıcaklık dağılımı $T(r)$ ifadesini ve borudan kaybedilen toplam ısı hızını $\dot{Q}$ hesaplayınız.`,
-        steps: [
-          {
-            q: '1. Genel çözümü ve iki sınır denklemini yaz',
-            a: R`$T(r) = C_1\ln r + C_2$. Koşullar: $C_1\ln(0{,}06) + C_2 = 150$ ve $C_1\ln(0{,}08) + C_2 = 60$.`
-          },
-          {
-            q: '2. İkinci denklemden birinciyi çıkararak $C_1$ sabitini bul',
-            a: R`$C_1\ln\left(\frac{0{,}08}{0{,}06}\right) = 60 - 150 = -90 \implies C_1 = \frac{-90}{\ln(4/3)} \approx -312{,}845\ ^\circ\text{C}$.`
-          },
-          {
-            q: '3. $C_2$ sabitini ve $T(r)$ profilini yaz',
-            a: R`$C_2 = 150 - (-312{,}845)\ln(0{,}06) \approx -730{,}162$. Böylece $T(r) = -312{,}845\ln r - 730{,}161\ ^\circ\text{C}$.`
-          },
-          {
-            q: '4. Fourier yasasıyla toplam ısı kaybı $\dot{Q}$ nedir?',
-            a: R`$\dot{Q} = -k(2\pi r L)\frac{dT}{dr} = -2\pi k L C_1 = \frac{2\pi(20)(20)(90)}{\ln(4/3)} \approx 786{,}27\text{ kW}$.`
-          }
-        ],
-        result: R`$$T(r) = -312{,}845\ln r - 730{,}161\ ^\circ\text{C}, \qquad \dot{Q} \approx 786{,}27\text{ kW}$$`,
-        slideNote: R`Slaytta/Çengel kitabında $\ln(8/6)$ ara yuvarlamasıyla $\dot{Q} = 785{,}86\text{ kW}$ yazar; yöntem ve denklem birebir aynıdır.`
-      },
-      quiz: [
-        {
-          q: R`Silindirik boruda ısı akışı radyal yönde sabit midir, yoksa ısı akısı $q'' = \dot{Q}/A(r)$ dışa doğru azalır mı?`,
-          opts: [
-            R`Toplam ısı hızı $\dot{Q}$ sabittir; $A(r)$ arttığı için ısı akısı $q''$ dışa doğru azalır`,
-            R`İkisi de sabittir`,
-            R`Toplam ısı $\dot{Q}$ dışa doğru artar`
-          ],
-          ans: 0,
-          why: R`Enerji korunumundan $\dot{Q}$ sabittir; $A(r)=2\pi r L$ büyüdüğü için birim alandaki akı $q'' = \dot{Q}/(2\pi rL)$ azalır.`
-        },
-        {
-          q: R`Aşağıdaki ifadelerden hangisi sürekli, ısı üretimsiz silindirik boru ODE'sinin açılmış halidir?`,
-          opts: [
-            R`$T'' = 0$`,
-            R`$rT'' + T' = 0$`,
-            R`$rT'' + 2T' = 0$`
-          ],
-          ans: 1,
-          why: R`Çarpım türevi uygulandığında $\frac{d}{dr}(rT') = rT'' + T' = 0$ elde edilir. ($rT''+2T'=0$ küreye aittir.)`
-        }
-      ]
-    },
-    {
       id: 'sivi',
-      no: 'M3',
+      no: 'M1',
+      order: 1,
+      role: 'modelle',
       kind: 'core',
       badge: 'Akışkanlar Mekaniği · Silindirik',
       title: 'Dönen Silindirik Kapta Sıvı Serbest Yüzeyi',
@@ -305,11 +143,11 @@
             a: R`$z_s(R) = h_0 + \frac{\omega^2 R^2}{4g} = H \implies 0{,}50 + \frac{\omega^2 (0{,}10)^2}{4(9{,}81)} = 0{,}60$.`
           },
           {
-            q: '3. $\\omega$ değerini çöz (yoğunluk $\\rho=850$ kullanıldı mı?)',
+            q: R`3. $\omega$ değerini çöz (yoğunluk $\rho=850$ kullanıldı mı?)`,
             a: R`$\frac{0{,}01\,\omega^2}{39{,}24} = 0{,}10 \implies \omega^2 = 392{,}4 \implies \omega = 19{,}81\text{ rad/s}$. ($\rho$ kullanılmaz!)`
           },
           {
-            q: '4. Devir sayısı $n$ (dev/dk) nasıl bulunur?',
+            q: R`4. Devir sayısı $n$ (dev/dk) nasıl bulunur?`,
             a: R`$n = \frac{60\,\omega}{2\pi} = \frac{60 \times 19{,}81}{2\pi} \approx 189{,}16\text{ dev/dk}$.`
           }
         ],
@@ -351,7 +189,9 @@
     },
     {
       id: 'egik',
-      no: 'M4',
+      no: 'M2',
+      order: 1,
+      role: 'modelle',
       kind: 'core',
       badge: 'Dinamik · Newton Mekanik',
       title: 'Eğik Düzlemde Sürtünmeli Cisim Hareketi',
@@ -404,19 +244,19 @@
         question: R`Cismin çıkabileceği maksimum mesafeyi ($x_{\max}$) ve başlangıç noktasına dönüş hızını ($v_{\text{dönüş}}$) bulunuz.`,
         steps: [
           {
-            q: '1. Çıkış ivmesi $a_{\\text{çıkış}}$ kaç m/s² olur?',
+            q: R`1. Çıkış ivmesi $a_{\text{çıkış}}$ kaç m/s² olur?`,
             a: R`$a_{\text{çıkış}} = -9{,}81(\sin 37^\circ + 0{,}25\cos 37^\circ) = -9{,}81(0{,}6018 + 0{,}1997) = -7{,}862\text{ m/s}^2$.`
           },
           {
-            q: '2. Çıkış ODE integrali ve $C_1$ sabiti ile $x_{\\max}$ mesafesini hesapla',
+            q: R`2. Çıkış ODE integrali ve $C_1$ sabiti ile $x_{\max}$ mesafesini hesapla`,
             a: R`$\frac{v^2}{2} = -7{,}862\,x + C_1$. Başlangıçta $x=0, v=12 \implies C_1 = \frac{12^2}{2} = 72$. Tepede $v=0 \implies x_{\max} = \frac{72}{7{,}862} = 9{,}157\text{ m}$.`
           },
           {
-            q: '3. Geri kayma kontrolü ve iniş ivmesi $a_{\\text{iniş}}$ nedir?',
+            q: R`3. Geri kayma kontrolü ve iniş ivmesi $a_{\text{iniş}}$ nedir?`,
             a: R`Önce $\tan 37^\circ = 0{,}754 > \mu = 0{,}25$ kontrol edilir → aşağı kayar! $a_{\text{iniş}} = 9{,}81(\sin 37^\circ - 0{,}25\cos 37^\circ) = 3{,}945\text{ m/s}^2$.`
           },
           {
-            q: '4. İniş sabiti $C_2$ ve dönüş hızı $v_{\\text{dönüş}}$ kaç m/s çıkar?',
+            q: R`4. İniş sabiti $C_2$ ve dönüş hızı $v_{\text{dönüş}}$ kaç m/s çıkar?`,
             a: R`İnişte yeni başlangıç $x=0, v=0 \implies C_2 = 0$ (iki $C$ sabiti aynı değildir!). $\frac{v^2}{2} = 3{,}945\,x + 0 \implies v_{\text{dönüş}} = \sqrt{2(3{,}945)(9{,}157)} \approx 8{,}50\text{ m/s}$.`
           }
         ],
@@ -448,7 +288,9 @@
     },
     {
       id: 'atalet',
-      no: 'M5',
+      no: 'M3',
+      order: 1,
+      role: 'modelle',
       kind: 'core',
       badge: 'Mukavemet · İntegral Modelleme',
       title: 'Alan Atalet Momenti Modelleme',
@@ -501,7 +343,7 @@
         question: R`Kesitin $x$ eksenine göre alan atalet momentini $I_x$ integral modelinden türetiniz (ve $b=10\text{ cm},\,h=20\text{ cm}$ için hesaplayınız).`,
         steps: [
           {
-            q: '1. Hangi diferansiyel eleman $dA$ seçilir?',
+            q: R`1. Hangi diferansiyel eleman $dA$ seçilir?`,
             a: R`$x$ eksenine paralel, $y$ uzaklığında genişliği $b$, kalınlığı $dy$ olan yatay şerit: $dA = b\,dy$.`
           },
           {
@@ -553,316 +395,13 @@
       ]
     },
     {
-      id: 'kiris',
-      no: 'M6',
-      kind: 'core',
-      badge: 'Mukavemet · 2. Mertebe',
-      title: 'Kiriş Eğilmesi ve Maksimum Sehim (Euler–Bernoulli)',
-      shortTitle: 'Kiriş Sehimi',
-      source: '14 Aralık 2026 Dersi · 2. Mertebe Modelleme',
-      simId: 'kiris',
-      simPreset: { P: 10, L: 3, E: 200, I: 4000, xFrac: 1 },
-      odeSummary: R`$$\frac{1}{R} = \frac{M}{EI} \;\xrightarrow{\text{küçük eğim}}\; \frac{d^2y}{dx^2} = \frac{M(x)}{EI} \implies y_{\max} = -\frac{PL^3}{3EI}$$`,
-      oneLiner: R`Mekanik ($\frac{1}{R}=\frac{M}{EI}$) ile eğrilik geometrisi ($\frac{1}{R}\approx y''$) birleşir; sınavda 2. mertebe denklem hazır verilir, $M(x)$, iki integral ve ankastre sınır şartlarıyla $y_{\max}$ bulunur.`,
-      intuition: R`Bir cetveli masanın kenarına sımsıkı bastırıp (ankastre mesnet, $x=0$) serbest ucundan ($x=L$) aşağı doğru $P$ kuvvetiyle bastır. Duvardaki noktada cetvel ne aşağı inebilir ($y(0)=0$) ne de dönebilir ($y'(0)=0$). Eğilme momenti duvarda en büyüktür ($|M|=PL$), serbest uçta sıfırdır ($M(L)=0$). Ancak eğrilik kiriş boyunca integralle biriktiği için en büyük çökme (sehim) serbest uçta ($x=L$) ortaya çıkar. Çelik/alüminyum gibi rijit malzemelerde eğim çok küçük olduğundan $(y')^2 \approx 0$ ihmal edilir ve denklem doğrusal $\frac{d^2y}{dx^2}=\frac{M}{EI}$ haline gelir (ANSYS ve Mukavemet II'nin temel denklemi).`,
-      steps: [
-        {
-          no: '1',
-          label: 'MEKANİK',
-          title: 'Mukavemet zinciri: ε → σ → dF → M',
-          body: R`Eğrilik yarıçapı $R$ ve açı $d\theta$ iken nötr eksen uzunluğu $L_0=R\,d\theta$, $y$ uzaklıktaki lifin uzunluğu $L=(R+y)\,d\theta$ olur. Birim uzama $\varepsilon=y/R$, Hooke yasası $\sigma=E\varepsilon=Ey/R$ ve kesit momenti $M=\int y\,\sigma\,dA=\frac{E}{R}\int y^2\,dA=\frac{EI}{R}$ elde edilir.`,
-          math: R`$$\varepsilon = \frac{y}{R} \;\to\; \sigma = \frac{Ey}{R} \;\to\; M = \frac{E}{R}\underbrace{\int y^2\,dA}_{I} \implies \frac{1}{R} = \frac{M}{EI}$$`
-        },
-        {
-          no: '2',
-          label: 'GEOMETRİ',
-          title: 'Eğrilik formülü ve küçük sehim yaklaşımı',
-          body: R`Yay uzunluğu $ds=R\,d\theta$ ile Pisagor'dan $\frac{ds}{dx}=\sqrt{1+(y')^2}$ ve $\theta=\arctan(y')$ türevinden tam eğrilik bulunur. Rijit mühendislik malzemelerinde eğim çok küçük olduğu için $\left(\frac{dy}{dx}\right)^2 \approx 0$ alınır ve denklem doğrusallaşır.`,
-          math: R`$$\frac{1}{R} = \frac{d^2y/dx^2}{\left[1+(dy/dx)^2\right]^{3/2}} \;\xrightarrow{y'\approx 0}\; \frac{d^2y}{dx^2} = \frac{M(x)}{EI}$$`
-        },
-        {
-          no: '3',
-          label: 'MOMENT & İNTEGRAL',
-          title: 'M(x) fonksiyonunu yaz ve iki kez integral al',
-          body: R`Sınavda 2. mertebe denklem hazır verilir; $E, I$ sayısı yoksa uydurmadan sabit olarak taşınır. Ankastre kirişte $x$ kesitindeki moment $M(x)=-P(L-x)=-PL+Px$ yazılır ve $y(x)$'e inmek için türev değil İKİ KEZ İNTEGRAL alınır.`,
-          math: R`$$\frac{dy}{dx} = \frac{P}{EI}\!\left(-Lx + \frac{x^2}{2}\right) + C_1, \qquad y(x) = \frac{P}{EI}\!\left(-\frac{Lx^2}{2} + \frac{x^3}{6}\right) + C_1 x + C_2$$`
-        },
-        {
-          no: '4',
-          label: 'SINIR ŞARTI',
-          title: 'Ankastre uçta (x=0) C₁, C₂ bul ve y_max çıkar',
-          body: R`2. mertebe denklem için bağımsız değişken $x$ cinsinden 2 sınır şartı gerekir. Ankastre mesnette ($x=0$) çökme ve dönme yoktur: $y(0)=0 \Rightarrow C_2=0$ ve $y'(0)=0 \Rightarrow C_1=0$. Maksimum çökme serbest uçta ($x=L$) bulunur.`,
-          math: R`$$y(x) = \frac{P}{EI}\!\left(-\frac{Lx^2}{2}+\frac{x^3}{6}\right) \implies y_{\max} = y(L) = -\frac{PL^3}{3EI}$$`
-        }
-      ],
-      kanca: R`Sınavda 2. mertebe denklem $\frac{d^2y}{dx^2}=\frac{M}{EI}$ HAZIR VERİLİR! Sayı yoksa $E, I$'yı sabit taşı; $M(x)=-PL+Px$ yaz; iki kez İNTEGRAL al; ankastre $y(0)=0, y'(0)=0$ koy → $y_{\max}=-\frac{PL^3}{3EI}$!`,
-      tuzak: R`Derste çıkan 3 büyük tuzak: (1) $y''$'den $y$'ye giderken türev değil İNTEGRAL al; (2) "$P=0$ iken $y=0$" fiziksel olarak doğru ama diferansiyel denklemin sınır şartı DEĞİLDİR (sınır şartı yalnız $x$ ile $y, y'$ arasında yazılır!); (3) "$x=L$'de moment sıfır, çökme neden maksimum?" yanılgısına düşme — moment duvarda max, çökme serbest uçta birikir!`,
-      example: {
-        title: 'Derste Çözülen Sınav Tipi Örnek · Ankastre Konsol Kiriş',
-        given: [
-          R`Verilen ODE: $\frac{d^2y}{dx^2} = \frac{M(x)}{EI}$`,
-          R`Ankastre uç: $x = 0$ (sabit mesnet)`,
-          R`Serbest uç ($x = L$): aşağı tekil yük $P$`,
-          R`$E, I, P, L$ sembolik (sayısal kontrol: $P=10\text{ kN}, L=3\text{ m}, E=200\text{ GPa}, I=4000\text{ cm}^4$)`
-        ],
-        question: R`Verilen 2. mertebe diferansiyel denklemi kullanarak ankastre kirişin elastik eğrisini $y(x)$ ve serbest uçtaki maksimum çökme miktarını $y_{\max}$ sembolik olarak bulunuz (ardından verilen sayılarla mm cinsinden kontrol ediniz).`,
-        steps: [
-          {
-            q: R`1. $E$ ve $I$ için sayı verilmemişken ne yapmalı ve $x$ kesitindeki moment $M(x)$ nasıl yazılır?`,
-            a: R`Verilmeyen $E$ ve $I$ sabit olarak aynen taşınır (uydurulmaz). $x$ kesitinden serbest uca uzaklık $(L-x)$ olduğundan $M(x) = -P(L-x) = -PL + Px$ yazılır: $\frac{d^2y}{dx^2} = \frac{P}{EI}(-L+x)$.`
-          },
-          {
-            q: R`2. $\frac{d^2y}{dx^2}$'den $y(x)$'e geçmek için iki kez integral alındığında ne elde edilir?`,
-            a: R`1. integral (eğim): $\frac{dy}{dx} = \frac{P}{EI}(-Lx + \frac{x^2}{2}) + C_1$. 2. integral (sehim): $y(x) = \frac{P}{EI}(-\frac{Lx^2}{2} + \frac{x^3}{6}) + C_1 x + C_2$.`
-          },
-          {
-            q: R`3. $C_1$ ve $C_2$'yi bulmak için doğru sınır şartları nedir (ve neden "$P=0 \Rightarrow y=0$" yazılmaz)?`,
-            a: R`Sınır şartı bağımsız değişken $x$ üzerinden yazılır ($P$ sabit parametredir). Ankastre uçta ($x=0$) çökme ve eğim sıfırdır: $y(0)=0 \implies C_2=0$ ve $y'(0)=0 \implies C_1=0$.`
-          },
-          {
-            q: R`4. Maksimum çökme $y_{\max}$ nerede oluşur ve sembolik + sayısal değeri kaçtır?`,
-            a: R`En büyük çökme serbest uçta ($x=L$) oluşur: $y_{\max}=y(L)=\frac{P}{EI}(-\frac{L^3}{2}+\frac{L^3}{6})=-\frac{PL^3}{3EI}$. Sayısal kontrol ($I=4000\times 10^{-8}=4\times 10^{-5}\text{ m}^4$): $y_{\max}=-\frac{(10^4)(3^3)}{3(200\times 10^9)(4\times 10^{-5})}=-0{,}01125\text{ m}=-11{,}25\text{ mm}$.`
-          }
-        ],
-        result: R`$$y(x) = \frac{P}{EI}\!\left(-\frac{Lx^2}{2}+\frac{x^3}{6}\right), \qquad y_{\max} = -\frac{PL^3}{3EI}\;(\approx -11{,}25\text{ mm})$$`,
-        slideNote: R`14 Aralık 2026 dersinde Osman Hoca'nın tahtada birebir çözdüğü final tipi 2. mertebe sorudur. Eksi işareti çökmenin aşağı ($-y$) yönde olduğunu gösterir.`
-      },
-      quiz: [
-        {
-          q: R`Ankastre kiriş denkleminde $C_1, C_2$'yi bulmak için "$P=0$ iken $y=0$" yazmak neden HATALIDIR?`,
-          opts: [
-            R`Fiziksel olarak yanlış olduğu için`,
-            R`$P$ sabit yük parametresidir; sınır şartı yalnız bağımsız değişken $x$ ile $y, y'$ arasında yazılır ($y(0)=0, y'(0)=0$)`,
-            R`Çünkü kirişte her zaman $C_1=C_2=1$ alınır`
-          ],
-          ans: 1,
-          why: R`Hoca derste özellikle uyardı: sınır şartı diferansiyel denklemin bağımsız değişkeni ($x$) ile bağımlı değişkeni ($y, y'$) arasında yazılmalıdır.`
-        },
-        {
-          q: R`Tam eğrilik formülü $\frac{1}{R}=\frac{y''}{[1+(y')^2]^{3/2}}$ mühendislikte neden $\frac{d^2y}{dx^2}$ olarak sadeleştirilir?`,
-          opts: [
-            R`Rijit mühendislik malzemelerinde eğim çok küçük olduğundan $(dy/dx)^2 \approx 0$ ihmal edilir`,
-            R`Elastisite modülü $E=0$ alındığı için`,
-            R`Sadece $x=0$ noktasında geçerli olduğu için`
-          ],
-          ans: 0,
-          why: R`Küçük sehim varsayımında eğim $y'\approx 0$ ve karesi $(y')^2\approx 0$ olduğundan payda $1$'e eşitlenir.`
-        },
-        {
-          q: R`Ankastre kirişin serbest ucunda ($x=L$) moment $M(L)=0$ iken çökme $|y|$ neden tam orada maksimumdur?`,
-          opts: [
-            R`Hesap hatasıdır; maksimum çökme $x=0$'da olur`,
-            R`Moment ile çökme farklıdır: moment duvarda maksimumdur ama eğrilik kiriş boyunca iki kez entegre edilerek uçta birikir`,
-            R`Çünkü serbest uçta $E$ ve $I$ sıfır olur`
-          ],
-          ans: 1,
-          why: R`Eğrilik $y''=M/(EI)$ duvarda en büyüktür; bu eğrilik kiriş boyunca eğime ($y'$), eğim de çökmeye ($y$) birikerek uçta maksimuma ulaşır.`
-        }
-      ]
-    }
-  ];
-
-  const variations = [
-    {
-      id: 'var-isi-uretim',
-      no: 'V1',
-      kind: 'var',
-      parentId: 'duvar',
-      badge: 'Sınav Varyasyonu · M1',
-      title: 'İç Isı Üretimli Düzlem Duvar',
-      shortTitle: 'Isı Üretimli Duvar',
-      source: 'Slayt 1.1 Genellemesi · Elektrik / Kimyasal Isıtma',
-      simId: 'duvar',
-      simPreset: { T1: 40, T2: 40, gdot: 150000 },
-      odeSummary: R`$$\frac{d^2T}{dx^2} = -\frac{\dot{g}}{k} \;\implies\; T(x) = -\frac{\dot{g}}{2k}x^2 + C_1 x + C_2$$`,
-      oneLiner: R`Duvar içinde ısı üretiliyorsa ($\dot{g} > 0$) sıcaklık artık düz çizgi değil, ortada tepe yapan bir paraboldür.`,
-      intuition: R`Elektrik akımı geçen bir ısıtıcı plaka düşün. İçerideki her dilim sürekli yeni ısı doğurduğu için, ısı dışarı kaçabilmek adına merkezde yüksek bir sıcaklık tepesi oluşturmak zorundadır. Eğrilik sabit ve negatiftir ($T'' < 0$).`,
-      steps: [
-        {
-          no: '1',
-          label: 'BAŞLANGIÇ',
-          title: 'Genel 1B ısı denkleminden zaman terimini sıfırla',
-          body: R`Sürekli rejimde $\partial T/\partial t = 0$ olur ama ısı üretimi $\dot{g}$ bu kez sıfır değildir.`,
-          math: R`$$\frac{d^2T}{dx^2} + \frac{\dot{g}}{k} = 0 \implies \frac{d^2T}{dx^2} = -\frac{\dot{g}}{k}$$`
-        },
-        {
-          no: '2',
-          label: '1. İNTEGRAL',
-          title: 'Eğim fonksiyonunu elde et',
-          body: R`Sabit $-\dot{g}/k$ ifadesinin $x$'e göre integrali doğrusal eğim verir. Sıcaklığın tepe yaptığı yerde $dT/dx = 0$ olur.`,
-          math: R`$$\frac{dT}{dx} = -\frac{\dot{g}}{k}x + C_1$$`
-        },
-        {
-          no: '3',
-          label: '2. İNTEGRAL',
-          title: 'Parabolik sıcaklık dağılımını yaz',
-          body: R`Bir kez daha integral aldığımızda $x^2$ terimli aşağı bakan parabol ortaya çıkar.`,
-          math: R`$$T(x) = -\frac{\dot{g}}{2k}x^2 + C_1 x + C_2$$`
-        },
-        {
-          no: '4',
-          label: 'TEPE',
-          title: 'Eşit yüzey sıcaklıklarında merkez maksimumu bul',
-          body: R`İki yüzey aynı sıcaklıkta ($T(0)=T(L)=T_s$) ise simetriden tepe tam ortada ($x=L/2$) oluşur.`,
-          math: R`$$T(x) = T_s + \frac{\dot{g}}{2k}x(L-x), \qquad T_{\max} = T_s + \frac{\dot{g}L^2}{8k}$$`
-        }
-      ],
-      kanca: R`Sıcaklık grafiği düz çizgi değil parabolse ($\frac{d^2T}{dx^2} \ne 0$) mutlaka içeride ısı üretimi ($\dot{g} \ne 0$) vardır! Simetrik yüzeylerde tepe noktası formülü $T_{\max} = T_s + \frac{\dot{g}L^2}{8k}$ olur.`,
-      tuzak: R`$\dot{g}$ birimini $\text{MW/m}^3$ görüp $\text{W/m}^3$'e çevirmeyi unutmak ($1\text{ MW/m}^3 = 10^6\text{ W/m}^3$) ve formüldeki $8k$ paydasını $2k$ ya da $4k$ ile karıştırmak!`,
-      example: {
-        title: 'Sınav Tipi Örnek · İçten Isıtmalı Metal Plaka',
-        given: [
-          R`Kalınlık $L = 0{,}10\text{ m}$, iletim katsayısı $k = 15\text{ W/(m}\cdot^\circ\text{C)}$`,
-          R`Hacimsel ısı üretimi $\dot{g} = 1{,}2\times 10^6\text{ W/m}^3$`,
-          R`Simetrik sınırlar: $T(0) = 40^\circ\text{C}$, $T(0{,}10) = 40^\circ\text{C}$`
-        ],
-        question: R`Sıcaklık dağılımı $T(x)$ fonksiyonunu ve plaka ortasındaki maksimum sıcaklığı $T_{\max}$ bulunuz.`,
-        steps: [
-          {
-            q: '1. Genel çözümü sayısal katsayılarla yaz',
-            a: R`$-\frac{\dot{g}}{2k} = -\frac{1{,}2\times 10^6}{2(15)} = -40\,000$. Yani $T(x) = -40\,000 x^2 + C_1 x + C_2$.`
-          },
-          {
-            q: '2. $T(0) = 40$ ve $T(0{,}10) = 40$ sınırlarını uygula',
-            a: R`$C_2 = 40$. $-40\,000(0{,}10)^2 + 0{,}10\,C_1 + 40 = 40 \implies 0{,}10\,C_1 = 400 \implies C_1 = 4000\ ^\circ\text{C/m}$.`
-          },
-          {
-            q: R`3. Tepe noktası $x = L/2 = 0{,}05\text{ m}$ konumunda $T_{\max}$ nedir?`,
-            a: R`$T(0{,}05) = -40\,000(0{,}0025) + 4000(0{,}05) + 40 = -100 + 200 + 40 = 140^\circ\text{C}$.`
-          },
-          {
-            q: '4. Kısa formülle doğrula',
-            a: R`$T_{\max} = T_s + \frac{\dot{g}L^2}{8k} = 40 + \frac{1{,}2\times 10^6 (0{,}01)}{8(15)} = 40 + 100 = 140^\circ\text{C}$.`
-          }
-        ],
-        result: R`$$T(x) = -40\,000 x^2 + 4000 x + 40\ ^\circ\text{C}, \qquad T_{\max} = 140^\circ\text{C}$$`
-      },
-      quiz: [
-        {
-          q: R`Sürekli rejimde bir duvarda sıcaklık profili $T(x) = -500x^2 + 100x + 30$ ölçülüyor ve $k = 10\text{ W/(m}\cdot^\circ\text{C)}$ ise $\dot{g}$ nedir?`,
-          opts: [
-            R`$5000\text{ W/m}^3$`,
-            R`$10\,000\text{ W/m}^3$`,
-            R`$0\text{ W/m}^3$`
-          ],
-          ans: 1,
-          why: R`$T''(x) = -1000$. Denklem $\frac{d^2T}{dx^2} = -\frac{\dot{g}}{k}$ olduğu için $\dot{g} = -k T'' = 10 \times 1000 = 10\,000\text{ W/m}^3$.`
-        },
-        {
-          q: R`İç ısı üretimi $\dot{g} > 0$ olan simetrik duvarda merkez $x = L/2$ noktasında $\frac{dT}{dx}$ değeri nedir?`,
-          opts: [
-            R`Maksimum değerini alır`,
-            R`Sıfırdır ($dT/dx = 0$, yani yalıtım sınırı gibi davranır)`,
-            R`Negatiftir`
-          ],
-          ans: 1,
-          why: R`Simetriden dolayı sıcaklık merkezde tepe yapar; tepe noktasında eğim sıfırdır ve merkezden ısı akışı geçmez.`
-        }
-      ]
-    },
-    {
-      id: 'var-kure',
-      no: 'V2',
-      kind: 'var',
-      parentId: 'boru',
-      badge: 'Sınav Varyasyonu · M2',
-      title: 'Küresel Kabukta 1B Isı İletimi',
-      shortTitle: 'Küresel Kabuk',
-      source: 'Slayt 1.2 Kardeş Modeli · Küresel Koordinat',
-      simId: 'boru',
-      simPreset: { geom: 'kure', r1: 6, r2: 12, T1: 200, T2: 50 },
-      odeSummary: R`$$\frac{d}{dr}\left(r^2\frac{dT}{dr}\right) = 0 \;\iff\; rT'' + 2T' = 0 \;\implies\; T(r) = -\frac{C_1}{r} + C_2$$`,
-      oneLiner: R`Kürede alan $A(r) = 4\pi r^2$ ile karesel büyüdüğü için sıcaklık $\ln r$ değil $1/r$ şeklinde düşer.`,
-      intuition: R`Silindirde boru uzadıkça alan $r$ ile orantılı artıyordu; kürede ise ısı hem enine hem boyuna her yöne açıldığı için alan $r^2$ ile büyür. Bu yüzden sıcaklık iç çeperin hemen yanında çok hızlı düşer, dışa doğru $1/r$ eğrisiyle hızla yataylaşır.`,
-      steps: [
-        {
-          no: '1',
-          label: 'ALAN',
-          title: 'Küresel kabuk alanını r² cinsinden yaz',
-          body: R`Kalınlığı $\Delta r$ olan küresel kabuğun yüzey alanı $A(r) = 4\pi r^2$, hacmi ise $4\pi r^2\Delta r$ olur.`,
-          math: R`$$A(r) = 4\pi r^2, \qquad V_{\text{kabuk}} \approx 4\pi r^2\Delta r$$`
-        },
-        {
-          no: '2',
-          label: 'DENGE',
-          title: 'Sürekli ve ısı üretimsiz kabuk dengesini kur',
-          body: R`Kabuktan giren ve çıkan ısı sürekli rejimde eşittir ($\dot{Q}_r = \dot{Q}_{r+\Delta r}$); yani $d\dot{Q}/dr = 0$ olur.`,
-          math: R`$$\frac{d\dot{Q}}{dr} = 0, \qquad \dot{Q} = -k(4\pi r^2)\frac{dT}{dr}$$`
-        },
-        {
-          no: '3',
-          label: 'ODE',
-          title: '4πk sabitini atıp r² türevini aç',
-          body: R`İçeride kalan $r^2$ çarpanı türevin dışına çıkamaz; açık yazılışı $rT'' + 2T' = 0$ olur.`,
-          math: R`$$\frac{d}{dr}\left(r^2\frac{dT}{dr}\right) = 0 \iff r\frac{d^2T}{dr^2} + 2\frac{dT}{dr} = 0$$`
-        },
-        {
-          no: '4',
-          label: 'ÇÖZÜM',
-          title: 'İki kez integral alarak 1/r profiline ulaş',
-          body: R`İlk integral $r^2 T' = C_1 \implies T' = C_1 r^{-2}$ verir. İkinci integralde $-C_1/r$ gelir.`,
-          math: R`$$T(r) = -\frac{C_1}{r} + C_2, \qquad \dot{Q} = 4\pi k\frac{T_1 - T_2}{\frac{1}{r_1} - \frac{1}{r_2}}$$`
-        }
-      ],
-      kanca: R`Üç geometrinin tek kuralı: Düzlem $A=\text{sabit} \to T(x)=C_1x+C_2$; Silindir $A\propto r \to T(r)=C_1\ln r+C_2$; Küre $A\propto r^2 \to T(r)=-C_1/r+C_2$.`,
-      tuzak: R`Küreyi silindir sanıp $\ln r$ ile çözmek veya $\frac{d}{dr}(r^2 T')=0$ ifadesinden $r^2$'yi dışarı atıp $T''=0$ yazmak!`,
-      example: {
-        title: 'Sınav Tipi Örnek · Küresel Basınçlı Tank',
-        given: [
-          R`İç yarıçap $r_1 = 0{,}10\text{ m}$, dış yarıçap $r_2 = 0{,}20\text{ m}$`,
-          R`İletim katsayısı $k = 10\text{ W/(m}\cdot^\circ\text{C)}$`,
-          R`Sınırlar: $T(0{,}10) = 200^\circ\text{C}$, $T(0{,}20) = 50^\circ\text{C}$`
-        ],
-        question: R`Sıcaklık dağılımını $T(r)$ ve küreden dışarı iletilen toplam ısı hızını $\dot{Q}$ hesaplayınız.`,
-        steps: [
-          {
-            q: '1. Genel çözüm ve sınır koşullarını yaz',
-            a: R`$T(r) = -\frac{C_1}{r} + C_2$. $-\frac{C_1}{0{,}10} + C_2 = 200$ ve $-\frac{C_1}{0{,}20} + C_2 = 50$.`
-          },
-          {
-            q: '2. Denklem sisteminden $C_1$ sabitini çöz',
-            a: R`$-10C_1 + C_2 = 200$ ve $-5C_1 + C_2 = 50$. Çıkarınca $-5C_1 = 150 \implies C_1 = -30\ ^\circ\text{C}\cdot\text{m}$.`
-          },
-          {
-            q: '3. $C_2$ sabitini ve $T(r)$ profilini bul',
-            a: R`$C_2 = 50 + 5(-30) = -100^\circ\text{C}$. Profil: $T(r) = \frac{30}{r} - 100\ ^\circ\text{C}$.`
-          },
-          {
-            q: '4. Toplam ısı transfer hızı $\\dot{Q}$ kaç W olur?',
-            a: R`$\dot{Q} = -4\pi k C_1 = -4\pi(10)(-30) = 1200\pi \approx 3770\text{ W}$.`
-          }
-        ],
-        result: R`$$T(r) = \frac{30}{r} - 100\ ^\circ\text{C}, \qquad \dot{Q} \approx 3770\text{ W}$$`
-      },
-      quiz: [
-        {
-          q: R`Aşağıdakilerden hangisi küresel kabuktaki sıcaklık profilidir?`,
-          opts: [
-            R`$T(r) = C_1 \ln r + C_2$`,
-            R`$T(r) = -\frac{C_1}{r} + C_2$`,
-            R`$T(r) = C_1 r + C_2$`
-          ],
-          ans: 1,
-          why: R`$A(r) = 4\pi r^2$ olduğu için $r^2 T' = C_1$ integrali $-\frac{C_1}{r} + C_2$ verir.`
-        },
-        {
-          q: R`Küresel kabukta neden borudaki gibi uzunluk $L$ verilmez?`,
-          opts: [
-            R`Kürenin yüzey alanı $4\pi r^2$ zaten kapalıdır, eksenel uzunluğu yoktur`,
-            R`L her zaman 1 m kabul edilir`,
-            R`Isı akışı sadece konveksiyonla olur`
-          ],
-          ans: 0,
-          why: R`Küre üç boyutta da kapalı olduğundan tüm yüzey alanı yalnızca yarıçap $r$'ye bağlıdır.`
-        }
-      ]
-    },
-    {
       id: 'var-taban',
-      no: 'V3',
+      no: 'V1',
+      order: 1,
+      role: 'modelle',
       kind: 'var',
       parentId: 'sivi',
-      badge: 'Sınav Varyasyonu · M3',
+      badge: 'Sınav Varyasyonu · M1',
       title: 'Dönen Kapta Tabanın Açılması & Hız Sınırı',
       shortTitle: 'Taban Açılması',
       source: 'Slayt 2 Kritik Senaryo · h_c = 0 Şartı',
@@ -917,15 +456,15 @@
             a: R`Üst boşluk $H - h_0 = 0{,}60\text{ m} > h_0 = 0{,}30\text{ m}$ (yani $h_0 < H/2$). Bu nedenle sıvı taşmadan önce merkezde taban açılır.`
           },
           {
-            q: '2. Tabanın tam açılma anı ($h_c = 0$) denklemini kur',
+            q: R`2. Tabanın tam açılma anı ($h_c = 0$) denklemini kur`,
             a: R`$h_0 - \frac{\omega^2 R^2}{4g} = 0 \implies 0{,}30 = \frac{\omega^2 (0{,}10)^2}{4(9{,}81)}$.`
           },
           {
-            q: '3. Kritik açısal hız $\\omega_{\\text{taban}}$ kaç rad/s olur?',
+            q: R`3. Kritik açısal hız $\omega_{\text{taban}}$ kaç rad/s olur?`,
             a: R`$\omega_{\text{taban}} = \frac{2\sqrt{9{,}81 \times 0{,}30}}{0{,}10} = 20\sqrt{2{,}943} \approx 34{,}31\text{ rad/s}$.`
           },
           {
-            q: '4. Devir sayısı $n$ ve taşma hızıyla kıyas nedir?',
+            q: R`4. Devir sayısı $n$ ve taşma hızıyla kıyas nedir?`,
             a: R`$n = \frac{60(34{,}31)}{2\pi} \approx 327{,}6\text{ dev/dk}$. (Taşma hızı $\frac{2\sqrt{9{,}81\times 0{,}60}}{0{,}10} = 48{,}52\text{ rad/s}$ daha büyüktür.)`
           }
         ],
@@ -956,10 +495,12 @@
     },
     {
       id: 'var-kesit',
-      no: 'V4',
+      no: 'V2',
+      order: 1,
+      role: 'modelle',
       kind: 'var',
       parentId: 'atalet',
-      badge: 'Sınav Varyasyonu · M5',
+      badge: 'Sınav Varyasyonu · M3',
       title: 'Kutu Profil & Üçgen Kesit Atalet Momenti',
       shortTitle: 'Kutu & Üçgen Kesit',
       source: 'Final Slayt 2 Devam · Değişken Genişlikli Şerit',
@@ -1009,11 +550,11 @@
         question: R`Üçgenin taban ve merkez $I_{\bar{x}}$ atalet momentlerini, ayrıca kutu profilin $I_x$ değerini bulunuz.`,
         steps: [
           {
-            q: '1. Üçgenin taban eksenine göre $I_{\\text{taban}}$ değeri nedir?',
+            q: R`1. Üçgenin taban eksenine göre $I_{\text{taban}}$ değeri nedir?`,
             a: R`$I_{\text{taban}} = \frac{bh^3}{12} = \frac{12 \times 9^3}{12} = 729\text{ cm}^4$.`
           },
           {
-            q: '2. Üçgenin ağırlık merkezi eksenine göre $I_{\\bar{x}}$ kaç cm⁴ olur?',
+            q: R`2. Üçgenin ağırlık merkezi eksenine göre $I_{\bar{x}}$ kaç cm⁴ olur?`,
             a: R`$I_{\bar{x}} = \frac{bh^3}{36} = \frac{12 \times 729}{36} = 243\text{ cm}^4$. (Steiner kontrolü: $729 - \frac{12\times 9}{2}(3^2) = 729 - 486 = 243\text{ cm}^4$.)`
           },
           {
@@ -1021,7 +562,7 @@
             a: R`$I_{\text{dış}} = \frac{10\times 16^3}{12} = \frac{40\,960}{12}\text{ cm}^4$, $I_{\text{iç}} = \frac{6\times 12^3}{12} = \frac{10\,368}{12}\text{ cm}^4$.`
           },
           {
-            q: '4. Kutu profilin net $I_x$ değerini bul',
+            q: R`4. Kutu profilin net $I_x$ değerini bul`,
             a: R`$I_x = \frac{40\,960 - 10\,368}{12} = \frac{30\,592}{12} \approx 2549{,}33\text{ cm}^4$.`
           }
         ],
@@ -1052,6 +593,516 @@
     }
   ];
 
+  const variations = [
+    {
+      id: 'kiris',
+      no: 'Ç1',
+      order: 2,
+      role: 'coz',
+      kind: 'core',
+      badge: 'Mukavemet · 2. Mertebe Çözüm',
+      title: 'Kiriş Eğilmesi ve Maksimum Sehim (Euler–Bernoulli)',
+      shortTitle: 'Kiriş Sehimi',
+      source: '14 Aralık 2026 Dersi · 2. Mertebe Çözüm',
+      simId: 'kiris',
+      simPreset: { P: 10, L: 3, E: 200, I: 4000, xFrac: 1 },
+      odeSummary: R`$$\frac{1}{R} = \frac{M}{EI} \;\xrightarrow{\text{küçük eğim}}\; \frac{d^2y}{dx^2} = \frac{M(x)}{EI} \implies y_{\max} = -\frac{PL^3}{3EI}$$`,
+      oneLiner: R`Sınavda $\frac{d^2y}{dx^2}=\frac{M(x)}{EI}$ hazır verilir; türetimi ezberleme — $M(x)=-PL+Px$ yaz, iki kez integral al, ankastre $y(0)=y'(0)=0$ koy ve $y_{\max}=-\frac{PL^3}{3EI}$ bul.`,
+      intuition: R`Bir cetveli masanın kenarına sımsıkı bastırıp (ankastre mesnet, $x=0$) serbest ucundan ($x=L$) aşağı doğru $P$ kuvvetiyle bastır. Duvardaki noktada cetvel ne aşağı inebilir ($y(0)=0$) ne de dönebilir ($y'(0)=0$). Eğilme momenti duvarda en büyüktür ($|M|=PL$), serbest uçta sıfırdır ($M(L)=0$). Ancak eğrilik kiriş boyunca integralle biriktiği için en büyük çökme (sehim) serbest uçta ($x=L$) ortaya çıkar.`,
+      steps: [
+        {
+          no: '1',
+          label: 'VERİLEN ODE',
+          title: 'Verilen denklemde E, I sabitini taşı ve M(x) yaz',
+          body: R`Verilen $\frac{d^2y}{dx^2}=\frac{M(x)}{EI}$ denkleminde $E, I$ sayısı yoksa sabit olarak taşınır (uydurulmaz). Ankastre kirişte $x$ kesitinin uçtaki $P$ yüküne kolu $(L-x)$ olduğundan $M(x)=-P(L-x)=-PL+Px$ yazılır.`,
+          math: R`$$\frac{d^2y}{dx^2} = \frac{P}{EI}(-L + x)$$`
+        },
+        {
+          no: '2',
+          label: '2 KEZ İNTEGRAL',
+          title: "y'' ifadesinden y(x)'e iki kez integral ile in",
+          body: R`$y''$'den $y$'ye inmek için türev değil İKİ KEZ İNTEGRAL alınır: $y'=\frac{P}{EI}(-Lx+\frac{x^2}{2})+C_1$ ve $y(x)=\frac{P}{EI}(-\frac{Lx^2}{2}+\frac{x^3}{6})+C_1 x+C_2$.`,
+          math: R`$$\frac{dy}{dx} = \frac{P}{EI}\!\left(-Lx + \frac{x^2}{2}\right) + C_1, \qquad y(x) = \frac{P}{EI}\!\left(-\frac{Lx^2}{2} + \frac{x^3}{6}\right) + C_1 x + C_2$$`
+        },
+        {
+          no: '3',
+          label: 'SINIR ŞARTI',
+          title: 'Ankastre uçta (x=0) C₁ ve C₂ sabitlerini bul',
+          body: R`Sınır şartı yalnız bağımsız değişken $x$ ile $y, y'$ arasında yazılır ($P=0$ yazılmaz!). Ankastre duvarda ($x=0$) çökme ve dönme sıfırdır: $y(0)=0 \Rightarrow C_2=0$ ve $y'(0)=0 \Rightarrow C_1=0$.`,
+          math: R`$$y(0)=0 \implies C_2=0, \qquad y'(0)=0 \implies C_1=0$$`
+        },
+        {
+          no: '4',
+          label: 'MAKSİMUM SEHİM',
+          title: 'Serbest uçta (x=L) maksimum çökmeyi hesapla',
+          body: R`Elastik eğri $y(x)=\frac{P}{EI}(-\frac{Lx^2}{2}+\frac{x^3}{6})$ içinde maksimum çökme serbest uçta ($x=L$) oluşur: $y_{\max}=y(L)=-\frac{PL^3}{3EI}$.`,
+          math: R`$$y_{\max} = y(L) = \frac{P}{EI}\!\left(-\frac{L^3}{2}+\frac{L^3}{6}\right) = -\frac{PL^3}{3EI}$$`
+        }
+      ],
+      kanca: R`Sınavda 2. mertebe denklem $\frac{d^2y}{dx^2}=\frac{M}{EI}$ HAZIR VERİLİR! Sayı yoksa $E, I$'yı sabit taşı; $M(x)=-PL+Px$ yaz; iki kez İNTEGRAL al; ankastre $y(0)=0, y'(0)=0$ koy → $y_{\max}=-\frac{PL^3}{3EI}$!`,
+      tuzak: R`Derste çıkan 3 büyük tuzak: (1) $y''$'den $y$'ye giderken türev değil İNTEGRAL al; (2) "$P=0$ iken $y=0$" fiziksel olarak doğru ama diferansiyel denklemin sınır şartı DEĞİLDİR (sınır şartı yalnız $x$ ile $y, y'$ arasında yazılır!); (3) "$x=L$'de moment sıfır, çökme neden maksimum?" yanılgısına düşme — moment duvarda max, çökme serbest uçta birikir!`,
+      example: {
+        title: 'Derste Çözülen Sınav Tipi Örnek · Ankastre Konsol Kiriş',
+        given: [
+          R`Verilen ODE: $\frac{d^2y}{dx^2} = \frac{M(x)}{EI}$`,
+          R`Ankastre uç: $x = 0$ (sabit mesnet)`,
+          R`Serbest uç ($x = L$): aşağı tekil yük $P$`,
+          R`$E, I, P, L$ sembolik (sayısal kontrol: $P=10\text{ kN}, L=3\text{ m}, E=200\text{ GPa}, I=4000\text{ cm}^4$)`
+        ],
+        question: R`Verilen 2. mertebe diferansiyel denklemi kullanarak ankastre kirişin elastik eğrisini $y(x)$ ve serbest uçtaki maksimum çökme miktarını $y_{\max}$ sembolik olarak bulunuz (ardından verilen sayılarla mm cinsinden kontrol ediniz).`,
+        steps: [
+          {
+            q: R`1. $E$ ve $I$ için sayı verilmemişken ne yapmalı ve $x$ kesitindeki moment $M(x)$ nasıl yazılır?`,
+            a: R`Verilmeyen $E$ ve $I$ sabit olarak aynen taşınır (uydurulmaz). $x$ kesitinden serbest uca uzaklık $(L-x)$ olduğundan $M(x) = -P(L-x) = -PL + Px$ yazılır: $\frac{d^2y}{dx^2} = \frac{P}{EI}(-L+x)$.`
+          },
+          {
+            q: R`2. $\frac{d^2y}{dx^2}$'den $y(x)$'e geçmek için iki kez integral alındığında ne elde edilir?`,
+            a: R`1. integral (eğim): $\frac{dy}{dx} = \frac{P}{EI}(-Lx + \frac{x^2}{2}) + C_1$. 2. integral (sehim): $y(x) = \frac{P}{EI}(-\frac{Lx^2}{2} + \frac{x^3}{6}) + C_1 x + C_2$.`
+          },
+          {
+            q: R`3. $C_1$ ve $C_2$'yi bulmak için doğru sınır şartları nedir (ve neden "$P=0 \Rightarrow y=0$" yazılmaz)?`,
+            a: R`Sınır şartı bağımsız değişken $x$ üzerinden yazılır ($P$ sabit parametredir). Ankastre uçta ($x=0$) çökme ve eğim sıfırdır: $y(0)=0 \implies C_2=0$ ve $y'(0)=0 \implies C_1=0$.`
+          },
+          {
+            q: R`4. Maksimum çökme $y_{\max}$ nerede oluşur ve sembolik + sayısal değeri kaçtır?`,
+            a: R`En büyük çökme serbest uçta ($x=L$) oluşur: $y_{\max}=y(L)=\frac{P}{EI}(-\frac{L^3}{2}+\frac{L^3}{6})=-\frac{PL^3}{3EI}$. Sayısal kontrol ($I=4000\times 10^{-8}=4\times 10^{-5}\text{ m}^4$): $y_{\max}=-\frac{(10^4)(3^3)}{3(200\times 10^9)(4\times 10^{-5})}=-0{,}01125\text{ m}=-11{,}25\text{ mm}$.`
+          }
+        ],
+        result: R`$$y(x) = \frac{P}{EI}\!\left(-\frac{Lx^2}{2}+\frac{x^3}{6}\right), \qquad y_{\max} = -\frac{PL^3}{3EI}\;(\approx -11{,}25\text{ mm})$$`,
+        slideNote: R`14 Aralık 2026 dersinde Osman Hoca'nın tahtada birebir çözdüğü final tipi 2. mertebe sorudur. Eksi işareti çökmenin aşağı ($-y$) yönde olduğunu gösterir.`
+      },
+      quiz: [
+        {
+          q: R`Ankastre kiriş denkleminde $C_1, C_2$'yi bulmak için "$P=0$ iken $y=0$" yazmak neden HATALIDIR?`,
+          opts: [
+            R`Fiziksel olarak yanlış olduğu için`,
+            R`$P$ sabit yük parametresidir; sınır şartı yalnız bağımsız değişken $x$ ile $y, y'$ arasında yazılır ($y(0)=0, y'(0)=0$)`,
+            R`Çünkü kirişte her zaman $C_1=C_2=1$ alınır`
+          ],
+          ans: 1,
+          why: R`Hoca derste özellikle uyardı: sınır şartı diferansiyel denklemin bağımsız değişkeni ($x$) ile bağımlı değişkeni ($y, y'$) arasında yazılmalıdır.`
+        },
+        {
+          q: R`Verilen $\frac{d^2y}{dx^2}=\frac{P}{EI}(-L+x)$ denkleminde $E$ ve $I$ için sayı verilmemişse doğru adım nedir?`,
+          opts: [
+            R`$E, I$'yı sabit olarak sembolik taşıyıp iki kez integral almak`,
+            R`$E=1$ ve $I=1$ kabul edip sayıya çevirmek`,
+            R`Sayı olmadığı için sınır şartını $P=0$ olarak yazmak`
+          ],
+          ans: 0,
+          why: R`Sınavda verilmeyen $E$ ve $I$ sayıları uydurulmaz; sabit çarpan olarak korunur ve $y_{\max}=-\frac{PL^3}{3EI}$ sembolik elde edilir.`
+        },
+        {
+          q: R`Ankastre kirişin serbest ucunda ($x=L$) moment $M(L)=0$ iken çökme $|y|$ neden tam orada maksimumdur?`,
+          opts: [
+            R`Hesap hatasıdır; maksimum çökme $x=0$'da olur`,
+            R`Moment ile çökme farklıdır: moment duvarda maksimumdur ama eğrilik kiriş boyunca iki kez entegre edilerek uçta birikir`,
+            R`Çünkü serbest uçta $E$ ve $I$ sıfır olur`
+          ],
+          ans: 1,
+          why: R`Eğrilik $y''=M/(EI)$ duvarda en büyüktür; bu eğrilik kiriş boyunca eğime ($y'$), eğim de çökmeye ($y$) birikerek uçta maksimuma ulaşır.`
+        }
+      ]
+    },
+    {
+      id: 'duvar',
+      no: 'Ç2',
+      order: 2,
+      role: 'coz',
+      kind: 'core',
+      badge: 'Isı İletimi · Kartezyen (2. Mertebe)',
+      title: 'Geniş Düzlem Duvarda 1B Isı İletimi',
+      shortTitle: 'Düzlem Duvar',
+      source: 'Final Slayt 1 · Bölüm 1.1',
+      simId: 'duvar',
+      simPreset: { T1: 100, T2: 20, gdot: 0 },
+      odeSummary: R`$$\frac{\partial^2 T}{\partial x^2} + \frac{\dot{g}}{k} = \frac{1}{\alpha}\frac{\partial T}{\partial t} \;\xrightarrow{\text{sürekli, }\dot{g}=0}\; \frac{d^2T}{dx^2} = 0$$`,
+      oneLiner: R`2. mertebe ısı denklemi sınavda verilir: sürekli ($\partial/\partial t=0$) ve $\dot{g}=0$ koyup $T''=0$'ı iki kez integralle, sınırlarla $C_1, C_2$ ve $\dot{Q}$'yu bul.`,
+      intuition: R`Geniş bir duvarda ısı soldan sağa akarken geçtiği kapı alanı $A$ hiç değişmez. İçeride yeni ısı üretilmiyor ve duvar artık ısınmıyorsa, her dilime giren ısı aynen çıkar. Akı sabit kaldığından sıcaklık eğimi de sabit kalır.`,
+      steps: [
+        {
+          no: '1',
+          label: 'VERİLEN ODE',
+          title: 'Sürekli rejim ve ısı üretimsiz şartlarını yerleştir',
+          body: R`Verilen genel 1B ısı denkleminde ($\frac{\partial^2 T}{\partial x^2}+\frac{\dot{g}}{k}=\frac{1}{\alpha}\frac{\partial T}{\partial t}$) sorudaki "sürekli rejim" ($\partial/\partial t=0$) ve "ısı üretimsiz" ($\dot{g}=0$) şartlarını sıfırla → $\frac{d^2T}{dx^2}=0$.`,
+          math: R`$$\frac{\partial^2 T}{\partial x^2} + \underbrace{\frac{\dot{g}}{k}}_{0} = \underbrace{\frac{1}{\alpha}\frac{\partial T}{\partial t}}_{0} \implies \frac{d^2T}{dx^2} = 0$$`
+        },
+        {
+          no: '2',
+          label: '2 KEZ İNTEGRAL',
+          title: 'İki kez doğrudan integral alarak T(x) profilini yaz',
+          body: R`İki kez doğrudan integral al: $\frac{dT}{dx}=C_1 \implies T(x)=C_1 x+C_2$ (sıcaklık profili daima doğrudur).`,
+          math: R`$$\frac{dT}{dx} = C_1 \implies T(x) = C_1 x + C_2$$`
+        },
+        {
+          no: '3',
+          label: 'SINIR ŞARTI',
+          title: 'Yüzey sıcaklıklarıyla C₁ ve C₂ sabitlerini çöz',
+          body: R`Yüzey sıcaklıklarını $T(0)=T_1 \Rightarrow C_2=T_1$ ve $T(L)=T_2 \Rightarrow C_1=\frac{T_2-T_1}{L}$ olarak yerleştir (kalınlık $L$'yi metreye çevir!).`,
+          math: R`$$T(0)=T_1 \implies C_2=T_1, \qquad T(L)=T_2 \implies C_1 = \frac{T_2 - T_1}{L}$$`
+        },
+        {
+          no: '4',
+          label: 'ISI HIZI Q̇',
+          title: 'Eğimi Fourier yasasına koyarak ısı transfer hızını bul',
+          body: R`Bulduğun sabit eğimi ($T'=C_1$) Fourier ifadesine koy: $\dot{Q}=-kA\frac{dT}{dx}=-kA C_1=kA\frac{T_1-T_2}{L}$ (baştaki eksi işaretini unutma!).`,
+          math: R`$$\dot{Q} = -kA\frac{dT}{dx} = -kA C_1 = kA\frac{T_1 - T_2}{L}$$`
+        }
+      ],
+      kanca: R`Alan $A$ sabittir, türevin dışına çıkar! Bu yüzden 1B düzlem duvarda diferansiyel denklem doğrudan $T'' = 0$ olur ve sıcaklık grafiği daima bir doğrudur.`,
+      tuzak: R`Fourier yasasındaki eksi işaretini ($\dot{Q} = -kA\,T'$) unutmak! Sıcaklık azaldığı için $T' < 0$ çıkar; baştaki eksi ile çarpılınca $\dot{Q} > 0$ elde edilir.`,
+      example: {
+        title: 'Sayısal Örnek · Tek Katmanlı Tuğla Duvar',
+        given: [
+          R`Kalınlık $L = 0{,}20\text{ m}$`,
+          R`Isı iletim katsayısı $k = 1{,}2\text{ W/(m}\cdot^\circ\text{C)}$`,
+          R`Yüzey alanı $A = 15\text{ m}^2$`,
+          R`Sınırlar: $T(0) = 100^\circ\text{C}$, $T(0{,}20) = 20^\circ\text{C}$`
+        ],
+        question: R`Sürekli rejimde sıcaklık dağılımını $T(x)$ ve duvardan geçen ısı transfer hızını $\dot{Q}$ bulunuz.`,
+        steps: [
+          {
+            q: '1. Genel diferansiyel denklem ve çözüm yapısı nedir?',
+            a: R`Sürekli ($\partial/\partial t=0$) ve ısı üretimsiz ($\dot{g}=0$) olduğu için $\frac{d^2T}{dx^2} = 0 \implies T(x) = C_1 x + C_2$.`
+          },
+          {
+            q: R`2. İlk sınır koşulu $T(0) = 100^\circ\text{C}$ ne verir?`,
+            a: R`$T(0) = C_1(0) + C_2 = 100 \implies C_2 = 100^\circ\text{C}$.`
+          },
+          {
+            q: R`3. İkinci sınır koşulu $T(0{,}20) = 20^\circ\text{C}$ ile $C_1$ nasıl bulunur?`,
+            a: R`$0{,}20\,C_1 + 100 = 20 \implies C_1 = \frac{-80}{0{,}20} = -400\ ^\circ\text{C/m}$. Profil: $T(x) = -400x + 100$.`
+          },
+          {
+            q: R`4. Fourier yasasından ısı transfer hızı $\dot{Q}$ kaç W çıkar?`,
+            a: R`$\dot{Q} = -kA\frac{dT}{dx} = -(1{,}2)(15)(-400) = 7200\text{ W} = 7{,}2\text{ kW}$. (Kontrol: $kA\frac{T_1-T_2}{L} = 7200\text{ W}$.)`
+          }
+        ],
+        result: R`$$T(x) = -400x + 100\ ^\circ\text{C}, \qquad \dot{Q} = 7200\text{ W} = 7{,}2\text{ kW}$$`,
+        slideNote: R`Slayt 1.1'de genel enerji dengesi verilir; bu sayısal örnek sürekli + ısı üretimsiz ($T''=0$) çözümüdür.`
+      },
+      quiz: [
+        {
+          q: R`Isı üretimsiz sürekli bir düzlem duvarda sıcaklık profili $T(x)$ nasıl değişir?`,
+          opts: [
+            R`Logaritmik ($\ln x$) olarak eğrilir`,
+            R`Doğrusal ($C_1 x + C_2$) olarak azalır veya artar`,
+            R`Parabolik ($x^2$) tepe yapar`
+          ],
+          ans: 1,
+          why: R`$A$ sabit ve $\dot{g}=0$ iken $\frac{d^2T}{dx^2}=0$ çıkar; bunun iki kez integrali daima doğrudur.`
+        },
+        {
+          q: R`Sıcaklık $x$ boyunca artıyorsa ($dT/dx > 0$), ısı akışı hangi yöndedir?`,
+          opts: [
+            R`$-x$ yönünde (sıcaktan soğuğa doğru)`,
+            R`$+x$ yönünde`,
+            R`Isı akışı sıfırdır`
+          ],
+          ans: 0,
+          why: R`Fourier yasası $\dot{Q} = -kA\frac{dT}{dx}$ gereği $dT/dx > 0$ ise $\dot{Q} < 0$ yani akış $-x$ yönündedir.`
+        }
+      ]
+    },
+    {
+      id: 'boru',
+      no: 'Ç3',
+      order: 2,
+      role: 'coz',
+      kind: 'core',
+      badge: 'Isı İletimi · Silindirik (2. Mertebe)',
+      title: 'Uzun Silindirik Boruda 1B Isı İletimi',
+      shortTitle: 'Silindirik Boru',
+      source: 'Final Slayt 1 · Bölüm 1.2',
+      simId: 'boru',
+      simPreset: { geom: 'silindir', r1: 6, r2: 8, T1: 150, T2: 60 },
+      odeSummary: R`$$\frac{1}{r}\frac{\partial}{\partial r}\left(r\frac{\partial T}{\partial r}\right) + \frac{\dot{g}}{k} = \frac{1}{\alpha}\frac{\partial T}{\partial t} \;\xrightarrow{\text{sürekli, }\dot{g}=0}\; \frac{d}{dr}\left(r\frac{dT}{dr}\right) = 0$$`,
+      oneLiner: R`2. mertebe silindirik ısı denklemi sınavda verilir: $(rT')'=0$'da mertebe düşürerek $T(r)=C_1\ln r+C_2$ çöz, $r_1, r_2$'yi metreye çevirip $\dot{Q}=-2\pi k L C_1$ bul.`,
+      intuition: R`Borunun iç çeperi dar, dış çeperi geniştir. Aynı ısı miktarı dışarı doğru çıkarken daha geniş bir silindir yüzeyine yayılır. Alan büyüdükçe ısı akısı azalır ve sıcaklık eğrisi içte dik, dışta yatık bir $\ln r$ eğrisi oluşturur.`,
+      steps: [
+        {
+          no: '1',
+          label: 'VERİLEN ODE',
+          title: 'Verilen silindirik denklemde sürekli ve ġ=0 uygula',
+          body: R`Verilen silindirik ısı denkleminde ($\frac{1}{r}\frac{\partial}{\partial r}(r\frac{\partial T}{\partial r})+\frac{\dot{g}}{k}=\frac{1}{\alpha}\frac{\partial T}{\partial t}$) sürekli rejim ve $\dot{g}=0$ uygula → $\frac{d}{dr}\!\left(r\frac{dT}{dr}\right)=0$.`,
+          math: R`$$\frac{1}{r}\frac{d}{dr}\!\left(r\frac{dT}{dr}\right) = 0 \implies \frac{d}{dr}\!\left(r\frac{dT}{dr}\right) = 0$$`
+        },
+        {
+          no: '2',
+          label: 'MERTEBE DÜŞÜRME',
+          title: "rT' = C₁ ve ardından ln r integralini al",
+          body: R`İlk integral $r\frac{dT}{dr}=C_1 \implies \frac{dT}{dr}=\frac{C_1}{r}$ verir. İkinci integral doğal logaritma getirir: $T(r)=C_1\ln r+C_2$ ($\log_{10}$ değil $\ln$!).`,
+          math: R`$$r\frac{dT}{dr} = C_1 \implies \frac{dT}{dr} = \frac{C_1}{r} \implies T(r) = C_1\ln r + C_2$$`
+        },
+        {
+          no: '3',
+          label: 'SINIR ŞARTI',
+          title: 'r₁, r₂ yarıçaplarını metreye çevirip C₁, C₂ bul',
+          body: R`Yarıçapları cm'den metreye çevir ($r_1, r_2$), $T(r_1)=T_1$ ve $T(r_2)=T_2$ denklemlerini çıkararak $C_1=\frac{T_2-T_1}{\ln(r_2/r_1)}$ ve $C_2=T_1-C_1\ln r_1$ bul.`,
+          math: R`$$C_1 = \frac{T_2 - T_1}{\ln(r_2/r_1)}, \qquad C_2 = T_1 - C_1\ln r_1$$`
+        },
+        {
+          no: '4',
+          label: 'ISI HIZI Q̇',
+          title: 'Fourier ifadesinde r sadeleşmesiyle Q̇ hesapla',
+          body: R`$T'(r)=\frac{C_1}{r}$ ifadesini $\dot{Q}=-k(2\pi r L)\frac{dT}{dr}$ içine yazınca $r$'ler sadeleşir: $\dot{Q}=-2\pi k L C_1$ (sabit ısı akışı!).`,
+          math: R`$$\dot{Q} = -k(2\pi r L)\frac{C_1}{r} = -2\pi k L C_1 = 2\pi k L\frac{T_1 - T_2}{\ln(r_2/r_1)}$$`
+        }
+      ],
+      kanca: R`Silindirde alan $A(r) = 2\pi r L$ sabit değildir! Bu yüzden $r$ türevin dışına çıkmaz ve doğrudan $\frac{d}{dr}(r\frac{dT}{dr}) = 0 \implies T(r) = C_1\ln r + C_2$ çözülür.`,
+      tuzak: R`Yarıçapları santimetre cinsinden bırakmak ($r_1 = 6$ yerine $0{,}06\text{ m}$ yazmamak)! $C_1$ orandan dolayı değişmese de $C_2$ ve birim tutarlılığı için $r_1, r_2$ daima metreye çevrilmelidir.`,
+      example: {
+        title: 'Slayt Sayısal Örneği · Buhar Borusu',
+        given: [
+          R`Boru uzunluğu $L = 20\text{ m}$, iletim katsayısı $k = 20\text{ W/(m}\cdot^\circ\text{C)}$`,
+          R`İç yarıçap $r_1 = 6\text{ cm} = 0{,}06\text{ m}$, dış yarıçap $r_2 = 8\text{ cm} = 0{,}08\text{ m}$`,
+          R`Sınır sıcaklıkları: $T(0{,}06) = 150^\circ\text{C}$, $T(0{,}08) = 60^\circ\text{C}$`
+        ],
+        question: R`Sıcaklık dağılımı $T(r)$ ifadesini ve borudan kaybedilen toplam ısı hızını $\dot{Q}$ hesaplayınız.`,
+        steps: [
+          {
+            q: '1. Genel çözümü ve iki sınır denklemini yaz',
+            a: R`$T(r) = C_1\ln r + C_2$. Koşullar: $C_1\ln(0{,}06) + C_2 = 150$ ve $C_1\ln(0{,}08) + C_2 = 60$.`
+          },
+          {
+            q: R`2. İkinci denklemden birinciyi çıkararak $C_1$ sabitini bul`,
+            a: R`$C_1\ln\left(\frac{0{,}08}{0{,}06}\right) = 60 - 150 = -90 \implies C_1 = \frac{-90}{\ln(4/3)} \approx -312{,}845\ ^\circ\text{C}$.`
+          },
+          {
+            q: R`3. $C_2$ sabitini ve $T(r)$ profilini yaz`,
+            a: R`$C_2 = 150 - (-312{,}845)\ln(0{,}06) \approx -730{,}162$. Böylece $T(r) = -312{,}845\ln r - 730{,}161\ ^\circ\text{C}$.`
+          },
+          {
+            q: R`4. Fourier yasasıyla toplam ısı kaybı $\dot{Q}$ nedir?`,
+            a: R`$\dot{Q} = -k(2\pi r L)\frac{dT}{dr} = -2\pi k L C_1 = \frac{2\pi(20)(20)(90)}{\ln(4/3)} \approx 786{,}27\text{ kW}$.`
+          }
+        ],
+        result: R`$$T(r) = -312{,}845\ln r - 730{,}161\ ^\circ\text{C}, \qquad \dot{Q} \approx 786{,}27\text{ kW}$$`,
+        slideNote: R`Slaytta/Çengel kitabında $\ln(8/6)$ ara yuvarlamasıyla $\dot{Q} = 785{,}86\text{ kW}$ yazar; yöntem ve denklem birebir aynıdır.`
+      },
+      quiz: [
+        {
+          q: R`Silindirik boruda ısı akışı radyal yönde sabit midir, yoksa ısı akısı $q'' = \dot{Q}/A(r)$ dışa doğru azalır mı?`,
+          opts: [
+            R`Toplam ısı hızı $\dot{Q}$ sabittir; $A(r)$ arttığı için ısı akısı $q''$ dışa doğru azalır`,
+            R`İkisi de sabittir`,
+            R`Toplam ısı $\dot{Q}$ dışa doğru artar`
+          ],
+          ans: 0,
+          why: R`Enerji korunumundan $\dot{Q}$ sabittir; $A(r)=2\pi r L$ büyüdüğü için birim alandaki akı $q'' = \dot{Q}/(2\pi rL)$ azalır.`
+        },
+        {
+          q: R`Aşağıdaki ifadelerden hangisi sürekli, ısı üretimsiz silindirik boru ODE'sinin açılmış halidir?`,
+          opts: [
+            R`$T'' = 0$`,
+            R`$rT'' + T' = 0$`,
+            R`$rT'' + 2T' = 0$`
+          ],
+          ans: 1,
+          why: R`Çarpım türevi uygulandığında $\frac{d}{dr}(rT') = rT'' + T' = 0$ elde edilir. ($rT''+2T'=0$ küreye aittir.)`
+        }
+      ]
+    },
+    {
+      id: 'var-isi-uretim',
+      no: 'Ç4',
+      order: 2,
+      role: 'coz',
+      kind: 'var',
+      parentId: 'duvar',
+      badge: '2. Mertebe Çözüm · Ç2 Varyasyonu',
+      title: 'İç Isı Üretimli Düzlem Duvar',
+      shortTitle: 'Isı Üretimli Duvar',
+      source: 'Slayt 1.1 Genellemesi · Elektrik / Kimyasal Isıtma',
+      simId: 'duvar',
+      simPreset: { T1: 40, T2: 40, gdot: 150000 },
+      odeSummary: R`$$\frac{d^2T}{dx^2} = -\frac{\dot{g}}{k} \;\implies\; T(x) = -\frac{\dot{g}}{2k}x^2 + C_1 x + C_2$$`,
+      oneLiner: R`Verilen 2. mertebe ısı denkleminde sürekli rejim ve $\dot{g}>0$ iken $T''=-\dot{g}/k$ çözülür; parabolik profilin tepesi $T_{\max}=T_s+\frac{\dot{g}L^2}{8k}$ verir.`,
+      intuition: R`Elektrik akımı geçen bir ısıtıcı plaka düşün. İçerideki her dilim sürekli yeni ısı doğurduğu için, ısı dışarı kaçabilmek adına merkezde yüksek bir sıcaklık tepesi oluşturmak zorundadır. Eğrilik sabit ve negatiftir ($T'' < 0$).`,
+      steps: [
+        {
+          no: '1',
+          label: 'VERİLEN ODE',
+          title: 'Sürekli rejim uygula, iç ısı üretimi ġ > 0 kalsın',
+          body: R`Verilen 1B ısı denkleminde sürekli rejim ($\partial/\partial t=0$) uygula; iç ısı üretimi $\dot{g}>0$ kalır: $\frac{d^2T}{dx^2}=-\frac{\dot{g}}{k}$.`,
+          math: R`$$\frac{d^2T}{dx^2} + \frac{\dot{g}}{k} = 0 \implies \frac{d^2T}{dx^2} = -\frac{\dot{g}}{k}$$`
+        },
+        {
+          no: '2',
+          label: '2 KEZ İNTEGRAL',
+          title: 'İki kez integral ile parabolik T(x) çözümünü kur',
+          body: R`İlk integral $T'=-\frac{\dot{g}}{k}x+C_1$, ikinci integral $T(x)=-\frac{\dot{g}}{2k}x^2+C_1 x+C_2$ verir (paydada $2k$ olur; $\dot{g}$'yi $\text{W/m}^3$'e çevir!).`,
+          math: R`$$\frac{dT}{dx} = -\frac{\dot{g}}{k}x + C_1, \qquad T(x) = -\frac{\dot{g}}{2k}x^2 + C_1 x + C_2$$`
+        },
+        {
+          no: '3',
+          label: 'SINIR ŞARTI',
+          title: 'Yüzey sıcaklıkları veya yalıtımla C₁, C₂ bul',
+          body: R`İki yüzey $T(0)=T(L)=T_s$ ise $C_2=T_s$ ve $C_1=\frac{\dot{g}L}{2k}$ çıkar. Bir yüzey yalıtımlıysa ($T'(0)=0$) doğrudan $C_1=0$ olur.`,
+          math: R`$$T(0)=T(L)=T_s \implies C_2=T_s,\; C_1=\frac{\dot{g}L}{2k} \qquad \text{(yalıtım: } T'(0)=0 \Rightarrow C_1=0\text{)}$$`
+        },
+        {
+          no: '4',
+          label: 'MAKSİMUM SICAKLIK',
+          title: "Tepe noktasında T'(x)=0 koyup T_max değerini bul",
+          body: R`Tepe noktası $T'(x)=0 \implies x=L/2$ konduğunda $T_{\max}=T_s+\frac{\dot{g}L^2}{8k}$ (payda $8k$!) ve tek yüzey akısı $q''=\dot{g}L/2$ elde edilir.`,
+          math: R`$$T(x) = T_s + \frac{\dot{g}}{2k}x(L-x), \qquad T_{\max} = T_s + \frac{\dot{g}L^2}{8k}$$`
+        }
+      ],
+      kanca: R`Sıcaklık grafiği düz çizgi değil parabolse ($\frac{d^2T}{dx^2} \ne 0$) mutlaka içeride ısı üretimi ($\dot{g} \ne 0$) vardır! Simetrik yüzeylerde tepe noktası formülü $T_{\max} = T_s + \frac{\dot{g}L^2}{8k}$ olur.`,
+      tuzak: R`$\dot{g}$ birimini $\text{MW/m}^3$ görüp $\text{W/m}^3$'e çevirmeyi unutmak ($1\text{ MW/m}^3 = 10^6\text{ W/m}^3$) ve formüldeki $8k$ paydasını $2k$ ya da $4k$ ile karıştırmak!`,
+      example: {
+        title: 'Sınav Tipi Örnek · İçten Isıtmalı Metal Plaka',
+        given: [
+          R`Kalınlık $L = 0{,}10\text{ m}$, iletim katsayısı $k = 15\text{ W/(m}\cdot^\circ\text{C)}$`,
+          R`Hacimsel ısı üretimi $\dot{g} = 1{,}2\times 10^6\text{ W/m}^3$`,
+          R`Simetrik sınırlar: $T(0) = 40^\circ\text{C}$, $T(0{,}10) = 40^\circ\text{C}$`
+        ],
+        question: R`Sıcaklık dağılımı $T(x)$ fonksiyonunu ve plaka ortasındaki maksimum sıcaklığı $T_{\max}$ bulunuz.`,
+        steps: [
+          {
+            q: '1. Genel çözümü sayısal katsayılarla yaz',
+            a: R`$-\frac{\dot{g}}{2k} = -\frac{1{,}2\times 10^6}{2(15)} = -40\,000$. Yani $T(x) = -40\,000 x^2 + C_1 x + C_2$.`
+          },
+          {
+            q: R`2. $T(0) = 40$ ve $T(0{,}10) = 40$ sınırlarını uygula`,
+            a: R`$C_2 = 40$. $-40\,000(0{,}10)^2 + 0{,}10\,C_1 + 40 = 40 \implies 0{,}10\,C_1 = 400 \implies C_1 = 4000\ ^\circ\text{C/m}$.`
+          },
+          {
+            q: R`3. Tepe noktası $x = L/2 = 0{,}05\text{ m}$ konumunda $T_{\max}$ nedir?`,
+            a: R`$T(0{,}05) = -40\,000(0{,}0025) + 4000(0{,}05) + 40 = -100 + 200 + 40 = 140^\circ\text{C}$.`
+          },
+          {
+            q: '4. Kısa formülle doğrula',
+            a: R`$T_{\max} = T_s + \frac{\dot{g}L^2}{8k} = 40 + \frac{1{,}2\times 10^6 (0{,}01)}{8(15)} = 40 + 100 = 140^\circ\text{C}$.`
+          }
+        ],
+        result: R`$$T(x) = -40\,000 x^2 + 4000 x + 40\ ^\circ\text{C}, \qquad T_{\max} = 140^\circ\text{C}$$`
+      },
+      quiz: [
+        {
+          q: R`Sürekli rejimde bir duvarda sıcaklık profili $T(x) = -500x^2 + 100x + 30$ ölçülüyor ve $k = 10\text{ W/(m}\cdot^\circ\text{C)}$ ise $\dot{g}$ nedir?`,
+          opts: [
+            R`$5000\text{ W/m}^3$`,
+            R`$10\,000\text{ W/m}^3$`,
+            R`$0\text{ W/m}^3$`
+          ],
+          ans: 1,
+          why: R`$T''(x) = -1000$. Denklem $\frac{d^2T}{dx^2} = -\frac{\dot{g}}{k}$ olduğu için $\dot{g} = -k T'' = 10 \times 1000 = 10\,000\text{ W/m}^3$.`
+        },
+        {
+          q: R`İç ısı üretimi $\dot{g} > 0$ olan simetrik duvarda merkez $x = L/2$ noktasında $\frac{dT}{dx}$ değeri nedir?`,
+          opts: [
+            R`Maksimum değerini alır`,
+            R`Sıfırdır ($dT/dx = 0$, yani yalıtım sınırı gibi davranır)`,
+            R`Negatiftir`
+          ],
+          ans: 1,
+          why: R`Simetriden dolayı sıcaklık merkezde tepe yapar; tepe noktasında eğim sıfırdır ve merkezden ısı akışı geçmez.`
+        }
+      ]
+    },
+    {
+      id: 'var-kure',
+      no: 'Ç5',
+      order: 2,
+      role: 'coz',
+      kind: 'var',
+      parentId: 'boru',
+      badge: '2. Mertebe Çözüm · Ç3 Varyasyonu',
+      title: 'Küresel Kabukta 1B Isı İletimi',
+      shortTitle: 'Küresel Kabuk',
+      source: 'Slayt 1.2 Kardeş Modeli · Küresel Koordinat',
+      simId: 'boru',
+      simPreset: { geom: 'kure', r1: 6, r2: 12, T1: 200, T2: 50 },
+      odeSummary: R`$$\frac{d}{dr}\left(r^2\frac{dT}{dr}\right) = 0 \;\iff\; rT'' + 2T' = 0 \;\implies\; T(r) = -\frac{C_1}{r} + C_2$$`,
+      oneLiner: R`Verilen 2. mertebe küresel denklem $(r^2T')'=0$ mertebe düşürmeyle $T(r)=-\frac{C_1}{r}+C_2$ olarak çözülür; $r^2$ sadeleşip $\dot{Q}=-4\pi k C_1$ verir.`,
+      intuition: R`Silindirde boru uzadıkça alan $r$ ile orantılı artıyordu; kürede ise ısı hem enine hem boyuna her yöne açıldığı için alan $r^2$ ile büyür. Bu yüzden sıcaklık iç çeperin hemen yanında çok hızlı düşer, dışa doğru $1/r$ eğrisiyle hızla yataylaşır.`,
+      steps: [
+        {
+          no: '1',
+          label: 'VERİLEN ODE',
+          title: 'Verilen küresel ısı denkleminde sürekli ve ġ=0 uygula',
+          body: R`Verilen küresel 1B ısı denkleminde sürekli rejim ve $\dot{g}=0$ uygula: $\frac{d}{dr}\!\left(r^2\frac{dT}{dr}\right)=0$.`,
+          math: R`$$\frac{d}{dr}\!\left(r^2\frac{dT}{dr}\right) = 0 \iff r\frac{d^2T}{dr^2} + 2\frac{dT}{dr} = 0$$`
+        },
+        {
+          no: '2',
+          label: 'MERTEBE DÜŞÜRME',
+          title: "r²T' = C₁ ve eksi işaretine dikkat ederek 1/r integralini al",
+          body: R`İlk integral $r^2\frac{dT}{dr}=C_1 \implies \frac{dT}{dr}=C_1 r^{-2}$. İkinci integral $\int r^{-2}dr=-r^{-1}$ olduğundan $T(r)=-\frac{C_1}{r}+C_2$ (eksi işaretine dikkat!).`,
+          math: R`$$r^2\frac{dT}{dr} = C_1 \implies \frac{dT}{dr} = C_1 r^{-2} \implies T(r) = -\frac{C_1}{r} + C_2$$`
+        },
+        {
+          no: '3',
+          label: 'SINIR ŞARTI',
+          title: 'r₁, r₂ metreye çevirip C₁ ve C₂ sabitlerini çöz',
+          body: R`$r_1, r_2$ metreye çevrilir; $T(r_1)=T_1$ ve $T(r_2)=T_2$ iki denkleminden $C_1=\frac{T_1-T_2}{\frac{1}{r_2}-\frac{1}{r_1}}$ bulunur.`,
+          math: R`$$C_1 = \frac{T_1 - T_2}{\frac{1}{r_2} - \frac{1}{r_1}}, \qquad C_2 = T_1 + \frac{C_1}{r_1}$$`
+        },
+        {
+          no: '4',
+          label: 'ISI HIZI Q̇',
+          title: 'Fourier ifadesinde r² sadeleşmesiyle Q̇ hesapla',
+          body: R`$T'(r)=C_1/r^2$ ifadesini $\dot{Q}=-k(4\pi r^2)\frac{dT}{dr}$ içine yazınca $r^2$ sadeleşir: $\dot{Q}=-4\pi k C_1 = 4\pi k\frac{T_1-T_2}{\frac{1}{r_1}-\frac{1}{r_2}}$.`,
+          math: R`$$\dot{Q} = -k(4\pi r^2)\frac{C_1}{r^2} = -4\pi k C_1 = 4\pi k\frac{T_1 - T_2}{\frac{1}{r_1} - \frac{1}{r_2}}$$`
+        }
+      ],
+      kanca: R`Üç geometrinin tek kuralı: Düzlem $A=\text{sabit} \to T(x)=C_1x+C_2$; Silindir $A\propto r \to T(r)=C_1\ln r+C_2$; Küre $A\propto r^2 \to T(r)=-C_1/r+C_2$.`,
+      tuzak: R`Küreyi silindir sanıp $\ln r$ ile çözmek veya $\frac{d}{dr}(r^2 T')=0$ ifadesinden $r^2$'yi dışarı atıp $T''=0$ yazmak!`,
+      example: {
+        title: 'Sınav Tipi Örnek · Küresel Basınçlı Tank',
+        given: [
+          R`İç yarıçap $r_1 = 0{,}10\text{ m}$, dış yarıçap $r_2 = 0{,}20\text{ m}$`,
+          R`İletim katsayısı $k = 10\text{ W/(m}\cdot^\circ\text{C)}$`,
+          R`Sınırlar: $T(0{,}10) = 200^\circ\text{C}$, $T(0{,}20) = 50^\circ\text{C}$`
+        ],
+        question: R`Sıcaklık dağılımını $T(r)$ ve küreden dışarı iletilen toplam ısı hızını $\dot{Q}$ hesaplayınız.`,
+        steps: [
+          {
+            q: '1. Genel çözüm ve sınır koşullarını yaz',
+            a: R`$T(r) = -\frac{C_1}{r} + C_2$. $-\frac{C_1}{0{,}10} + C_2 = 200$ ve $-\frac{C_1}{0{,}20} + C_2 = 50$.`
+          },
+          {
+            q: R`2. Denklem sisteminden $C_1$ sabitini çöz`,
+            a: R`$-10C_1 + C_2 = 200$ ve $-5C_1 + C_2 = 50$. Çıkarınca $-5C_1 = 150 \implies C_1 = -30\ ^\circ\text{C}\cdot\text{m}$.`
+          },
+          {
+            q: R`3. $C_2$ sabitini ve $T(r)$ profilini bul`,
+            a: R`$C_2 = 50 + 5(-30) = -100^\circ\text{C}$. Profil: $T(r) = \frac{30}{r} - 100\ ^\circ\text{C}$.`
+          },
+          {
+            q: R`4. Toplam ısı transfer hızı $\dot{Q}$ kaç W olur?`,
+            a: R`$\dot{Q} = -4\pi k C_1 = -4\pi(10)(-30) = 1200\pi \approx 3770\text{ W}$.`
+          }
+        ],
+        result: R`$$T(r) = \frac{30}{r} - 100\ ^\circ\text{C}, \qquad \dot{Q} \approx 3770\text{ W}$$`
+      },
+      quiz: [
+        {
+          q: R`Aşağıdakilerden hangisi küresel kabuktaki sıcaklık profilidir?`,
+          opts: [
+            R`$T(r) = C_1 \ln r + C_2$`,
+            R`$T(r) = -\frac{C_1}{r} + C_2$`,
+            R`$T(r) = C_1 r + C_2$`
+          ],
+          ans: 1,
+          why: R`$A(r) = 4\pi r^2$ olduğu için $r^2 T' = C_1$ integrali $-\frac{C_1}{r} + C_2$ verir.`
+        },
+        {
+          q: R`Küresel kabukta neden borudaki gibi uzunluk $L$ verilmez?`,
+          opts: [
+            R`Kürenin yüzey alanı $4\pi r^2$ zaten kapalıdır, eksenel uzunluğu yoktur`,
+            R`L her zaman 1 m kabul edilir`,
+            R`Isı akışı sadece konveksiyonla olur`
+          ],
+          ans: 0,
+          why: R`Küre üç boyutta da kapalı olduğundan tüm yüzey alanı yalnızca yarıçap $r$'ye bağlıdır.`
+        }
+      ]
+    }
+  ];
+
   const dict = [
     {
       phrase: 'Sürekli rejim / kararlı hal (steady-state)',
@@ -1066,17 +1117,17 @@
     {
       phrase: 'Tek boyutlu (1B) iletim',
       math: R`$\frac{\partial T}{\partial y} = \frac{\partial T}{\partial z} = 0$`,
-      note: 'Sıcaklık yalnızca tek bir koordinata ($x$ veya $r$) bağlıdır.'
+      note: R`Sıcaklık yalnızca tek bir koordinata ($x$ veya $r$) bağlıdır.`
     },
     {
       phrase: 'Sabit ısı iletim katsayısı',
       math: R`$k = \text{sabit}$`,
-      note: 'Fourier yasasındaki $k$ çarpanı türev dışına çıkarılabilir.'
+      note: R`Fourier yasasındaki $k$ çarpanı türev dışına çıkarılabilir.`
     },
     {
       phrase: 'Yalıtımlı (adyabatik) yüzey veya simetri ekseni',
       math: R`$\left.\frac{dT}{dx}\right|_{x_0} = 0$`,
-      note: 'O sınırdan geçen ısı akısı $\dot{Q} = 0$ demektir; sıcaklık eğimi sıfırlanır.'
+      note: R`O sınırdan geçen ısı akısı $\dot{Q} = 0$ demektir; sıcaklık eğimi sıfırlanır.`
     },
     {
       phrase: 'Serbest sıvı yüzeyi (atmosfere açık)',
@@ -1091,17 +1142,17 @@
     {
       phrase: 'Taşma başlangıcı / kap ağzına ulaşma',
       math: R`$z_s(R) = H$`,
-      note: 'En dış yarıçap $r = R$ noktasında sıvı yüksekliği kap boyu $H$ değerine eşitlenir.'
+      note: R`En dış yarıçap $r = R$ noktasında sıvı yüksekliği kap boyu $H$ değerine eşitlenir.`
     },
     {
       phrase: 'Kabın tabanının açılma başlangıcı',
       math: R`$z_s(0) = h_c = 0$`,
-      note: 'Dönme merkezindeki ($r=0$) sıvı derinliği sıfıra iner.'
+      note: R`Dönme merkezindeki ($r=0$) sıvı derinliği sıfıra iner.`
     },
     {
       phrase: 'Durgun başlangıçtan veya sıfır zaman verisinden mesafe',
       math: R`$a = \frac{dv}{dt} = v\frac{dv}{dx}$`,
-      note: 'Zaman $t$ sorulmuyorsa zincir kuralıyla $x$ ve $v$ doğrudan bağlanır.'
+      note: R`Zaman $t$ sorulmuyorsa zincir kuralıyla $x$ ve $v$ doğrudan bağlanır.`
     },
     {
       phrase: 'Çıkabileceği maksimum nokta (tepe)',
@@ -1116,7 +1167,7 @@
     {
       phrase: 'Sürtünme yönü kuralı',
       math: R`$\vec{f}\;\uparrow\downarrow\;\vec{v}$`,
-      note: 'Çıkışta aşağı ($-$), inişte yukarı ($+$) yönlüdür; her zaman harekete terstir.'
+      note: R`Çıkışta aşağı ($-$), inişte yukarı ($+$) yönlüdür; her zaman harekete terstir.`
     },
     {
       phrase: 'Tarafsız eksen (eğilen kiriş)',
@@ -1131,7 +1182,7 @@
     {
       phrase: 'Devir sayısından açısal hıza geçiş',
       math: R`$\omega = \frac{2\pi n}{60}\;[\text{rad/s}]$`,
-      note: '$n$ dev/dk verildiğinde rad/s’ye çevirmeden formüle konulmaz.'
+      note: R`$n$ dev/dk verildiğinde rad/s’ye çevirmeden formüle konulmaz.`
     },
     {
       phrase: 'Santimetre ve milimetre birimleri',
@@ -1172,31 +1223,8 @@
 
   const matrix = [
     {
-      model: 'M1 · Düzlem Duvar',
-      slice: R`$\Delta x$ dilimi, sabit $A$`,
-      law: R`Enerji + Fourier $\dot{Q}=-kA T'$`,
-      ode: R`$\frac{d^2T}{dx^2}=0$ (veya $-\frac{\dot{g}}{k}$)`,
-      bc: R`$T(0)=T_1,\; T(L)=T_2$`,
-      method: '2 kez doğrudan integral'
-    },
-    {
-      model: 'M2 · Silindirik Boru',
-      slice: R`$\Delta r$ kabuğu, $A(r)=2\pi rL$`,
-      law: R`Enerji + Fourier $\dot{Q}=-k(2\pi rL)T'$`,
-      ode: R`$\frac{d}{dr}\!\left(r\frac{dT}{dr}\right)=0$`,
-      bc: R`$T(r_1)=T_1,\; T(r_2)=T_2$`,
-      method: R`Mertebe düşürme ($rT'=C_1 \to \ln r$)`
-    },
-    {
-      model: 'V2 · Küresel Kabuk',
-      slice: R`$\Delta r$ kabuğu, $A(r)=4\pi r^2$`,
-      law: R`Enerji + Fourier $\dot{Q}=-k(4\pi r^2)T'$`,
-      ode: R`$\frac{d}{dr}\!\left(r^2\frac{dT}{dr}\right)=0$`,
-      bc: R`$T(r_1)=T_1,\; T(r_2)=T_2$`,
-      method: R`Mertebe düşürme ($r^2T'=C_1 \to 1/r$)`
-    },
-    {
-      model: 'M3 · Dönen Kap',
+      order: 1,
+      model: 'M1 · Dönen Kap',
       slice: R`$(r,z)$ akışkan elemanı`,
       law: R`Euler $P_r=\rho r\omega^2,\; P_z=-\rho g$`,
       ode: R`$\frac{dz}{dr}=\frac{r\omega^2}{g}\;(dP=0)$`,
@@ -1204,7 +1232,8 @@
       method: 'Ayrılabilir 1. mertebe + Hacim integrali'
     },
     {
-      model: 'M4 · Eğik Düzlem',
+      order: 1,
+      model: 'M2 · Eğik Düzlem',
       slice: R`Blok serbest cisim diyagramı`,
       law: R`Newton $ma = \sum F$, $a=v\frac{dv}{dx}$`,
       ode: R`$v\frac{dv}{dx}=-g(\sin\theta\pm\mu\cos\theta)$`,
@@ -1212,7 +1241,8 @@
       method: 'Zincir kuralı + Ayrılabilir ODE'
     },
     {
-      model: 'M5 · Atalet Momenti',
+      order: 1,
+      model: 'M3 · Atalet Momenti',
       slice: R`Eksene paralel şerit $dA$`,
       law: R`$\sigma=ky,\; dM=y\,dF=ky^2dA$`,
       ode: R`$I_x = \int_A y^2\,dA$`,
@@ -1220,151 +1250,179 @@
       method: 'Belirli integral (+ Steiner teoremi)'
     },
     {
-      model: 'M6 · Kiriş Sehimi (2. Mertebe)',
-      slice: R`Nötr eksen yayı $ds = R\,d\theta$, lif $y$`,
-      law: R`$\frac{1}{R}=\frac{M}{EI}$ + küçük eğim ($y'\approx 0$)`,
+      order: 2,
+      model: 'Ç1 · Kiriş Sehimi',
+      slice: 'Verilir (türetim yok)',
+      law: R`$\frac{d^2y}{dx^2}=\frac{M(x)}{EI}$, $M(x)=-P(L-x)$`,
       ode: R`$\frac{d^2y}{dx^2} = \frac{M(x)}{EI}$ (sınavda verilir)`,
       bc: R`Ankastre: $y(0)=0,\; y'(0)=0$`,
       method: R`$M(x)$ yaz + 2 kez integral → $y(L)$`
+    },
+    {
+      order: 2,
+      model: 'Ç2 · Düzlem Duvar',
+      slice: 'Verilir (türetim yok)',
+      law: R`Sürekli + $\dot{g}=0$ + Fourier $\dot{Q}=-kA T'$`,
+      ode: R`$\frac{d^2T}{dx^2}=0$ (veya $-\frac{\dot{g}}{k}$)`,
+      bc: R`$T(0)=T_1,\; T(L)=T_2$`,
+      method: '2 kez doğrudan integral'
+    },
+    {
+      order: 2,
+      model: 'Ç3 · Silindirik Boru',
+      slice: 'Verilir (türetim yok)',
+      law: R`Sürekli + $\dot{g}=0$ + Fourier $\dot{Q}=-k(2\pi rL)T'$`,
+      ode: R`$\frac{d}{dr}\!\left(r\frac{dT}{dr}\right)=0$`,
+      bc: R`$T(r_1)=T_1,\; T(r_2)=T_2$`,
+      method: R`Mertebe düşürme ($rT'=C_1 \to \ln r$)`
+    },
+    {
+      order: 2,
+      model: 'Ç5 · Küresel Kabuk',
+      slice: 'Verilir (türetim yok)',
+      law: R`Sürekli + $\dot{g}=0$ + Fourier $\dot{Q}=-k(4\pi r^2)T'$`,
+      ode: R`$\frac{d}{dr}\!\left(r^2\frac{dT}{dr}\right)=0$`,
+      bc: R`$T(r_1)=T_1,\; T(r_2)=T_2$`,
+      method: R`Mertebe düşürme ($r^2T'=C_1 \to 1/r$)`
     }
   ];
 
   const flashcards = [
     {
       id: 'fc1',
-      cat: 'M1 · Düzlem Duvar',
-      q: R`Sürekli, ısı üretimsiz 1B düzlem duvarda diferansiyel denklem neden $T'' = 0$ olur?`,
-      a: R`Kesit alanı $A$ sabit olduğu için türevin dışına çıkar; $\partial T/\partial t=0$ ve $\dot{g}=0$ koyulunca $\frac{d^2T}{dx^2}=0$ kalır.`
+      cat: 'Ç2 · Düzlem Duvar',
+      q: R`Verilen 2. mertebe ısı denkleminde sürekli rejim ve $\dot{g}=0$ koyunca çıkan $T''=0$ nasıl çözülür?`,
+      a: R`İki kez integral alınır: $T(x)=C_1 x+C_2$. $T(0)=T_1, T(L)=T_2$ ile $C_2=T_1$ ve $C_1=(T_2-T_1)/L$ bulunur.`
     },
     {
       id: 'fc2',
-      cat: 'M1 · Düzlem Duvar',
+      cat: 'Ç2 · Düzlem Duvar',
       q: R`Fourier yasasındaki eksi işareti ($\dot{Q}=-kA\,dT/dx$) fiziksel olarak ne anlatır?`,
       a: R`Isının daima sıcaklığın azaldığı yöne ($dT/dx < 0$ yönüne), yani sıcaktan soğuğa aktığını garanti eder.`
     },
     {
       id: 'fc3',
-      cat: 'V1 · Isı Üretimi',
+      cat: 'Ç4 · Isı Üretimi',
       q: R`İç ısı üretimi $\dot{g} > 0$ olan sürekli düzlem duvarda sıcaklık profili ne şekildedir?`,
       a: R`$\frac{d^2T}{dx^2}=-\frac{\dot{g}}{k}$ olduğu için aşağı bakan parabol ($T(x)=-\frac{\dot{g}}{2k}x^2+C_1x+C_2$) olur.`
     },
     {
       id: 'fc4',
-      cat: 'V1 · Isı Üretimi',
+      cat: 'Ç4 · Isı Üretimi',
       q: R`İki yüzeyi de $T_s$ sıcaklığında olan ısı üretimli duvarda merkezdeki maksimum sıcaklık formülü nedir?`,
       a: R`$T_{\max} = T_s + \frac{\dot{g}L^2}{8k}$ (payda $8k$!).`
     },
     {
       id: 'fc5',
-      cat: 'M2 · Silindirik Boru',
-      q: R`Silindirik boruda neden sıcaklık doğrusal değil $\ln r$ şeklinde düşer?`,
-      a: R`Isı geçiş alanı $A(r)=2\pi r L$ yarıçapla büyüdüğünden $r$ türev içinde kalır: $(rT')'=0 \implies T(r)=C_1\ln r+C_2$.`
+      cat: 'Ç3 · Silindirik Boru',
+      q: R`Verilen $\frac{d}{dr}(rT')=0$ (2. mertebe silindir) denklemi mertebe düşürmeyle nasıl çözülür?`,
+      a: R`1. integral $rT'=C_1 \implies T'=C_1/r$, 2. integral $T(r)=C_1\ln r+C_2$ (mutlaka doğal logaritma $\ln$, $\log_{10}$ değil!).`
     },
     {
       id: 'fc6',
-      cat: 'M2 · Silindirik Boru',
+      cat: 'Ç3 · Silindirik Boru',
       q: R`Silindirik boruda $T(r) = C_1\ln r + C_2$ bilindiğinde toplam ısı hızı $\dot{Q}$ kısaca nasıl yazılır?`,
       a: R`$\dot{Q} = -k(2\pi r L)\frac{C_1}{r} = -2\pi k L C_1$ ($r$ sadeleşir, $\dot{Q}$ sabit çıkar!).`
     },
     {
       id: 'fc7',
-      cat: 'V2 · Küresel Kabuk',
-      q: R`Küresel kabukta alan $A(r)=4\pi r^2$ olduğunda ODE ve genel çözüm nedir?`,
-      a: R`$\frac{d}{dr}(r^2 T')=0 \iff rT''+2T'=0 \implies T(r)=-\frac{C_1}{r}+C_2$.`
+      cat: 'Ç5 · Küresel Kabuk',
+      q: R`Verilen $\frac{d}{dr}(r^2 T')=0$ (2. mertebe küre) denkleminin genel çözümü ve işaret tuzağı nedir?`,
+      a: R`$r^2 T'=C_1 \implies T'=C_1 r^{-2} \implies T(r)=-\frac{C_1}{r}+C_2$. $\int r^{-2}dr = -r^{-1}$ olduğundan baştaki eksi unutulmaz!`
     },
     {
       id: 'fc8',
-      cat: 'M3 · Dönen Kap',
+      cat: 'M1 · Dönen Kap',
       q: R`Dönen kapta serbest yüzey denkleminde yoğunluk $\rho$ neden kaybolur?`,
       a: R`Serbest yüzeyde $dP = \rho r\omega^2 dr - \rho g dz = 0$ olduğu için $\rho$ her iki terimi de böler ve sadeleşir.`
     },
     {
       id: 'fc9',
-      cat: 'M3 · Dönen Kap',
+      cat: 'M1 · Dönen Kap',
       q: R`Dönen kapta paraboloidin kenar yüksekliği ile merkez yüksekliği arasındaki toplam fark $\Delta z_{\max}$ nedir?`,
       a: R`$\Delta z_{\max} = z_s(R) - z_s(0) = \frac{\omega^2 R^2}{2g}$. (Başlangıç $h_0$'a göre yükselme ve çökme ise yarısıdır: $\frac{\omega^2 R^2}{4g}$.)`
     },
     {
       id: 'fc10',
-      cat: 'M3 · Dönen Kap',
+      cat: 'M1 · Dönen Kap',
       q: R`Çap $D$ ve devir sayısı $n$ (dev/dk) verildiğinde ilk iki zorunlu dönüşüm nedir?`,
       a: R`$R = \frac{D}{2}$ (metreye çevir!) ve $\omega = \frac{2\pi n}{60}$ rad/s.`
     },
     {
       id: 'fc11',
-      cat: 'V3 · Taban Açılması',
+      cat: 'V1 · Taban Açılması',
       q: R`Dönen kapta sıvı taşmadan önce tabanın açılıp açılmayacağını 2 saniyede nasıl anlarsın?`,
       a: R`$h_0$ ile $H/2$'yi kıyasla: $h_0 < H/2$ ise önce merkezde taban açılır, $h_0 > H/2$ ise önce kenardan taşar.`
     },
     {
       id: 'fc12',
-      cat: 'V3 · Taban Açılması',
+      cat: 'V1 · Taban Açılması',
       q: R`Merkez tabana tam değdiğinde ($h_c = 0$) kritik açısal hız formülü nedir?`,
       a: R`$\omega_{\text{taban}} = \frac{2\sqrt{g h_0}}{R}$.`
     },
     {
       id: 'fc13',
-      cat: 'M4 · Eğik Düzlem',
+      cat: 'M2 · Eğik Düzlem',
       q: R`Eğik düzlem sorusunda zaman $t$ yoksa $a = dv/dt$ nasıl dönüştürülür?`,
       a: R`Zincir kuralıyla $a = \frac{dv}{dx}\frac{dx}{dt} = v\frac{dv}{dx}$ yazılır.`
     },
     {
       id: 'fc14',
-      cat: 'M4 · Eğik Düzlem',
+      cat: 'M2 · Eğik Düzlem',
       q: R`Sürtünmeli eğik düzlemde çıkış ivmesi ile iniş ivmesi neden farklıdır?`,
       a: R`Çıkışta sürtünme aşağı ($-g(\sin\theta+\mu\cos\theta)$), inişte ise yukarı ($+g(\sin\theta-\mu\cos\theta)$) yönlüdür.`
     },
     {
       id: 'fc15',
-      cat: 'M4 · Eğik Düzlem',
+      cat: 'M2 · Eğik Düzlem',
       q: R`Yukarı fırlatılan bloğun tepeye çıkıp tekrar aşağı kayabilmesi için hangi şart gerekir?`,
       a: R`$\tan\theta > \mu$ (yani $mg\sin\theta > \mu mg\cos\theta$). Aksi halde blok tepede kalır.`
     },
     {
       id: 'fc16',
-      cat: 'M4 · Eğik Düzlem',
+      cat: 'M2 · Eğik Düzlem',
       q: R`Sürtünme varken blok fırlatıldığı noktaya geri döndüğünde dönüş hızı $v_{\text{dönüş}}$ için ne kesinlikle doğrudur?`,
       a: R`Çıkışta ve inişte sürtünme enerji yediği için her zaman $v_{\text{dönüş}} < v_0$ olur.`
     },
     {
       id: 'fc17',
-      cat: 'M5 · Atalet Momenti',
+      cat: 'M3 · Atalet Momenti',
       q: R`Eğilen kiriş modelinde atalet momentinin içinde neden $y$ değil $y^2$ bulunur?`,
       a: R`Gerilme $\sigma = ky$ bir $y$ getirir; moment kolu $dM = y\,dF$ ikinci $y$'yi getirir: $y \cdot y = y^2$.`
     },
     {
       id: 'fc18',
-      cat: 'M5 · Atalet Momenti',
+      cat: 'M3 · Atalet Momenti',
       q: R`$I_x$ hesaplarken yatay şerit mi dikey şerit mi seçilir?`,
       a: R`$x$ eksenine paralel yatay şerit ($dA = w(y)\,dy$) seçilir, çünkü şerit üzerindeki her noktanın $x$'e uzaklığı $y$ eşittir.`
     },
     {
       id: 'fc19',
-      cat: 'V4 · Kutu & Üçgen',
+      cat: 'V2 · Kutu & Üçgen',
       q: R`Tabanı $b$, yüksekliği $h$ olan üçgenin tabana göre ve ağırlık merkezine göre $I$ değerleri nedir?`,
       a: R`$I_{\text{taban}} = \frac{bh^3}{12}$ ve Steiner ile $I_{\bar{x}} = \frac{bh^3}{36}$.`
     },
     {
       id: 'fc20',
-      cat: 'V4 · Kutu & Üçgen',
+      cat: 'V2 · Kutu & Üçgen',
       q: R`İçi boş kutu profilin $I_x$ hesabında en yaygın hata nedir?`,
       a: R`Önce boyutları çıkarıp $\frac{(B-b)(H-h)^3}{12}$ yazmak yanlıştır; doğrusu $\frac{BH^3 - bh^3}{12}$ şeklindedir.`
     },
     {
       id: 'fc21',
-      cat: 'M3 · Hoca Tuzağı',
+      cat: 'M1 · Hoca Tuzağı',
       q: R`Dönen kapta $r=R$'de $z=h_0$ sınır şartı neden yanlıştır?`,
       a: R`Çünkü $h_0$ kap durgunken ölçülen başlangıç yüksekliğidir; kap dönünce $r=R$ kenarındaki sıvı $h_0$'ın üstüne çıkar ($z_s(R) > h_0$). Doğru sınır şartı $r=0 \Rightarrow z=h_c$ ve hacim korunumudur.`
     },
     {
       id: 'fc22',
-      cat: 'M3 · Dönen Kap',
+      cat: 'M1 · Dönen Kap',
       q: R`$\frac{\partial P}{\partial \theta}$ ne zaman sıfırdır, ne zaman sıfır OLMAZ?`,
       a: R`Kap sabit $\omega$ ile dönerken sıvı katı cisim gibi döndüğünden $\frac{\partial P}{\partial \theta} = 0$ olur; ancak kap $0$'dan $250\text{ dev/dk}$'ya ivmelenerek hızlanırken sıfır OLMAZ.`
     },
     {
       id: 'fc23',
-      cat: 'M5 · Atalet Momenti',
+      cat: 'M3 · Atalet Momenti',
       q: R`Alan atalet momenti türetiminde Hooke yasasındaki $\Delta L$ yerine neden $y$ yazılır?`,
       a: R`$\Delta L$ kalırsa integralde iki değişken ($\Delta L$ ve $y$) olur. Üçgen benzerliğiyle $\Delta L \propto y$ yazılarak gerilme $\sigma = k\cdot y$ şeklinde tek değişkene ($y$) indirilir.`
     },
@@ -1376,29 +1434,29 @@
     },
     {
       id: 'fc25',
-      cat: 'M6 · Kiriş Sehimi',
-      q: R`Kiriş eğilmesi denkleminde $\frac{1}{R} = \frac{M}{EI}$ hangi 4 adımlı Mukavemet zincirinden çıkar?`,
-      a: R`Birim uzama ($\varepsilon=y/R$) → Hooke gerilmesi ($\sigma=Ey/R$) → Eleman kuvveti ($dF=\sigma\,dA$) → Toplam moment ($M=\int y\,dF=\frac{EI}{R}$).`
+      cat: 'Ç1 · Kiriş Sehimi',
+      q: R`Sınavda verilen $\frac{d^2y}{dx^2}=\frac{M(x)}{EI}$ denkleminde $E$ ve $I$ için sayı verilmemişse ne yapılır?`,
+      a: R`Verilmeyen sayı uydurulmaz; $E$ ve $I$ sabit olarak denklem boyunca sembolik taşınır ve iki kez integral alınır.`
     },
     {
       id: 'fc26',
-      cat: 'M6 · Kiriş Sehimi',
-      q: R`Tam eğrilik $\frac{1}{R}=\frac{y''}{[1+(y')^2]^{3/2}}$ neden mühendislikte $y''$ olarak yazılır?`,
-      a: R`Rijit metal/mühendislik malzemelerinde eğim çok küçük olduğundan $\left(\frac{dy}{dx}\right)^2 \approx 0$ ihmal edilir.`
+      cat: 'Ç1 · Kiriş Sehimi',
+      q: R`2. mertebe $\frac{d^2y}{dx^2}=\frac{P}{EI}(-L+x)$ denkleminden $y(x)$'e geçerken kaç kez integral alınır ve kaç sınır şartı gerekir?`,
+      a: R`İki kez integral alınır ($C_1, C_2$ gelir) ve bağımsız değişken $x$ cinsinden 2 sınır şartı gerekir (ankastre uçta $y(0)=0$ ve $y'(0)=0$).`
     },
     {
       id: 'fc27',
-      cat: 'M6 · Hoca Tuzağı',
+      cat: 'Ç1 · Hoca Tuzağı',
       q: R`Ankastre kiriş sorusunda "$P=0$ iken $y=0$" neden sınır şartı olarak KULLANILAMAZ?`,
       a: R`Fiziksel olarak doğru olsa da $P$ bağımsız değişken değil sabit parametredir. Sınır şartı yalnız $x$ ile $y, y'$ arasında yazılır: $y(0)=0$ ve $y'(0)=0$.`
     },
     {
       id: 'fc28',
-      cat: 'M6 · Kiriş Sehimi',
+      cat: 'Ç1 · Kiriş Sehimi',
       q: R`Uçtan $P$ yüklü, boyu $L$ olan ankastre konsol kirişte $M(x)$ ve maksimum çökme $y_{\max}$ formülleri nedir?`,
       a: R`$M(x)=-P(L-x)=-PL+Px$ ve $y_{\max}=y(L)=-\frac{PL^3}{3EI}$. (Moment $x=L$'de sıfır olsa da çökme orada maksimumdur!)`
     }
   ];
 
-  window.DIF_MODELS = { recipe, examFormat, models, variations, dict, matrix, flashcards };
+  window.DIF_MODELS = { recipe, solveRecipe, examFormat, models, variations, dict, matrix, flashcards };
 })();

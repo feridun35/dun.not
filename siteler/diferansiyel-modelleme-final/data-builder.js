@@ -3,137 +3,10 @@
 
   const builders = [
     {
-      id: 'duvar',
-      title: 'Düzlem Duvar 1B Isı İletimi',
-      badge: 'M1 · Temel',
-      kind: 'core',
-      prompt: R`Kalınlığı $L$, kesit alanı $A$, ısı iletim katsayısı $k$ sabit olan düzlem duvarda iç ısı üretimi yoktur ($\dot{g}=0$). Sürekli rejimde sol yüzeyi $T_1$, sağ yüzeyi $T_2$ sıcaklığındadır. Duvar içi sıcaklık dağılımını modelleyiniz.`,
-      diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
-  <rect width="360" height="150" rx="10" fill="#0f172a"/>
-  <rect x="85" y="22" width="190" height="96" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
-  <rect x="165" y="22" width="26" height="96" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <line x1="42" y1="70" x2="80" y2="70" stroke="#f43f5e" stroke-width="2.5"/>
-  <polygon points="82,70 73,65 73,75" fill="#f43f5e"/>
-  <text x="26" y="64" fill="#fda4af" font-size="11" font-family="sans-serif">Q̇_x</text>
-  <line x1="278" y1="70" x2="318" y2="70" stroke="#38bdf8" stroke-width="2.5"/>
-  <polygon points="320,70 311,65 311,75" fill="#38bdf8"/>
-  <text x="288" y="64" fill="#7dd3fc" font-size="11" font-family="sans-serif">Q̇_x+Δx</text>
-  <line x1="85" y1="132" x2="275" y2="132" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="80" y="145" fill="#cbd5e1" font-size="11">x=0 (T₁)</text>
-  <text x="255" y="145" fill="#cbd5e1" font-size="11">x=L (T₂)</text>
-  <text x="167" y="16" fill="#38bdf8" font-size="11">Δx</text>
-  <text x="122" y="112" fill="#94a3b8" font-size="10">Sabit Alan A, ġ=0</text>
-</svg>`,
-      stages: [
-        {
-          title: 'Adım 1 · Dilim ve Koordinat',
-          question: R`Isı akışı yalnızca duvara dik doğrultuda gerçekleşiyor. Hangi kontrol hacmi dilimi seçilmelidir?`,
-          opts: [
-            { label: R`Yarıçapı $r$ ile $r+\Delta r$ arasında silindirik kabuk ($2\pi rL\,\Delta r$)`, ok: false, fb: R`Bu düzlem duvar; silindirik kabuk borularda seçilir.` },
-            { label: R`$x$ ile $x+\Delta x$ arasında sabit $A$ alanlı düzlem dilim ($V = A\Delta x$)`, ok: true, fb: R`Doğru! Kalınlık doğrultusu $x$ seçilir ve her konumda kesit alanı $A$ sabittir.` },
-            { label: R`Tarafsız eksene paralel ince dikey kiriş şeridi ($dA = h\,dx$)`, ok: false, fb: R`Şerit $dA$ kesit atalet momenti içindir, ısı iletimi hacim dilimiyle kurulur.` }
-          ]
-        },
-        {
-          title: 'Adım 2 · Fiziksel Denge',
-          question: R`Dilim ($\Delta x$) için genel enerji korunumu dengesi nasıl yazılır?`,
-          opts: [
-            { label: R`$\dot{Q}_x + \dot{Q}_{x+\Delta x} = \rho C A\Delta x \frac{\Delta T}{\Delta t}$`, ok: false, fb: R`Çıkan ısı $\dot{Q}_{x+\Delta x}$ toplanmaz, giren ısıdan çıkarılır.` },
-            { label: R`$m v\frac{dv}{dx} = -mg\sin\theta$`, ok: false, fb: R`Bu Newton hareket denklemidir; burada enerji korunumu gerekir.` },
-            { label: R`$\dot{Q}_x - \dot{Q}_{x+\Delta x} + \dot{g}A\Delta x = \rho C A\Delta x \frac{T_{t+\Delta t}-T_t}{\Delta t}$`, ok: true, fb: R`Tam isabet! Giren − Çıkan + Üretim = Enerji birikimi.` }
-          ]
-        },
-        {
-          title: 'Adım 3 · Limit ve Sadeleştirme',
-          question: R`$A\Delta x$ ile bölüp $\Delta x\to 0$, Fourier $\dot{Q}=-kA\frac{\partial T}{\partial x}$ koyduktan sonra sürekli rejim ($\partial/\partial t=0$) ve $\dot{g}=0$ uygulanırsa ne kalır?`,
-          opts: [
-            { label: R`$\frac{d^2T}{dx^2} = 0$`, ok: true, fb: R`Kesinlikle! Alan $A$ sabit olduğu için türevin dışına çıkar ve sadeleşir.` },
-            { label: R`$\frac{d}{dx}\left(x\frac{dT}{dx}\right) = 0$`, ok: false, fb: R`Burada $x$ alanın içinde değildir; $(rT')'=0$ silindirik boruya aittir.` },
-            { label: R`$\frac{d^2T}{dx^2} = -\frac{\dot{g}}{k}$`, ok: false, fb: R`Isı üretimi olmadığı ($\dot{g}=0$) için sağ taraf sıfırlanır.` }
-          ]
-        },
-        {
-          title: 'Adım 4 · Sınır Koşulları',
-          question: R`Genel çözüm $T(x)=C_1 x + C_2$ için hangi sınır koşulları uygulanır?`,
-          opts: [
-            { label: R`$T(0)=0,\; \frac{dT}{dx}(L)=0$`, ok: false, fb: R`İki yüzeyin de sıcaklığı verilmiştir; yalıtım sınırı yoktur.` },
-            { label: R`$T(0)=T_1,\; T(L)=T_2$`, ok: true, fb: R`Doğru! İki yüzey sıcaklığı $C_1$ ve $C_2$ sabitlerini tekil olarak belirler.` },
-            { label: R`$T(L/2)=T_1,\; T(L)=T_2$`, ok: false, fb: R`Sol yüzey $x=0$ koordinatındadır, $L/2$ değildir.` }
-          ]
-        }
-      ],
-      finalOde: R`$$\frac{d^2T}{dx^2} = 0 \implies T(x) = C_1 x + C_2$$`,
-      finalBc: R`$$T(0) = T_1, \qquad T(L) = T_2$$`,
-      methodTag: '2 kez doğrudan integral'
-    },
-
-    {
-      id: 'boru',
-      title: 'Silindirik Boruda 1B Isı İletimi',
-      badge: 'M2 · Temel',
-      kind: 'core',
-      prompt: R`Uzunluğu $L$, iç yarıçapı $r_1$, dış yarıçapı $r_2$ olan silindirik borunun iç yüzeyi $T_1$, dış yüzeyi $T_2$ sıcaklığındadır. Sürekli rejimde ve ısı üretimi yokken radyal sıcaklık dağılımını modelleyiniz.`,
-      diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
-  <rect width="360" height="150" rx="10" fill="#0f172a"/>
-  <circle cx="150" cy="75" r="56" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-  <circle cx="150" cy="75" r="40" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
-  <circle cx="150" cy="75" r="24" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
-  <line x1="150" y1="75" x2="174" y2="75" stroke="#fda4af" stroke-width="1.5"/>
-  <text x="155" y="70" fill="#fda4af" font-size="10">r₁</text>
-  <line x1="150" y1="75" x2="195" y2="108" stroke="#94a3b8" stroke-width="1.5"/>
-  <text x="198" y="114" fill="#cbd5e1" font-size="10">r₂</text>
-  <text x="232" y="55" fill="#7dd3fc" font-size="11">A(r) = 2πrL</text>
-  <text x="232" y="75" fill="#cbd5e1" font-size="10">T(r₁) = T₁</text>
-  <text x="232" y="92" fill="#cbd5e1" font-size="10">T(r₂) = T₂</text>
-  <text x="232" y="112" fill="#f59e0b" font-size="10">Δr kabuğu</text>
-</svg>`,
-      stages: [
-        {
-          title: 'Adım 1 · Dilim ve Alan',
-          question: R`Radyal ısı geçişinde $r$ yarıçapındaki silindirik kabuğun ısı geçiş alanı nedir?`,
-          opts: [
-            { label: R`$A(r) = 2\pi r L$ (yarıçapla değişir)`, ok: true, fb: R`Doğru! Alan $r$'ye bağlı olduğu için türev alma sırasında dışarı çıkamaz.` },
-            { label: R`$A = \pi r^2$ (daire kesiti)`, ok: false, fb: R`Isı boru ekseni boyunca değil, yan çeperden radyal yönde akar.` },
-            { label: R`$A(r) = 4\pi r^2$`, ok: false, fb: R`Bu küresel kabuk alanıdır; silindirin yan alanı $2\pi rL$'dir.` }
-          ]
-        },
-        {
-          title: 'Adım 2 · Kurucu Yasa',
-          question: R`Fourier yasası silindirik kabuk için nasıl yazılır?`,
-          opts: [
-            { label: R`$\dot{Q}_r = k(2\pi r L)\frac{dT}{dr}$`, ok: false, fb: R`Eksi işareti eksik; ısı sıcaklığın düştüğü yöne akar.` },
-            { label: R`$\dot{Q}_r = -k(2\pi r L)\frac{\partial T}{\partial r}$`, ok: true, fb: R`Harika! Hem alan $2\pi rL$ hem de eksi işareti yerli yerinde.` },
-            { label: R`$\dot{Q}_r = -k L \frac{\partial T}{\partial r}$`, ok: false, fb: R`Çevre çarpanı $2\pi r$ unutulmuş.` }
-          ]
-        },
-        {
-          title: 'Adım 3 · Sürekli & Üretimsiz ODE',
-          question: R`Sürekli rejim ($\partial T/\partial t=0$) ve $\dot{g}=0$ altında boru ODE'si hangisidir?`,
-          opts: [
-            { label: R`$\frac{d^2T}{dr^2} = 0$`, ok: false, fb: R`$r$ değişkeni türev operatörünün içinde kalmalıdır!` },
-            { label: R`$\frac{d}{dr}\left(r^2\frac{dT}{dr}\right) = 0$`, ok: false, fb: R`Bu küresel kabuğun denklemidir.` },
-            { label: R`$\frac{d}{dr}\left(r\frac{dT}{dr}\right) = 0 \iff rT'' + T' = 0$`, ok: true, fb: R`Tam isabet! Buradan $rT'=C_1 \implies T(r)=C_1\ln r + C_2$ çıkar.` }
-          ]
-        },
-        {
-          title: 'Adım 4 · Sınır Koşulları & Birim',
-          question: R`Yarıçaplar $r_1 = 6\text{ cm}$ ve $r_2 = 8\text{ cm}$ verilirse sınır koşulları nasıl yazılır?`,
-          opts: [
-            { label: R`$T(6)=T_1,\; T(8)=T_2$`, ok: false, fb: R`$C_1$ orandan dolayı değişmese de $C_2$ ve $T(r)$ ifadesi SI metre birimiyle tutarsız çıkar!` },
-            { label: R`$T(0{,}06)=T_1,\; T(0{,}08)=T_2$`, ok: true, fb: R`Kesinlikle! Her zaman SI metre birimiyle sınır koşulu kurulur.` },
-            { label: R`$T(0{,}12)=T_1,\; T(0{,}16)=T_2$`, ok: false, fb: R`Çapları değil yarıçapları kullanmalıyız.` }
-          ]
-        }
-      ],
-      finalOde: R`$$\frac{d}{dr}\left(r\frac{dT}{dr}\right) = 0 \implies T(r) = C_1\ln r + C_2$$`,
-      finalBc: R`$$T(r_1) = T_1, \qquad T(r_2) = T_2 \quad (r_1, r_2\text{ metre cinsinden})$$`,
-      methodTag: 'Mertebe düşürme (rT\' = C₁ → ln r)'
-    },
-
-    {
       id: 'sivi',
+      order: 1,
       title: 'Dönen Silindirik Kapta Sıvı Yüzeyi',
-      badge: 'M3 · Temel',
+      badge: 'M1 · 1. Mertebe',
       kind: 'core',
       prompt: R`Çapı $D$, yüksekliği $H$ olan silindirik kapta başlangıçta $h_0$ yüksekliğinde $\rho$ yoğunluklu sıvı vardır. Kap sabit $\omega$ açısal hızıyla dönerken sıvının tam taşmaya başladığı anı modelleyiniz.`,
       diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
@@ -194,8 +67,9 @@
 
     {
       id: 'egik',
+      order: 1,
       title: 'Eğik Düzlemde Sürtünmeli Cisim',
-      badge: 'M4 · Temel',
+      badge: 'M2 · 1. Mertebe',
       kind: 'core',
       prompt: R`Eğim açısı $\theta$ olan düzlemin tabanından $v_0$ ilk hızıyla yukarı fırlatılan $m$ kütleli blok ile yüzey arasındaki sürtünme katsayısı $\mu$'dür ($\tan\theta > \mu$). Çıkış mesafesini $x_{\max}$ ve tabana dönüş hızını $v_{\text{dönüş}}$ modelleyiniz.`,
       diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
@@ -258,8 +132,9 @@
 
     {
       id: 'atalet',
+      order: 1,
       title: 'Alan Atalet Momenti Modelleme',
-      badge: 'M5 · Temel',
+      badge: 'M3 · Sıfırdan Türetim',
       kind: 'core',
       prompt: R`Eğilmeye maruz dikdörtgen kesitli ($b\times h$) bir kirişin ağırlık merkezinden geçen yatay $x$ eksenine göre alan atalet momentini ($I_x$) sıfırdan integral modeli kurarak türetiniz.`,
       diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
@@ -321,130 +196,10 @@
     },
 
     {
-      id: 'var-isi-uretim',
-      title: 'İç Isı Üretimli Düzlem Duvar',
-      badge: 'V1 · Sınav Varyasyonu',
-      kind: 'var',
-      prompt: R`Kalınlığı $L$ ve iletim katsayısı $k$ olan düzlem duvarın içinde elektrik akımından dolayı düzgün $\dot{g} > 0$ hacimsel ısı üretimi vardır. Sürekli rejimde her iki yüzey $T_s$ sıcaklığındadır. Maksimum sıcaklığı modelleyiniz.`,
-      diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
-  <rect width="360" height="150" rx="10" fill="#0f172a"/>
-  <rect x="90" y="20" width="180" height="105" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
-  <path d="M 90 100 Q 180 22 270 100" fill="none" stroke="#f43f5e" stroke-width="2.5"/>
-  <line x1="180" y1="20" x2="180" y2="125" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1.3"/>
-  <circle cx="180" cy="61" r="4" fill="#fbbf24"/>
-  <text x="186" y="57" fill="#fbbf24" font-size="10">T_max (T'=0)</text>
-  <text x="58" y="104" fill="#cbd5e1" font-size="10">T(0)=T_s</text>
-  <text x="275" y="104" fill="#cbd5e1" font-size="10">T(L)=T_s</text>
-  <text x="148" y="140" fill="#7dd3fc" font-size="10">ġ &gt; 0 (Parabol)</text>
-</svg>`,
-      stages: [
-        {
-          title: 'Adım 1 · Genel Denklemden Başla',
-          question: R`1B genel ısı iletim denkleminde sürekli rejim ($\partial T/\partial t = 0$) uygulanınca ne kalır?`,
-          opts: [
-            { label: R`$\frac{d^2T}{dx^2} = 0$`, ok: false, fb: R`Bu kez $\dot{g} > 0$ verildiği için üretim terimi sıfırlanmaz!` },
-            { label: R`$\frac{d^2T}{dx^2} + \frac{\dot{g}}{k} = 0 \implies \frac{d^2T}{dx^2} = -\frac{\dot{g}}{k}$`, ok: true, fb: R`Doğru! İkinci türev negatif sabit olduğu için sıcaklık aşağı bakan paraboldür.` },
-            { label: R`$\frac{d^2T}{dx^2} = +\frac{\dot{g}}{k}$`, ok: false, fb: R`Isı üretimi terimi eşitliğin diğer tarafına eksi ile geçer.` }
-          ]
-        },
-        {
-          title: 'Adım 2 · İki Kez İntegral',
-          question: R`$\frac{d^2T}{dx^2} = -\frac{\dot{g}}{k}$ denkleminin genel çözümü hangisidir?`,
-          opts: [
-            { label: R`$T(x) = -\frac{\dot{g}}{k}x^2 + C_1 x + C_2$`, ok: false, fb: R`$x$ integralinden $\frac{x^2}{2}$ gelir, paydada $2k$ olmalıdır.` },
-            { label: R`$T(x) = C_1\ln x + C_2$`, ok: false, fb: R`Logaritma silindirik koordinatta gelir, düzlem duvarda değil.` },
-            { label: R`$T(x) = -\frac{\dot{g}}{2k}x^2 + C_1 x + C_2$`, ok: true, fb: R`Tam isabet! Türev alındığında $-\frac{\dot{g}}{k}$ verdiğini hemen görebilirsin.` }
-          ]
-        },
-        {
-          title: 'Adım 3 · Simetrik Sınır Koşulları',
-          question: R`$T(0) = T_s$ ve $T(L) = T_s$ yerleştirildiğinde $C_1$ ve $C_2$ ne çıkar?`,
-          opts: [
-            { label: R`$C_2 = T_s,\quad C_1 = \frac{\dot{g}L}{2k}$`, ok: true, fb: R`Harika! Böylece $T(x) = T_s + \frac{\dot{g}}{2k}x(L-x)$ elde edilir.` },
-            { label: R`$C_2 = T_s,\quad C_1 = 0$`, ok: false, fb: R`$C_1 = 0$ olursa $T(L) = T_s - \frac{\dot{g}L^2}{2k} \ne T_s$ çıkar ($x=0$ simetri ekseni ise $C_1=0$ olur).` },
-            { label: R`$C_2 = 0,\quad C_1 = \frac{\dot{g}L}{k}$`, ok: false, fb: R`Başlangıç yüzeyi sıcaklığı $T_s$ sıfır değil.` }
-          ]
-        },
-        {
-          title: 'Adım 4 · Maksimum Sıcaklık',
-          question: R`Eğim $\frac{dT}{dx} = 0$ noktası neresidir ve $T_{\max}$ kaçtır?`,
-          opts: [
-            { label: R`$x = L/2$ noktasında $T_{\max} = T_s + \frac{\dot{g}L^2}{2k}$`, ok: false, fb: R`Payda $2k$ değil, $x=L/2$ yerine konduğunda $8k$ gelir!` },
-            { label: R`$x = L/2$ noktasında $T_{\max} = T_s + \frac{\dot{g}L^2}{8k}$`, ok: true, fb: R`Kesinlikle! $-\frac{\dot{g}}{2k}\frac{L^2}{4} + \frac{\dot{g}L}{2k}\frac{L}{2} = +\frac{\dot{g}L^2}{8k}$.` },
-            { label: R`$x = L$ noktasında $T_{\max} = T_s$`, ok: false, fb: R`Sınırlar en soğuk noktalardır; ısı içeride üretildiği için merkez daha sıcaktır.` }
-          ]
-        }
-      ],
-      finalOde: R`$$\frac{d^2T}{dx^2} = -\frac{\dot{g}}{k} \implies T(x) = -\frac{\dot{g}}{2k}x^2 + C_1 x + C_2$$`,
-      finalBc: R`$$T(0)=T(L)=T_s \implies T_{\max} = T_s + \frac{\dot{g}L^2}{8k}$$`,
-      methodTag: '2 kez doğrudan integral'
-    },
-
-    {
-      id: 'var-kure',
-      title: 'Küresel Kabukta 1B Isı İletimi',
-      badge: 'V2 · Sınav Varyasyonu',
-      kind: 'var',
-      prompt: R`İç yarıçapı $r_1$, dış yarıçapı $r_2$ olan içi boş küresel tankın iç yüzeyi $T_1$, dış yüzeyi $T_2$ sıcaklığındadır. Sürekli ve ısı üretimsiz ($k$ sabit) durumda sıcaklık profilini modelleyiniz.`,
-      diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
-  <rect width="360" height="150" rx="10" fill="#0f172a"/>
-  <circle cx="135" cy="75" r="56" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
-  <circle cx="135" cy="75" r="41" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3"/>
-  <circle cx="135" cy="75" r="24" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
-  <ellipse cx="135" cy="75" rx="56" ry="15" fill="none" stroke="#475569" stroke-dasharray="3 3" stroke-width="1.2"/>
-  <text x="140" y="69" fill="#fda4af" font-size="10">r₁</text>
-  <text x="172" y="114" fill="#cbd5e1" font-size="10">r₂</text>
-  <text x="218" y="55" fill="#7dd3fc" font-size="11">A(r) = 4πr²</text>
-  <text x="218" y="75" fill="#cbd5e1" font-size="10">d/dr (r² T') = 0</text>
-  <text x="218" y="96" fill="#34d399" font-size="10">T(r) = -C₁/r + C₂</text>
-</svg>`,
-      stages: [
-        {
-          title: 'Adım 1 · Küresel Alan',
-          question: R`Küresel kabukta ısı geçiş alanı $A(r)$ yarıçapa nasıl bağlıdır?`,
-          opts: [
-            { label: R`$A(r) = 2\pi r L$`, ok: false, fb: R`Bu silindirik borunun yan alanıdır; kürede uzunluk $L$ yoktur.` },
-            { label: R`$A(r) = 4\pi r^2$`, ok: true, fb: R`Doğru! Kürenin yüzey alanı $r^2$ ile büyür.` },
-            { label: R`$A(r) = \frac{4}{3}\pi r^3$`, ok: false, fb: R`Bu kürenin hacmidir, yüzey alanı değil.` }
-          ]
-        },
-        {
-          title: 'Adım 2 · ODE Kurulumu',
-          question: R`Sürekli ve $\dot{g}=0$ durumda $d\dot{Q}/dr=0$ ve $\dot{Q}=-k(4\pi r^2)T'$ birleşince hangi ODE çıkar?`,
-          opts: [
-            { label: R`$\frac{d}{dr}\left(r^2\frac{dT}{dr}\right) = 0 \iff rT'' + 2T' = 0$`, ok: true, fb: R`Tam isabet! $4\pi k$ sadeleşir ama $r^2$ türev içinde kalır.` },
-            { label: R`$\frac{d}{dr}\left(r\frac{dT}{dr}\right) = 0$`, ok: false, fb: R`Bu silindir denklemidir.` },
-            { label: R`$\frac{d^2T}{dr^2} = 0$`, ok: false, fb: R`Alan sabit olmadığı için $r^2$ türev dışına çıkmaz.` }
-          ]
-        },
-        {
-          title: 'Adım 3 · Genel Çözüm',
-          question: R`$r^2 \frac{dT}{dr} = C_1$ denkleminin bir kez daha integrali ne verir?`,
-          opts: [
-            { label: R`$T(r) = C_1 \ln r + C_2$`, ok: false, fb: R`$\int r^{-1}dr = \ln r$ silindirde çıkar; burada $r^{-2}$ integralleniyor.` },
-            { label: R`$T(r) = C_1 r^{-1} + C_2$`, ok: false, fb: R`$\int r^{-2}dr = -r^{-1}$ olduğu için eksi işaretini unutma!` },
-            { label: R`$T(r) = -\frac{C_1}{r} + C_2$`, ok: true, fb: R`Doğru! Türevi alındığında $+C_1/r^2$ verir.` }
-          ]
-        },
-        {
-          title: 'Adım 4 · Isı Transfer Hızı',
-          question: R`$C_1$ bulunduktan sonra küreden iletilen toplam ısı hızı $\dot{Q}$ nasıl hesaplanır?`,
-          opts: [
-            { label: R`$\dot{Q} = -4\pi k C_1 = 4\pi k\frac{T_1 - T_2}{\frac{1}{r_1}-\frac{1}{r_2}}$`, ok: true, fb: R`Kesinlikle! $\dot{Q}=-k(4\pi r^2)(C_1/r^2)=-4\pi k C_1$ şeklinde $r^2$ sadeleşir.` },
-            { label: R`$\dot{Q} = -2\pi k L C_1$`, ok: false, fb: R`Bu silindir formülüdür.` },
-            { label: R`$\dot{Q} = 4\pi r_2^2 k\frac{T_1-T_2}{r_2-r_1}$`, ok: false, fb: R`Alan dış yarıçapta sabit alınamaz.` }
-          ]
-        }
-      ],
-      finalOde: R`$$\frac{d}{dr}\left(r^2\frac{dT}{dr}\right) = 0 \implies T(r) = -\frac{C_1}{r} + C_2$$`,
-      finalBc: R`$$T(r_1) = T_1, \qquad T(r_2) = T_2$$`,
-      methodTag: 'Mertebe düşürme (r²T\' = C₁ → 1/r)'
-    },
-
-    {
       id: 'var-taban',
+      order: 1,
       title: 'Dönen Kapta Tabanın Açılması',
-      badge: 'V3 · Sınav Varyasyonu',
+      badge: 'V1 · 1. Mertebe',
       kind: 'var',
       prompt: R`Yüksekliği $H = 90\text{ cm}$, yarıçapı $R = 10\text{ cm}$ olan kapta başlangıçta $h_0 = 30\text{ cm}$ sıvı vardır. Açısal hız $\omega$ artırıldığında önce taşma mı olur yoksa taban mı açılır? Kritik hızı modelleyiniz.`,
       diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
@@ -503,8 +258,9 @@
 
     {
       id: 'var-kesit',
+      order: 1,
       title: 'Kutu Profil & Üçgen Kesit Atalet Momenti',
-      badge: 'V4 · Sınav Varyasyonu',
+      badge: 'V2 · Sıfırdan Türetim',
       kind: 'var',
       prompt: R`Taban genişliği $b$, yüksekliği $h$ olan bir üçgen kesitin taban eksenine göre ($I_{\text{taban}}$) ve ağırlık merkezi $x$ eksenine göre ($I_{\bar{x}}$) atalet momentini modelleyiniz; ayrıca eşmerkezli kutu profil kuralını belirleyiniz.`,
       diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
@@ -564,8 +320,9 @@
 
     {
       id: 'kiris',
-      title: 'Kiriş Sehimi (2. Mertebe · Sınav Tipi)',
-      badge: 'M6 · Sınav Tipi',
+      order: 2,
+      title: 'Kiriş Sehimi',
+      badge: 'Ç1 · 2. Mertebe',
       kind: 'core',
       prompt: R`Sınavda verilen $\frac{d^2y}{dx^2}=\frac{M(x)}{EI}$ denklemiyle ankastre konsol kirişin ($x=0$ sabit, $x=L$'de aşağı $P$ yükü) maksimum çökmesi $y_{\max}$'ı kur ve bul.`,
       diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
@@ -627,12 +384,266 @@
       finalOde: R`$$\frac{d^2y}{dx^2}=\frac{-PL+Px}{EI} \implies y(x)=\frac{P}{EI}\!\left(-\frac{Lx^2}{2}+\frac{x^3}{6}\right)+C_1 x+C_2$$`,
       finalBc: R`$$y(0)=0,\quad y'(0)=0 \implies C_1=C_2=0,\quad y_{\max}=y(L)=-\frac{PL^3}{3EI}$$`,
       methodTag: '2 kez integral + Ankastre sınır şartları'
+    },
+
+    {
+      id: 'duvar',
+      order: 2,
+      title: 'Düzlem Duvar',
+      badge: 'Ç2 · 2. Mertebe',
+      kind: 'core',
+      prompt: R`Sınavda verilen 2. mertebe ısı iletim denklemi $\frac{\partial^2 T}{\partial x^2}+\frac{\dot{g}}{k}=\frac{1}{\alpha}\frac{\partial T}{\partial t}$ için sürekli rejim, ısı üretimsiz ($\dot{g}=0$) ve $T(0)=T_1,\; T(L)=T_2$ sınır koşulları veriliyor. $T(x)$ profilini ve $\dot{Q}$'yu adım adım çözünüz.`,
+      diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="150" rx="10" fill="#0f172a"/>
+  <rect x="85" y="22" width="190" height="96" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+  <rect x="165" y="22" width="26" height="96" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="42" y1="70" x2="80" y2="70" stroke="#f43f5e" stroke-width="2.5"/>
+  <polygon points="82,70 73,65 73,75" fill="#f43f5e"/>
+  <text x="26" y="64" fill="#fda4af" font-size="11" font-family="sans-serif">Q̇_x</text>
+  <line x1="278" y1="70" x2="318" y2="70" stroke="#38bdf8" stroke-width="2.5"/>
+  <polygon points="320,70 311,65 311,75" fill="#38bdf8"/>
+  <text x="288" y="64" fill="#7dd3fc" font-size="11" font-family="sans-serif">Q̇_x+Δx</text>
+  <line x1="85" y1="132" x2="275" y2="132" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="80" y="145" fill="#cbd5e1" font-size="11">x=0 (T₁)</text>
+  <text x="255" y="145" fill="#cbd5e1" font-size="11">x=L (T₂)</text>
+  <text x="167" y="16" fill="#38bdf8" font-size="11">Δx</text>
+  <text x="122" y="112" fill="#94a3b8" font-size="10">Sabit Alan A, ġ=0</text>
+</svg>`,
+      stages: [
+        {
+          title: 'Adım 1 · Verilen ODE\'yi Sadeleştir',
+          question: R`Verilen 2. mertebe denklemde sürekli rejim ($\partial/\partial t=0$) ve $\dot{g}=0$ konduğunda ne kalır?`,
+          opts: [
+            { label: R`$\frac{d^2T}{dx^2}=0$`, ok: true, fb: R`Kesinlikle! $\partial T/\partial t=0$ ve $\dot{g}=0$ olunca tek değişkenli $\frac{d^2T}{dx^2}=0$ kalır.` },
+            { label: R`$\frac{d^2T}{dx^2}=-\frac{\dot{g}}{k}$`, ok: false, fb: R`Isı üretimi olmadığı ($\dot{g}=0$) için sağ taraf sıfırlanır.` },
+            { label: R`$\frac{d}{dx}(xT')=0$`, ok: false, fb: R`Burada $x$ türevin içine girmez; $(rT')'=0$ silindirik boruya aittir.` }
+          ]
+        },
+        {
+          title: 'Adım 2 · İki Kez İntegral',
+          question: R`$\frac{d^2T}{dx^2}=0$ denkleminin genel çözümü nedir?`,
+          opts: [
+            { label: R`$T(x)=C_1 x+C_2$`, ok: true, fb: R`Doğru! Birinci integral $T'=C_1$, ikinci integral doğrusal profil $T(x)=C_1 x+C_2$ verir.` },
+            { label: R`$T(x)=C_1\ln x+C_2$`, ok: false, fb: R`Logaritmik profil silindirik boruya aittir, düzlem duvarda çıkmaz.` },
+            { label: R`$T(x)=C_1 x^2+C_2$`, ok: false, fb: R`İki kez integralde $0$'dan $x^2$ değil doğrusal $C_1 x + C_2$ gelir.` }
+          ]
+        },
+        {
+          title: 'Adım 3 · Sınır Şartlarıyla C₁, C₂',
+          question: R`$T(0)=T_1$ ve $T(L)=T_2$ uygulandığında sabitler ne çıkar?`,
+          opts: [
+            { label: R`$C_2=T_1,\quad C_1=\frac{T_2-T_1}{L}$`, ok: true, fb: R`Tam isabet! $T(0)=C_2=T_1$ ve $T(L)=C_1 L+T_1=T_2 \implies C_1=\frac{T_2-T_1}{L}$.` },
+            { label: R`$C_2=T_2,\quad C_1=\frac{T_1-T_2}{L}$`, ok: false, fb: R`Sol yüzey $x=0$ olduğu için $C_2=T_1$ olur; işaret ve sıraya dikkat!` },
+            { label: R`$C_2=0,\quad C_1=\frac{T_2}{L}$`, ok: false, fb: R`$T(0)=T_1$ sıfır değildir; $C_2=T_1$ sabitini atlayamazsın.` }
+          ]
+        },
+        {
+          title: 'Adım 4 · Fourier ile Isı Hızı Q̇',
+          question: R`Verilen $\dot{Q}=-kA\frac{dT}{dx}$ bağıntısına $T'=C_1$ konduğunda sonuç nedir?`,
+          opts: [
+            { label: R`$\dot{Q}=-kA C_1 = kA\frac{T_1-T_2}{L}$`, ok: true, fb: R`Harika! $T'=C_1=\frac{T_2-T_1}{L}$ konduğunda eksi ile çarpılıp $\dot{Q}=kA\frac{T_1-T_2}{L}$ elde edilir.` },
+            { label: R`$\dot{Q}=+kA C_1$`, ok: false, fb: R`Fourier yasasındaki eksi işareti unutulmuş; ısı yüksek sıcaklıktan düşük sıcaklığa akar.` },
+            { label: R`$\dot{Q}=-k C_1$`, ok: false, fb: R`Kesit alanı $A$ ile çarpmayı unuttun (bu sadece $q''$ ısı akısıdır).` }
+          ]
+        }
+      ],
+      finalOde: R`$$\frac{d^2T}{dx^2} = 0 \implies T(x) = C_1 x + C_2$$`,
+      finalBc: R`$$T(0) = T_1, \qquad T(L) = T_2$$`,
+      methodTag: '2 kez doğrudan integral'
+    },
+
+    {
+      id: 'boru',
+      order: 2,
+      title: 'Silindirik Boru',
+      badge: 'Ç3 · 2. Mertebe',
+      kind: 'core',
+      prompt: R`Sınavda verilen 2. mertebe silindirik denklem $\frac{1}{r}\frac{\partial}{\partial r}\!\left(r\frac{\partial T}{\partial r}\right)+\frac{\dot{g}}{k}=\frac{1}{\alpha}\frac{\partial T}{\partial t}$ için sürekli rejim, $\dot{g}=0$ ve $r_1=6\text{ cm}, r_2=8\text{ cm}$ ($T(r_1)=T_1, T(r_2)=T_2$) veriliyor. $T(r)$ ve $\dot{Q}$'yu adım adım çözünüz.`,
+      diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="150" rx="10" fill="#0f172a"/>
+  <circle cx="150" cy="75" r="56" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+  <circle cx="150" cy="75" r="40" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="150" cy="75" r="24" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+  <line x1="150" y1="75" x2="174" y2="75" stroke="#fda4af" stroke-width="1.5"/>
+  <text x="155" y="70" fill="#fda4af" font-size="10">r₁</text>
+  <line x1="150" y1="75" x2="195" y2="108" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="198" y="114" fill="#cbd5e1" font-size="10">r₂</text>
+  <text x="232" y="55" fill="#7dd3fc" font-size="11">A(r) = 2πrL</text>
+  <text x="232" y="75" fill="#cbd5e1" font-size="10">T(r₁) = T₁</text>
+  <text x="232" y="92" fill="#cbd5e1" font-size="10">T(r₂) = T₂</text>
+  <text x="232" y="112" fill="#f59e0b" font-size="10">Δr kabuğu</text>
+</svg>`,
+      stages: [
+        {
+          title: 'Adım 1 · Verilen ODE\'yi Sadeleştir',
+          question: R`Sürekli ($\partial/\partial t=0$) ve $\dot{g}=0$ altında boru ODE'si neye iner?`,
+          opts: [
+            { label: R`$\frac{d}{dr}\!\left(r\frac{dT}{dr}\right)=0$`, ok: true, fb: R`Tam isabet! $\dot{g}=0$ ve $\partial T/\partial t=0$ konup $r$ ile çarpılınca $\frac{d}{dr}(rT')=0$ kalır.` },
+            { label: R`$\frac{d^2T}{dr^2}=0$`, ok: false, fb: R`$r$ değişkeni türev operatörünün içinde kalmalıdır!` },
+            { label: R`$\frac{d}{dr}(r^2 T')=0$`, ok: false, fb: R`$(r^2 T')'=0$ küresel kabuğun denklemidir, silindirin değil.` }
+          ]
+        },
+        {
+          title: 'Adım 2 · Mertebe Düşürme & İntegral',
+          question: R`$r\frac{dT}{dr}=C_1$ ifadesinin integrali hangi genel çözümü verir?`,
+          opts: [
+            { label: R`$T(r)=C_1\ln r+C_2$`, ok: true, fb: R`Doğru! $\frac{dT}{dr}=\frac{C_1}{r}$ integrallenince doğal logaritma $C_1\ln r+C_2$ çıkar.` },
+            { label: R`$T(r)=C_1 r+C_2$`, ok: false, fb: R`Doğrusal profil düzlem duvarda olur; burada $1/r$ integralleniyor.` },
+            { label: R`$T(r)=-\frac{C_1}{r}+C_2$`, ok: false, fb: R`$-C_1/r$ profili $r^2 T'=C_1$ olan küresel kabukta çıkar.` }
+          ]
+        },
+        {
+          title: 'Adım 3 · Sınır Şartı & Birim',
+          question: R`$r_1=6\text{ cm}, r_2=8\text{ cm}$ için doğru sınır şartları ve $C_1$ hangisidir?`,
+          opts: [
+            { label: R`$T(0{,}06)=T_1,\; T(0{,}08)=T_2 \implies C_1=\frac{T_2-T_1}{\ln(r_2/r_1)}$`, ok: true, fb: R`Kesinlikle! SI metre birimiyle sınır şartı kurulur ve $C_1 = \frac{T_2-T_1}{\ln(r_2/r_1)}$ bulunur.` },
+            { label: R`$T(6)=T_1,\; T(8)=T_2$`, ok: false, fb: R`$C_1$ orandan dolayı aynı çıksa da $C_2$ ve $T(r)$ profili SI metre birimiyle tutarsız olur!` },
+            { label: R`$C_1=\frac{T_2-T_1}{\log_{10}(r_2/r_1)}$`, ok: false, fb: R`$\int \frac{dr}{r}$ integralinden 10 tabanlı $\log_{10}$ değil doğal logaritma $\ln$ gelir.` }
+          ]
+        },
+        {
+          title: 'Adım 4 · Isı Kaybı Q̇',
+          question: R`Verilen $\dot{Q}=-k(2\pi r L)\frac{dT}{dr}$ ifadesine $T'=C_1/r$ konduğunda $r$'ye ne olur?`,
+          opts: [
+            { label: R`$r$ sadeleşir: $\dot{Q}=-2\pi k L C_1$ (sabit)`, ok: true, fb: R`Harika! $\dot{Q}=-k(2\pi r L)(C_1/r)=-2\pi k L C_1$ ile yarıçaptan bağımsız sabit ısı hızı elde edilir.` },
+            { label: R`$\dot{Q}=-2\pi k L r C_1$`, ok: false, fb: R`$T'=C_1/r$ içindeki $1/r$ ile alandaki $r$ birbirini sadeleştirir!` },
+            { label: R`$\dot{Q}=-k\frac{T_1-T_2}{r_2-r_1}$`, ok: false, fb: R`Silindirde $(r_2-r_1)$ değil $\ln(r_2/r_1)$ ve $2\pi L$ çarpanı gelir.` }
+          ]
+        }
+      ],
+      finalOde: R`$$\frac{d}{dr}\left(r\frac{dT}{dr}\right) = 0 \implies T(r) = C_1\ln r + C_2$$`,
+      finalBc: R`$$T(r_1) = T_1, \qquad T(r_2) = T_2 \quad (r_1, r_2\text{ metre cinsinden})$$`,
+      methodTag: 'Mertebe düşürme (rT\' = C₁ → ln r)'
+    },
+
+    {
+      id: 'var-isi-uretim',
+      order: 2,
+      title: 'Isı Üretimli Duvar',
+      badge: 'Ç4 · 2. Mertebe',
+      kind: 'var',
+      prompt: R`Sınavda verilen 2. mertebe ısı iletim denklemi $\frac{\partial^2 T}{\partial x^2}+\frac{\dot{g}}{k}=\frac{1}{\alpha}\frac{\partial T}{\partial t}$ için düzlem duvar içinde düzgün $\dot{g} > 0$ hacimsel ısı üretimi vardır. Sürekli rejimde her iki yüzey $T(0)=T(L)=T_s$ veriliyor; $T(x)$ profilini ve maksimum sıcaklığı adım adım çözünüz.`,
+      diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="150" rx="10" fill="#0f172a"/>
+  <rect x="90" y="20" width="180" height="105" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+  <path d="M 90 100 Q 180 22 270 100" fill="none" stroke="#f43f5e" stroke-width="2.5"/>
+  <line x1="180" y1="20" x2="180" y2="125" stroke="#f59e0b" stroke-dasharray="4 3" stroke-width="1.3"/>
+  <circle cx="180" cy="61" r="4" fill="#fbbf24"/>
+  <text x="186" y="57" fill="#fbbf24" font-size="10">T_max (T'=0)</text>
+  <text x="58" y="104" fill="#cbd5e1" font-size="10">T(0)=T_s</text>
+  <text x="275" y="104" fill="#cbd5e1" font-size="10">T(L)=T_s</text>
+  <text x="148" y="140" fill="#7dd3fc" font-size="10">ġ &gt; 0 (Parabol)</text>
+</svg>`,
+      stages: [
+        {
+          title: 'Adım 1 · Genel Denklemden Başla',
+          question: R`1B genel ısı iletim denkleminde sürekli rejim ($\partial T/\partial t = 0$) uygulanınca ne kalır?`,
+          opts: [
+            { label: R`$\frac{d^2T}{dx^2} = 0$`, ok: false, fb: R`Bu kez $\dot{g} > 0$ verildiği için üretim terimi sıfırlanmaz!` },
+            { label: R`$\frac{d^2T}{dx^2} + \frac{\dot{g}}{k} = 0 \implies \frac{d^2T}{dx^2} = -\frac{\dot{g}}{k}$`, ok: true, fb: R`Doğru! İkinci türev negatif sabit olduğu için sıcaklık aşağı bakan paraboldür.` },
+            { label: R`$\frac{d^2T}{dx^2} = +\frac{\dot{g}}{k}$`, ok: false, fb: R`Isı üretimi terimi eşitliğin diğer tarafına eksi ile geçer.` }
+          ]
+        },
+        {
+          title: 'Adım 2 · İki Kez İntegral',
+          question: R`$\frac{d^2T}{dx^2} = -\frac{\dot{g}}{k}$ denkleminin genel çözümü hangisidir?`,
+          opts: [
+            { label: R`$T(x) = -\frac{\dot{g}}{k}x^2 + C_1 x + C_2$`, ok: false, fb: R`$x$ integralinden $\frac{x^2}{2}$ gelir, paydada $2k$ olmalıdır.` },
+            { label: R`$T(x) = C_1\ln x + C_2$`, ok: false, fb: R`Logaritma silindirik koordinatta gelir, düzlem duvarda değil.` },
+            { label: R`$T(x) = -\frac{\dot{g}}{2k}x^2 + C_1 x + C_2$`, ok: true, fb: R`Tam isabet! Türev alındığında $-\frac{\dot{g}}{k}$ verdiğini hemen görebilirsin.` }
+          ]
+        },
+        {
+          title: 'Adım 3 · Simetrik Sınır Koşulları',
+          question: R`$T(0) = T_s$ ve $T(L) = T_s$ yerleştirildiğinde $C_1$ ve $C_2$ ne çıkar?`,
+          opts: [
+            { label: R`$C_2 = T_s,\quad C_1 = \frac{\dot{g}L}{2k}$`, ok: true, fb: R`Harika! Böylece $T(x) = T_s + \frac{\dot{g}}{2k}x(L-x)$ elde edilir.` },
+            { label: R`$C_2 = T_s,\quad C_1 = 0$`, ok: false, fb: R`$C_1 = 0$ olursa $T(L) = T_s - \frac{\dot{g}L^2}{2k} \ne T_s$ çıkar ($x=0$ simetri ekseni ise $C_1=0$ olur).` },
+            { label: R`$C_2 = 0,\quad C_1 = \frac{\dot{g}L}{k}$`, ok: false, fb: R`Başlangıç yüzeyi sıcaklığı $T_s$ sıfır değil.` }
+          ]
+        },
+        {
+          title: 'Adım 4 · Maksimum Sıcaklık',
+          question: R`Eğim $\frac{dT}{dx} = 0$ noktası neresidir ve $T_{\max}$ kaçtır?`,
+          opts: [
+            { label: R`$x = L/2$ noktasında $T_{\max} = T_s + \frac{\dot{g}L^2}{2k}$`, ok: false, fb: R`Payda $2k$ değil, $x=L/2$ yerine konduğunda $8k$ gelir!` },
+            { label: R`$x = L/2$ noktasında $T_{\max} = T_s + \frac{\dot{g}L^2}{8k}$`, ok: true, fb: R`Kesinlikle! $-\frac{\dot{g}}{2k}\frac{L^2}{4} + \frac{\dot{g}L}{2k}\frac{L}{2} = +\frac{\dot{g}L^2}{8k}$.` },
+            { label: R`$x = L$ noktasında $T_{\max} = T_s$`, ok: false, fb: R`Sınırlar en soğuk noktalardır; ısı içeride üretildiği için merkez daha sıcaktır.` }
+          ]
+        }
+      ],
+      finalOde: R`$$\frac{d^2T}{dx^2} = -\frac{\dot{g}}{k} \implies T(x) = -\frac{\dot{g}}{2k}x^2 + C_1 x + C_2$$`,
+      finalBc: R`$$T(0)=T(L)=T_s \implies T_{\max} = T_s + \frac{\dot{g}L^2}{8k}$$`,
+      methodTag: '2 kez doğrudan integral'
+    },
+
+    {
+      id: 'var-kure',
+      order: 2,
+      title: 'Küresel Kabuk',
+      badge: 'Ç5 · 2. Mertebe',
+      kind: 'var',
+      prompt: R`Sınavda verilen 2. mertebe küresel denklem $\frac{d}{dr}\!\left(r^2\frac{dT}{dr}\right)=0$ ve $T(r_1)=T_1,\; T(r_2)=T_2$ sınır koşullarıyla $T(r)$ profilini ve $\dot{Q}$'yu adım adım çözünüz.`,
+      diagramSvg: `<svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="150" rx="10" fill="#0f172a"/>
+  <circle cx="135" cy="75" r="56" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+  <circle cx="135" cy="75" r="41" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <circle cx="135" cy="75" r="24" fill="#0f172a" stroke="#f43f5e" stroke-width="2"/>
+  <ellipse cx="135" cy="75" rx="56" ry="15" fill="none" stroke="#475569" stroke-dasharray="3 3" stroke-width="1.2"/>
+  <text x="140" y="69" fill="#fda4af" font-size="10">r₁</text>
+  <text x="172" y="114" fill="#cbd5e1" font-size="10">r₂</text>
+  <text x="218" y="55" fill="#7dd3fc" font-size="11">A(r) = 4πr²</text>
+  <text x="218" y="75" fill="#cbd5e1" font-size="10">d/dr (r² T') = 0</text>
+  <text x="218" y="96" fill="#34d399" font-size="10">T(r) = -C₁/r + C₂</text>
+</svg>`,
+      stages: [
+        {
+          title: 'Adım 1 · 1. İntegral (Mertebe Düşür)',
+          question: R`Verilen $\frac{d}{dr}\!\left(r^2\frac{dT}{dr}\right)=0$ bir kez integrallenince ne elde edilir?`,
+          opts: [
+            { label: R`$r^2\frac{dT}{dr}=C_1 \implies \frac{dT}{dr}=\frac{C_1}{r^2}$`, ok: true, fb: R`Tam isabet! Dıştaki $d/dr$ kalkınca içerisi sabit $C_1$'e eşitlenir.` },
+            { label: R`$r\frac{dT}{dr}=C_1$`, ok: false, fb: R`Bu silindirik boru denkleminden gelir; kürede $r^2$ korunur.` },
+            { label: R`$\frac{dT}{dr}=C_1$`, ok: false, fb: R`$r^2$ çarpanı türevin içinde olduğu için kaybolmaz.` }
+          ]
+        },
+        {
+          title: 'Adım 2 · 2. İntegral & İşaret',
+          question: R`$\frac{dT}{dr}=C_1 r^{-2}$ integrallenince genel çözüm nedir?`,
+          opts: [
+            { label: R`$T(r)=-\frac{C_1}{r}+C_2$`, ok: true, fb: R`Doğru! $\int r^{-2}\,dr = -r^{-1}$ olduğu için eksi işareti gelir.` },
+            { label: R`$T(r)=+\frac{C_1}{r}+C_2$`, ok: false, fb: R`İşareti unutma: $+\frac{C_1}{r}$'nin türevi $-C_1/r^2$ verir!` },
+            { label: R`$T(r)=C_1\ln r+C_2$`, ok: false, fb: R`$\ln r$ yalnızca $r^{-1}$ integralinden (silindirden) gelir.` }
+          ]
+        },
+        {
+          title: 'Adım 3 · Sınır Şartlarıyla C₁',
+          question: R`$T(r_1)=T_1$ ve $T(r_2)=T_2$ (metre cinsinden) uygulanınca $C_1$ nasıl bulunur?`,
+          opts: [
+            { label: R`$C_1=\frac{T_1-T_2}{\frac{1}{r_2}-\frac{1}{r_1}}$`, ok: true, fb: R`Harika! $T_1 - T_2 = C_1\!\left(\frac{1}{r_2}-\frac{1}{r_1}\right)$ yazıp $C_1$ çekilir.` },
+            { label: R`$C_1=\frac{T_2-T_1}{r_2-r_1}$`, ok: false, fb: R`Bu düzlem duvar eğimidir; kürede $1/r$ farkı gelir.` },
+            { label: R`$C_1=\frac{T_2-T_1}{\ln(r_2/r_1)}$`, ok: false, fb: R`Bu silindirik borudaki $C_1$ ifadesidir.` }
+          ]
+        },
+        {
+          title: 'Adım 4 · Isı Hızı Q̇',
+          question: R`Verilen $\dot{Q}=-k(4\pi r^2)\frac{dT}{dr}$ içine $T'=C_1/r^2$ konduğunda sonuç nedir?`,
+          opts: [
+            { label: R`$r^2$ sadeleşir: $\dot{Q}=-4\pi k C_1 = 4\pi k\frac{T_1-T_2}{\frac{1}{r_1}-\frac{1}{r_2}}$`, ok: true, fb: R`Kesinlikle! $\dot{Q}=-k(4\pi r^2)(C_1/r^2)=-4\pi k C_1$ ile $r^2$ tamamen sadeleşir.` },
+            { label: R`$\dot{Q}=-2\pi k L C_1$`, ok: false, fb: R`Bu silindir formülüdür; kürede $4\pi$ vardır ve uzunluk $L$ yoktur.` },
+            { label: R`$\dot{Q}=-4\pi r_2^2 k C_1$`, ok: false, fb: R`$T'=C_1/r^2$ içindeki $r^2$ alandaki $r^2$'yi götürdüğü için $r_2^2$ kalmaz.` }
+          ]
+        }
+      ],
+      finalOde: R`$$\frac{d}{dr}\left(r^2\frac{dT}{dr}\right) = 0 \implies T(r) = -\frac{C_1}{r} + C_2$$`,
+      finalBc: R`$$T(r_1) = T_1, \qquad T(r_2) = T_2$$`,
+      methodTag: 'Mertebe düşürme (r²T\' = C₁ → 1/r)'
     }
   ];
 
   const rapidDrills = [
     {
       id: 'rd1',
+      order: 1,
       tag: 'Eğik Düzlem · Tuzak',
       scenario: R`Eğim açısı $\theta = 25^\circ$ olan yüzeye $\mu = 0{,}55$ sürtünme katsayısıyla bir blok $v_0 = 10\text{ m/s}$ hızla yukarı fırlatılıyor.`,
       question: R`Blok en tepeye çıkıp durduktan sonraki iniş fazı nasıl modellenir?`,
@@ -644,6 +655,7 @@
     },
     {
       id: 'rd2',
+      order: 1,
       tag: 'Dönen Kap · Yoğunluk Tuzağı',
       scenario: R`İki özdeş silindirik kap ($D=24\text{ cm}, H=50\text{ cm}, h_0=35\text{ cm}$) ayrı ayrı su ($\rho=1000$) ve yağ ($\rho=800\text{ kg/m}^3$) ile doldurulup aynı $\omega$ ile döndürülüyor.`,
       question: R`Hangi kap daha düşük açısal hızda taşar?`,
@@ -655,20 +667,22 @@
     },
     {
       id: 'rd3',
+      order: 2,
       tag: 'Isı İletimi · Geometri Farkı',
-      scenario: R`Sürekli rejimde ve ısı üretimsiz bir elemanda sıcaklık profilinin $T(r) = -\frac{C_1}{r} + C_2$ olduğu gözlemleniyor.`,
-      question: R`Bu sistemin geometrisi ve diferansiyel denklemi hangisidir?`,
+      scenario: R`Sınavda verilen 2. mertebe sürekli, ısı üretimsiz bir ısı iletim ODE'sinin genel çözümü $T(r) = -\frac{C_1}{r} + C_2$ olarak bulunuyor.`,
+      question: R`Bu çözüm hangi geometriye ve verilen 2. mertebe denkleme aittir?`,
       opts: [
         { text: R`Silindirik boru: $\frac{d}{dr}(rT') = 0$`, ok: false, fb: R`Silindirik boruda profil $C_1\ln r + C_2$ çıkar.` },
-        { text: R`Küresel kabuk: $\frac{d}{dr}(r^2 T') = 0$`, ok: true, fb: R`Doğru! $A(r)=4\pi r^2$ alanından $1/r$ profili doğar.` },
+        { text: R`Küresel kabuk: $\frac{d}{dr}(r^2 T') = 0$`, ok: true, fb: R`Doğru! $r^2 T'=C_1$ integralinden $-\frac{C_1}{r}+C_2$ profili çıkar.` },
         { text: R`İç ısı üretimli düzlem duvar: $T'' = -\dot{g}/k$`, ok: false, fb: R`Isı üretimli duvar parabolik $x^2$ profili verir.` }
       ]
     },
     {
       id: 'rd4',
+      order: 2,
       tag: 'Düzlem Duvar · Yalıtım Sınırı',
-      scenario: R`Kalınlığı $L$ olan düzlem duvar içinde düzgün $\dot{g} > 0$ ısı üretiliyor. Sol yüzey $x=0$ mükemmel yalıtılmış, sağ yüzey $x=L$ ise $T_s$ sıcaklığındadır.`,
-      question: R`Doğru ODE ve sınır koşulları çifti hangisidir?`,
+      scenario: R`Sınavda verilen 2. mertebe ısı iletim denklemi için kalınlığı $L$ olan düzlem duvarda düzgün $\dot{g} > 0$ ısı üretimi vardır. Sol yüzey $x=0$ mükemmel yalıtılmış, sağ yüzey $x=L$ ise $T_s$ sıcaklığındadır.`,
+      question: R`Sadeleştirilmiş ODE ve doğru sınır koşulları çifti hangisidir?`,
       opts: [
         { text: R`$\frac{d^2T}{dx^2} = -\frac{\dot{g}}{k}$, $\quad T'(0)=0,\; T(L)=T_s$`, ok: true, fb: R`Mükemmel! Yalıtım demek ısı akısı sıfır yani $T'(0)=0$ demektir.` },
         { text: R`$\frac{d^2T}{dx^2} = 0$, $\quad T(0)=0,\; T(L)=T_s$`, ok: false, fb: R`Yalıtım $T=0$ değildir ve $\dot{g}>0$ unutulmuş.` },
@@ -677,6 +691,7 @@
     },
     {
       id: 'rd5',
+      order: 1,
       tag: 'Atalet Momenti · Şerit Yönü',
       scenario: R`Genişliği $b$, yüksekliği $h$ olan bir dikdörtgenin dikey ağırlık merkezi eksenine ($y$ ekseni) göre $I_y$ atalet momenti isteniyor.`,
       question: R`İntegral kurulumu nasıl olmalıdır?`,
@@ -688,6 +703,7 @@
     },
     {
       id: 'rd6',
+      order: 1,
       tag: 'Dönen Kap · Ön Analiz',
       scenario: R`Yüksekliği $H = 70\text{ cm}$ olan silindirik kapta $h_0 = 25\text{ cm}$ su vardır. Açısal hız sıfırdan itibaren yavaşça artırılıyor.`,
       question: R`Hız artarken kapta ilk önce hangi sınır olayı yaşanır?`,
@@ -699,8 +715,9 @@
     },
     {
       id: 'rd7',
+      order: 2,
       tag: 'Silindirik Boru · Birim Tuzağı',
-      scenario: R`Bir öğrenci $r_1=5\text{ cm}$, $r_2=10\text{ cm}$, $T_1=120^\circ\text{C}$, $T_2=40^\circ\text{C}$ boru probleminde $T(r)=C_1\ln r+C_2$ denklemine sınırları doğrudan $r=5$ ve $r=10$ olarak yazıyor.`,
+      scenario: R`Verilen 2. mertebe boru denkleminin çözümünden elde edilen $T(r)=C_1\ln r+C_2$ profilinde bir öğrenci $r_1=5\text{ cm}$, $r_2=10\text{ cm}$, $T_1=120^\circ\text{C}$, $T_2=40^\circ\text{C}$ sınırlarını doğrudan $r=5$ ve $r=10$ olarak yazıyor.`,
       question: R`Bu hatanın $C_1$ ve $C_2$ üzerindeki etkisi nedir?`,
       opts: [
         { text: R`$C_1$ doğru kalır (çünkü $\ln(10/5)=\ln(0{,}10/0{,}05)$), fakat $C_2$ yanlış çıkar`, ok: true, fb: R`Kesinlikle! Oranda birim sadeleşir ama $C_2$ ve sonraki $T(r)$ yerine koymalar metre olmadan hatalı olur.` },
@@ -710,6 +727,7 @@
     },
     {
       id: 'rd8',
+      order: 1,
       tag: 'Eğik Düzlem · Zincir Kuralı',
       scenario: R`Sabit eğimli sürtünmeli düzlemde yukarı atılan cismin hızı yalnızca konuma bağlı olarak isteniyor ($v(x)$); süre sorulmuyor.`,
       question: R`Newton'un $m a = \sum F$ denkleminde sol taraf nasıl yazılmalıdır?`,
@@ -721,6 +739,7 @@
     },
     {
       id: 'rd9',
+      order: 1,
       tag: 'Dönen Kap · Hız Dönüşümü',
       scenario: R`Sıvı dolu silindirik kap $n = 240\text{ dev/dk}$ ile dönmektedir.`,
       question: R`Paraboloid formülüne koyulacak açısal hız $\omega$ ifadesi hangisidir?`,
@@ -732,6 +751,7 @@
     },
     {
       id: 'rd10',
+      order: 1,
       tag: 'Kutu Profil · Süperpozisyon',
       scenario: R`Dış ölçüleri $B=12\text{ cm},\; H=20\text{ cm}$, duvar kalınlığı her kenarda $t=2\text{ cm}$ olan içi boş kutu profilin $I_x$ değeri isteniyor.`,
       question: R`İç boşluk ölçüleri ve doğru $I_x$ ifadesi nedir?`,
@@ -743,6 +763,7 @@
     },
     {
       id: 'rd11',
+      order: 2,
       tag: 'Isı İletimi · Çift Türev Yorumu',
       scenario: R`Sürekli rejimde 1B düzlem duvarda sıcaklık dağılımı $T(x) = -200x^2 + 60x + 25$ olarak veriliyor ($k = 12\text{ W/(m}\cdot^\circ\text{C)}$).`,
       question: R`Bu duvar hakkında hangi yorum kesinlikle doğrudur?`,
@@ -754,6 +775,7 @@
     },
     {
       id: 'rd12',
+      order: 1,
       tag: 'Dönen Kap · Basınç vs Yüzey',
       scenario: R`Dönen kapta $\omega$ iki katına ($2\omega$) çıkarılıyor (taşma olmadığını varsay).`,
       question: R`Merkez ile kenar arasındaki yükseklik farkı $\Delta z_{\max} = z_s(R) - z_s(0)$ nasıl değişir?`,
@@ -765,6 +787,7 @@
     },
     {
       id: 'rd13',
+      order: 1,
       tag: 'Dönen Kap · 10 Puanlık Hoca Tuzağı',
       scenario: R`Dönen kap denkleminden $z = \frac{\omega^2 r^2}{2g} + C_1$ elde edilmiştir. İki sınır şartı öneriliyor: (I) $r=R \Rightarrow z=h_0$ ve (II) $r=0 \Rightarrow z=h_c$.`,
       question: R`Bu iki sınır şartından hangisi doğrudur?`,
@@ -776,6 +799,7 @@
     },
     {
       id: 'rd14',
+      order: 1,
       tag: 'Dönen Kap · θ Türevi',
       scenario: R`Silindirik bir kap $0$'dan $250\text{ dev/dk}$'ya ivmelenerek hızlanmaktadır.`,
       question: R`Bu hızlanma süreci boyunca tam diferansiyeldeki $\frac{\partial P}{\partial \theta}$ terimi hakkında ne söylenir?`,
@@ -787,6 +811,7 @@
     },
     {
       id: 'rd15',
+      order: 1,
       tag: 'Dönen Kap · Serbest Yüzey',
       scenario: R`Derste bir öğrenci soruyor: "Sıvının içinde $\rho g h$ basıncı yok mu, neden $dP=0$ aldık?"`,
       question: R`Doğru fiziksel açıklama hangisidir?`,
@@ -798,6 +823,7 @@
     },
     {
       id: 'rd16',
+      order: 1,
       tag: 'Atalet Momenti · Hoca Vurgusu',
       scenario: R`Sınavda hazır formül verilmeden dikdörtgen kesitin $I_x = \int y^2\,dA$ türetimi isteniyor.`,
       question: R`Derste hocanın vurguladığı, öğrencilerin en sık yaptığı iki hata nedir?`,
@@ -809,6 +835,7 @@
     },
     {
       id: 'rd17',
+      order: 2,
       tag: 'Kiriş · Sınır Şartı Tuzağı',
       scenario: R`Ankastre kiriş sehim probleminde $y(x) = \frac{P}{EI}\left(-\frac{Lx^2}{2}+\frac{x^3}{6}\right) + C_1 x + C_2$ elde ediliyor. Bir öğrenci sınır şartı olarak "$P = 0$ iken $y = 0$" öneriyor.`,
       question: R`Osman Hoca bu öneriye derste ne dedi?`,
@@ -820,6 +847,7 @@
     },
     {
       id: 'rd18',
+      order: 2,
       tag: 'Kiriş · Moment vs Çökme',
       scenario: R`Ankastre konsol kirişte $M(x) = -P(L-x)$ olduğu için serbest uçta $M(L) = 0$ çıkar.`,
       question: R`$x=L$ noktasında moment sıfır olmasına rağmen çökme $|y|$ neden tam bu noktada maksimumdur?`,
@@ -831,17 +859,19 @@
     },
     {
       id: 'rd19',
-      tag: 'Kiriş · Küçük Sehim',
-      scenario: R`Eğrilik geometrisinden $\frac{1}{R} = \frac{d^2y/dx^2}{[1+(dy/dx)^2]^{3/2}}$ elde edildi.`,
-      question: R`Bu doğrusal olmayan ifade mühendislik uygulamalarında nasıl $\frac{d^2y}{dx^2} = \frac{M}{EI}$ haline gelir?`,
+      order: 2,
+      tag: 'Kiriş · İntegral vs Türev Tuzağı',
+      scenario: R`Sınavda 2. mertebe kiriş denklemi $\frac{d^2y}{dx^2}=\frac{P}{EI}(-L+x)$ hazır veriliyor ve maksimum çökme $y_{\max}$ soruluyor.`,
+      question: R`$y(x)$ fonksiyonuna ulaşmak için hangi matematiksel adım uygulanır ve kaç sınır şartı gerekir?`,
       opts: [
-        { text: R`Rijit mühendislik malzemelerinde eğim çok küçük olduğundan $(dy/dx)^2 \approx 0$ ihmal edilir ve payda $1$ olur`, ok: true, fb: R`Doğru! Küçük sehim yaklaşımı paydadaki $(y')^2$ terimini sıfırlayıp denklemi doğrusal yapar.` },
-        { text: R`Paydadaki $1$ ihmal edilip $(y')^3$ alınır`, ok: false, fb: R`$y' \ll 1$ olduğu için ihmal edilen terim $1$ değil $(y')^2$'dir.` },
-        { text: R`Kiriş boyu $L \to \infty$ kabul edilir`, ok: false, fb: R`Yaklaşım boyla değil eğimin küçüklüğüyle ($|y'| \ll 1$) ilgilidir.` }
+        { text: R`İki kez İNTEGRAL alınır ($C_1, C_2$ gelir) ve $x$ cinsinden 2 sınır şartı uygulanır`, ok: true, fb: R`Doğru! Hoca derste uyardı: $y''$'den $y$'ye giderken türev alan elenir; iki kez integral + 2 sınır şartı şarttır.` },
+        { text: R`Bir kez türev alınıp sıfıra eşitlenir, sınır şartı gerekmez`, ok: false, fb: R`$y''$'nin türevini alırsan $y'''$'e gidersin, $y$'ye inemezsin!` },
+        { text: R`Tek integral alınır ve $C_1$ sabitini bulmak için $P=0$ konur`, ok: false, fb: R`Tek integral sadece eğimi ($y'$) verir ve $P=0$ bir sınır şartı değildir!` }
       ]
     },
     {
       id: 'rd20',
+      order: 2,
       tag: 'Sınav Formatı · 2. Mertebe',
       scenario: R`Final sınavında 2. mertebe bir mühendislik problemi ($\frac{d^2y}{dx^2}=\frac{M}{EI}$ gibi) soruldu ve soruda $E$ ile $I$ için sayısal değer verilmedi.`,
       question: R`Hocanın 14 Aralık dersindeki açıklamasına göre sınavda doğru strateji nedir?`,
@@ -858,387 +888,10 @@
 
   const generators = [
     {
-      id: 'gen-duvar',
-      title: 'Düzlem Duvar (Klasik & Isı Üretimli)',
-      badge: 'M1 / V1 · Sayısal',
-      make() {
-        const hasGen = Math.random() < 0.5;
-        if (!hasGen) {
-          const L = pick([0.15, 0.20, 0.25, 0.30, 0.40]);
-          const k = pick([0.8, 1.2, 1.5, 2.0, 2.4]);
-          const A = pick([8, 10, 12, 15, 20]);
-          const T2 = pick([15, 20, 25, 30]);
-          const T1 = T2 + pick([60, 80, 90, 100]);
-          const Tmid = (T1 + T2) / 2;
-          const Q_W = k * A * (T1 - T2) / L;
-          const Q_kW = Q_W / 1000;
-          const qFlux_kW = k * (T1 - T2) / L / 1000;
-          const C1 = -(T1 - T2) / L;
-
-          return {
-            prompt: R`Kalınlığı $L = ${fmt(L)}$ m, yüzey alanı $A = ${A}\text{ m}^2$ ve sabit ısı iletim katsayısı $k = ${fmt(k, 1)}\text{ W/(m}\cdot^\circ\text{C)}$ olan düzlem duvarda ısı üretimi yoktur ($\dot{g}=0$). Sürekli rejimde $T(0) = ${T1}^\circ\text{C}$ ve $T(${fmt(L)}) = ${T2}^\circ\text{C}$ veriliyor. Duvar orta noktası sıcaklığını ($T(L/2)$) ve toplam ısı geçiş hızını ($\dot{Q}$) bulunuz.`,
-            fields: [
-              {
-                key: 'Tmid',
-                label: 'Orta nokta sıcaklığı T(L/2)',
-                unit: '°C',
-                ans: Number(Tmid.toFixed(2)),
-                tol: 0.5,
-                traps: [
-                  { check: v => Math.abs(v - (T1 - T2) / 2) < 1.0, msg: 'Yalnız sıcaklık farkının yarısını aldın; doğrusal profilde $T(L/2) = (T_1+T_2)/2$ olur.' }
-                ]
-              },
-              {
-                key: 'Q',
-                label: 'Isı transfer hızı Q̇',
-                unit: 'kW',
-                ans: Number(Q_kW.toFixed(3)),
-                tol: 0.08,
-                traps: [
-                  { check: v => Math.abs(v - Q_W) < 20, msg: 'Sonucu Watt (W) olarak yazdın; 1000’e bölerek kW cinsine çevir!' },
-                  { check: v => Math.abs(v - qFlux_kW) < 0.05, msg: 'Yüzey alanı $A$ ile çarpmayı unuttun (sen ısı akısı $q\'\'$ hesapladın).' }
-                ]
-              }
-            ],
-            solutionSteps: [
-              R`Sürekli ve $\dot{g}=0$ olduğu için $\frac{d^2T}{dx^2}=0 \implies T(x)=C_1 x + C_2$.`,
-              R`Sınır koşullarından $C_2 = ${T1}$ ve $C_1 = \frac{${T2}-${T1}}{${fmt(L)}} = ${fmt(C1, 1)}\ ^\circ\text{C/m}$.`,
-              R`Orta nokta: $T(${fmt(L / 2, 3)}) = ${fmt(C1, 1)}(${fmt(L / 2, 3)}) + ${T1} = ${fmt(Tmid, 1)}^\circ\text{C}$.`,
-              R`Fourier: $\dot{Q} = -kA C_1 = -(${fmt(k, 1)})(${A})(${fmt(C1, 1)}) = ${fmt(Q_W, 0)}\text{ W} = ${fmt(Q_kW, 2)}\text{ kW}$.`
-            ],
-            summaryMath: R`$$T(x) = ${fmt(C1, 1)}x + ${T1}, \qquad T(L/2) = ${fmt(Tmid, 1)}^\circ\text{C}, \qquad \dot{Q} = ${fmt(Q_kW, 2)}\text{ kW}$$`
-          };
-        }
-
-        const L = pick([0.08, 0.10, 0.12, 0.16]);
-        const k = pick([10, 15, 20, 25]);
-        const gMW = pick([0.8, 1.0, 1.2, 1.5, 2.0]);
-        const gdot = gMW * 1e6;
-        const Ts = pick([30, 40, 50, 60]);
-        const Tmax = Ts + (gdot * L * L) / (8 * k);
-        const qsurf_kW = (gdot * L / 2) / 1000;
-        const coef = gdot / (2 * k);
-        const C1 = (gdot * L) / (2 * k);
-
-        return {
-          prompt: R`Kalınlığı $L = ${fmt(L)}$ m ve iletim katsayısı $k = ${k}\text{ W/(m}\cdot^\circ\text{C)}$ olan düzlem duvarda $\dot{g} = ${fmt(gMW, 1)}\text{ MW/m}^3$ düzgün hacimsel ısı üretimi vardır. Sürekli rejimde iki yüzey de $T(0)=T(L)=${Ts}^\circ\text{C}$ tutulmaktadır. Merkezdeki maksimum sıcaklığı ($T_{\max}$) ve bir yüzeyden çıkan ısı akısını ($q''$) bulunuz.`,
-          fields: [
-            {
-              key: 'Tmax',
-              label: 'Maksimum sıcaklık T_max',
-              unit: '°C',
-              ans: Number(Tmax.toFixed(2)),
-              tol: 0.6,
-              traps: [
-                { check: v => Math.abs(v - (Ts + (gdot * L * L) / (2 * k))) < 3, msg: 'Paydada $8k$ yerine $2k$ kullandın! $x=L/2$ konduğunda $T_{\\max} = T_s + \\frac{\\dot{g}L^2}{8k}$ olur.' },
-                { check: v => Math.abs(v - (Ts + (gdot * L * L) / (4 * k))) < 3, msg: 'Paydada $8k$ yerine $4k$ yazdın; $x=L/2$ karesinden $4$ ve integralden $2$ gelip $8k$ yapar.' },
-                { check: v => Math.abs(v - (gdot * L * L) / (8 * k)) < 1.5, msg: 'Yüzey sıcaklığı $T_s$ değerini eklemeyi unuttun!' },
-                { check: v => Math.abs(v - (Ts + (gMW * L * L) / (8 * k))) < 0.5, msg: '$\\dot{g}$ birimini $\\text{MW/m}^3$’ten $\\text{W/m}^3$’e ($\\times 10^6$) çevirmedin!' }
-              ]
-            },
-            {
-              key: 'qsurf',
-              label: 'Tek yüzey ısı akısı q\'\'',
-              unit: 'kW/m²',
-              ans: Number(qsurf_kW.toFixed(2)),
-              tol: 0.5,
-              traps: [
-                { check: v => Math.abs(v - (gdot * L) / 1000) < 2, msg: 'Üretilen ısının yarısı sola, yarısı sağa gider; tek yüzey için $L/2$ alınmalıdır.' },
-                { check: v => Math.abs(v - gdot * (L / 2)) < 500, msg: 'Sonucu $\\text{W/m}^2$ bıraktın; $1000$’e bölüp $\\text{kW/m}^2$ yaz.' }
-              ]
-            }
-          ],
-          solutionSteps: [
-            R`Birim dönüşümü: $\dot{g} = ${fmt(gMW, 1)} \times 10^6\text{ W/m}^3$. ODE: $\frac{d^2T}{dx^2} = -\frac{\dot{g}}{k}$.`,
-            R`Genel çözüm: $T(x) = -${fmt(coef, 0)}x^2 + C_1 x + ${Ts}$. $T(${fmt(L)})=${Ts}$ ile $C_1 = \frac{\dot{g}L}{2k} = ${fmt(C1, 0)}\ ^\circ\text{C/m}$.`,
-            R`Tepe noktası $x = L/2$: $T_{\max} = ${Ts} + \frac{\dot{g}L^2}{8k} = ${fmt(Tmax, 1)}^\circ\text{C}$.`,
-            R`Simetriden tek yüzey akısı: $q'' = \dot{g}\frac{L}{2} = ${fmt(qsurf_kW, 1)}\text{ kW/m}^2$.`
-          ],
-          summaryMath: R`$$T_{\max} = ${Ts} + \frac{\dot{g}L^2}{8k} = ${fmt(Tmax, 1)}^\circ\text{C}, \qquad q'' = ${fmt(qsurf_kW, 1)}\text{ kW/m}^2$$`
-        };
-      }
-    },
-
-    {
-      id: 'gen-boru',
-      title: 'Silindirik Boruda Isı Kaybı',
-      badge: 'M2 · Sayısal',
-      make() {
-        const L = pick([10, 15, 20, 25]);
-        const r1cm = pick([4, 5, 6, 8]);
-        const r2cm = r1cm + pick([2, 3, 4]);
-        const r1 = r1cm / 100;
-        const r2 = r2cm / 100;
-        const k = pick([15, 20, 25, 35, 40]);
-        const T2 = pick([40, 50, 60, 70]);
-        const T1 = T2 + pick([80, 90, 100, 120]);
-        const lnRatio = Math.log(r2 / r1);
-        const C1 = (T2 - T1) / lnRatio;
-        const C2 = T1 - C1 * Math.log(r1);
-        const Q_W = -2 * Math.PI * k * L * C1;
-        const Q_kW = Q_W / 1000;
-
-        return {
-          prompt: R`Uzunluğu $L = ${L}\text{ m}$, iç yarıçapı $r_1 = ${r1cm}\text{ cm}$, dış yarıçapı $r_2 = ${r2cm}\text{ cm}$ ve iletim katsayısı $k = ${k}\text{ W/(m}\cdot^\circ\text{C)}$ olan buhar borusunda iç yüzey $T_1 = ${T1}^\circ\text{C}$, dış yüzey $T_2 = ${T2}^\circ\text{C}$ sıcaklığındadır. Sürekli, ısı üretimsiz durumda $T(r)=C_1\ln r + C_2$ profilindeki $C_1$ sabitini ve toplam ısı kaybını ($\dot{Q}$) bulunuz.`,
-          fields: [
-            {
-              key: 'C1',
-              label: 'C₁ katsayısı',
-              unit: '°C',
-              ans: Number(C1.toFixed(2)),
-              tol: 1.0,
-              traps: [
-                { check: v => Math.abs(v - (T1 - T2) / lnRatio) < 1.5, msg: 'İşaret hatası! $C_1 = \\frac{T_2 - T_1}{\\ln(r_2/r_1)}$ olmalıdır ($T_2 < T_1$ olduğu için $C_1$ negatiftir).' },
-                { check: v => Math.abs(v - (T2 - T1) / Math.log10(r2 / r1)) < 5, msg: 'Doğal logaritma $\\ln$ yerine 10 tabanlı $\\log_{10}$ kullandın!' }
-              ]
-            },
-            {
-              key: 'Q',
-              label: 'Toplam ısı kaybı Q̇',
-              unit: 'kW',
-              ans: Number(Q_kW.toFixed(2)),
-              tol: 2.0,
-              traps: [
-                { check: v => Math.abs(v - Q_W) < 1500, msg: 'Değeri Watt (W) olarak yazdın; $1000$’e bölüp kW yazmalısın!' },
-                { check: v => Math.abs(v - (2 * Math.PI * k * L * (T1 - T2) / (r2 - r1)) / 1000) < 15, msg: 'Silindirde $r_2 - r_1$ yerine $\\ln(r_2/r_1)$ gelir; düzlem duvar gibi çözdün!' },
-                { check: v => Math.abs(v - Q_kW / L) < 0.5, msg: 'Boru uzunluğu $L = ' + L + '$ m ile çarpmayı unuttun!' }
-              ]
-            }
-          ],
-          solutionSteps: [
-            R`Metre dönüşümü: $r_1 = ${fmt(r1, 2)}\text{ m}$, $r_2 = ${fmt(r2, 2)}\text{ m}$.`,
-            R`ODE: $\frac{d}{dr}(rT')=0 \implies T(r) = C_1\ln r + C_2$.`,
-            R`$C_1 = \frac{T_2 - T_1}{\ln(r_2/r_1)} = \frac{${T2} - ${T1}}{\ln(${r2cm}/${r1cm})} = ${fmt(C1, 2)}\ ^\circ\text{C}$ (ve $C_2 = ${fmt(C2, 2)}$).`,
-            R`Fourier: $\dot{Q} = -2\pi k L C_1 = -2\pi(${k})(${L})(${fmt(C1, 2)}) \approx ${fmt(Q_kW, 2)}\text{ kW}$.`
-          ],
-          summaryMath: R`$$C_1 = ${fmt(C1, 2)}\ ^\circ\text{C}, \qquad \dot{Q} = ${fmt(Q_kW, 2)}\text{ kW}$$`
-        };
-      }
-    },
-
-    {
-      id: 'gen-sivi',
-      title: 'Dönen Kapta Taşma Hızı',
-      badge: 'M3 · Sayısal',
-      make() {
-        const g = 9.81;
-        const Dcm = pick([20, 24, 30, 40]);
-        const R_m = Dcm / 200;
-        const Hcm = pick([60, 70, 80]);
-        const diffCm = pick([10, 12, 15, 18]);
-        const h0cm = Hcm - diffCm; // always > Hcm/2 so overflow happens first
-        const H = Hcm / 100;
-        const h0 = h0cm / 100;
-        const rho = pick([800, 850, 900, 1000]);
-
-        const omega = (2 * Math.sqrt(g * (H - h0))) / R_m;
-        const n_rpm = (60 * omega) / (2 * Math.PI);
-
-        return {
-          prompt: R`Çapı $D = ${Dcm}\text{ cm}$, yüksekliği $H = ${Hcm}\text{ cm}$ olan silindirik kapta $h_0 = ${h0cm}\text{ cm}$ yüksekliğinde $\rho = ${rho}\text{ kg/m}^3$ yoğunluklu sıvı vardır ($g = 9{,}81\text{ m/s}^2$). Kabın sıvıyı taşırmaya başladığı kritik açısal hızı ($\omega$) ve devir sayısını ($n$) hesaplayınız.`,
-          fields: [
-            {
-              key: 'omega',
-              label: 'Kritik açısal hız ω',
-              unit: 'rad/s',
-              ans: Number(omega.toFixed(2)),
-              tol: 0.3,
-              traps: [
-                { check: v => Math.abs(v - (2 * Math.sqrt(g * (H - h0))) / (Dcm / 100)) < 0.3, msg: 'Çapı ($D$) yarıçap ($R$) sandın! $R = D/2 = ' + fmt(R_m, 2) + '$ m olmalı.' },
-                { check: v => Math.abs(v - Math.sqrt(2 * g * (H - h0)) / R_m) < 0.3, msg: 'Formülde $2g$ değil $4g$ vardır! Yükselme $h_0 + \\frac{\\omega^2 R^2}{4g} = H$ olur.' },
-                { check: v => Math.abs(v - (2 * Math.sqrt(g * (H - h0))) / (Dcm / 2)) < 0.05, msg: 'Yarıçapı cm olarak bıraktın; metreye ($\\div 100$) çevir!' }
-              ]
-            },
-            {
-              key: 'n',
-              label: 'Devir sayısı n',
-              unit: 'dev/dk',
-              ans: Number(n_rpm.toFixed(2)),
-              tol: 3.0,
-              traps: [
-                { check: v => Math.abs(v - omega / (2 * Math.PI)) < 0.2, msg: 'Saniyedeki devri (dev/s) buldun; 60 ile çarpıp dev/dk yapmalısın.' },
-                { check: v => Math.abs(v - (omega * 2 * Math.PI) / 60) < 0.2, msg: 'Dönüşüm ters! $n = \\frac{60\\omega}{2\\pi}$ olmalıdır.' }
-              ]
-            }
-          ],
-          solutionSteps: [
-            R`Birimler: $R = D/2 = ${fmt(R_m, 2)}\text{ m}$, $H = ${fmt(H, 2)}\text{ m}$, $h_0 = ${fmt(h0, 2)}\text{ m}$. ($\rho=${rho}$ kullanılmaz!)`,
-            R`Serbest yüzey ($dP=0$): $z_s(r) = h_0 - \frac{\omega^2}{4g}(R^2 - 2r^2)$.`,
-            R`Taşma ($r=R$): $z_s(R) = h_0 + \frac{\omega^2 R^2}{4g} = H \implies \omega = \frac{2\sqrt{g(H-h_0)}}{R} = ${fmt(omega, 2)}\text{ rad/s}$.`,
-            R`Devir sayısı: $n = \frac{60\omega}{2\pi} = ${fmt(n_rpm, 2)}\text{ dev/dk}$.`
-          ],
-          summaryMath: R`$$\omega = ${fmt(omega, 2)}\text{ rad/s}, \qquad n = ${fmt(n_rpm, 2)}\text{ dev/dk}$$`
-        };
-      }
-    },
-
-    {
-      id: 'gen-egik',
-      title: 'Eğik Düzlem Çıkış & Dönüş',
-      badge: 'M4 · Sayısal',
-      make() {
-        const g = 9.81;
-        const theta = pick([30, 35, 37, 40, 45]);
-        const v0 = pick([10, 12, 14, 15, 16]);
-        const mu = pick([0.15, 0.20, 0.25, 0.30]);
-        const rad = (theta * Math.PI) / 180;
-        const sinT = Math.sin(rad);
-        const cosT = Math.cos(rad);
-
-        const aUp = g * (sinT + mu * cosT);
-        const xmax = (v0 * v0) / (2 * aUp);
-        const aDown = g * (sinT - mu * cosT);
-        const vret = Math.sqrt(2 * aDown * xmax);
-
-        const xmaxNoFric = (v0 * v0) / (2 * g * sinT);
-        const xmaxWrongSign = (v0 * v0) / (2 * g * (sinT - mu * cosT));
-        const vretNoFric = Math.sqrt(2 * g * sinT * xmax);
-
-        return {
-          prompt: R`Eğim açısı $\theta = ${theta}^\circ$ ve kinetik sürtünme katsayısı $\mu = ${fmt(mu, 2)}$ olan eğik düzlemin tabanından $v_0 = ${v0}\text{ m/s}$ hızla yukarı fırlatılan bloğun çıkabileceği maksimum mesafeyi ($x_{\max}$) ve başlangıç noktasına dönüş hızını ($v_{\text{dönüş}}$) bulunuz ($g = 9{,}81\text{ m/s}^2$).`,
-          fields: [
-            {
-              key: 'xmax',
-              label: 'Maksimum çıkış mesafesi x_max',
-              unit: 'm',
-              ans: Number(xmax.toFixed(2)),
-              tol: 0.15,
-              traps: [
-                { check: v => Math.abs(v - xmaxNoFric) < 0.25, msg: 'Sürtünmeyi ihmal ettin! Çıkışta $\\mu\\cos\\theta$ terimini eklemelisin.' },
-                { check: v => Math.abs(v - xmaxWrongSign) < 0.35, msg: 'Çıkışta sürtünme yönünü yanlış aldın! Hem yerçekimi hem sürtünme aşağı çeker ($+$).' },
-                { check: v => Math.abs(v - 2 * xmax) < 0.25, msg: '$\\int v\\,dv = v^2/2$ integralindeki $2$ bölenini unuttun!' }
-              ]
-            },
-            {
-              key: 'vret',
-              label: 'Tabana dönüş hızı v_dönüş',
-              unit: 'm/s',
-              ans: Number(vret.toFixed(2)),
-              tol: 0.15,
-              traps: [
-                { check: v => Math.abs(v - v0) < 0.2, msg: 'Dönüş hızı $v_0$ ile aynı kalamaz: ya sürtünmeyi ihmal ettin ya da inişte sürtünme yönünü ters çevirmeyi unuttun (inişte $\\sin\\theta - \\mu\\cos\\theta$ olmalı)!' },
-                { check: v => Math.abs(v - vretNoFric) < 0.2, msg: 'İniş fazında sürtünmeyi yok saydın; $\\sin\\theta - \\mu\\cos\\theta$ kullanmalısın.' }
-              ]
-            }
-          ],
-          solutionSteps: [
-            R`Çıkış ODE: $v\frac{dv}{dx} = -g(\sin ${theta}^\circ + ${fmt(mu, 2)}\cos ${theta}^\circ) = -${fmt(aUp, 3)}\text{ m/s}^2$.`,
-            R`$x_{\max} = \frac{${v0}^2}{2(${fmt(aUp, 3)})} = ${fmt(xmax, 2)}\text{ m}$.`,
-            R`Kontrol: $\tan ${theta}^\circ = ${fmt(Math.tan(rad), 3)} > ${fmt(mu, 2)}$ olduğundan geri kayar. İniş ivmesi $a_{\text{iniş}} = g(\sin ${theta}^\circ - ${fmt(mu, 2)}\cos ${theta}^\circ) = ${fmt(aDown, 3)}\text{ m/s}^2$.`,
-            R`Dönüş hızı: $v_{\text{dönüş}} = \sqrt{2(${fmt(aDown, 3)})(${fmt(xmax, 2)})} = ${fmt(vret, 2)}\text{ m/s}$.`
-          ],
-          summaryMath: R`$$x_{\max} = ${fmt(xmax, 2)}\text{ m}, \qquad v_{\text{dönüş}} = ${fmt(vret, 2)}\text{ m/s}$$`
-        };
-      }
-    },
-
-    {
-      id: 'gen-atalet',
-      title: 'Kesit Alan Atalet Momenti',
-      badge: 'M5 / V4 · Sayısal',
-      make() {
-        const mode = pick([0, 1, 2]);
-        if (mode === 0) {
-          const b = pick([6, 8, 10, 12]);
-          const h = pick([14, 16, 18, 20, 24]);
-          const Ix = (b * Math.pow(h, 3)) / 12;
-          return {
-            prompt: R`Genişliği $b = ${b}\text{ cm}$, yüksekliği $h = ${h}\text{ cm}$ olan dolu dikdörtgen kesitin ağırlık merkezinden geçen yatay $x$ eksenine göre alan atalet momentini ($I_x$) hesaplayınız.`,
-            fields: [
-              {
-                key: 'Ix',
-                label: 'Merkez atalet momenti I_x',
-                unit: 'cm⁴',
-                ans: Number(Ix.toFixed(2)),
-                tol: 2.0,
-                traps: [
-                  { check: v => Math.abs(v - (h * Math.pow(b, 3)) / 12) < 5, msg: '$b$ ile $h$’nin yerini karıştırdın! Küp daima $x$ eksenine DİK olan yüksekliğin ($h^3$) üzerindedir.' },
-                  { check: v => Math.abs(v - (b * Math.pow(h, 3)) / 3) < 10, msg: 'Merkez eksen ($1/12$) yerine taban ekseni ($1/3$) formülünü kullandın!' },
-                  { check: v => Math.abs(v - (b * Math.pow(h, 3)) / 36) < 5, msg: 'Dikdörtgende katsayı $1/36$ değil $1/12$’dir ($1/36$ üçgen içindir).' }
-                ]
-              }
-            ],
-            solutionSteps: [
-              R`Yatay şerit $dA = b\,dy$, sınırlar $y \in [-${h / 2},\; ${h / 2}]\text{ cm}$.`,
-              R`$I_x = \int_{-${h / 2}}^{${h / 2}} y^2 (${b})\,dy = \frac{bh^3}{12} = \frac{${b} \times ${h}^3}{12} = ${fmt(Ix, 2)}\text{ cm}^4$.`
-            ],
-            summaryMath: R`$$I_x = \frac{${b}\cdot ${h}^3}{12} = ${fmt(Ix, 2)}\text{ cm}^4$$`
-          };
-        }
-
-        if (mode === 1) {
-          const B = pick([10, 12, 14]);
-          const H = pick([16, 18, 20]);
-          const t = pick([1.5, 2, 2.5]);
-          const b = B - 2 * t;
-          const h = H - 2 * t;
-          const Ix = (B * Math.pow(H, 3) - b * Math.pow(h, 3)) / 12;
-          return {
-            prompt: R`Dış ölçüleri $B = ${B}\text{ cm}$, $H = ${H}\text{ cm}$ ve tüm kenarlarda et kalınlığı $t = ${fmt(t, 1)}\text{ cm}$ olan eşmerkezli içi boş kutu profilin ağırlık merkezi $x$ eksenine göre atalet momentini ($I_x$) hesaplayınız.`,
-            fields: [
-              {
-                key: 'Ix',
-                label: 'Kutu profil I_x',
-                unit: 'cm⁴',
-                ans: Number(Ix.toFixed(2)),
-                tol: 3.0,
-                traps: [
-                  { check: v => Math.abs(v - (H * Math.pow(B, 3) - h * Math.pow(b, 3)) / 12) < 5, msg: '$B$ ve $H$’nin yerini karıştırdın; küp yüksekliğin ($H^3, h^3$) üzerinde olmalıdır.' },
-                  { check: v => Math.abs(v - (B * Math.pow(H, 3) + b * Math.pow(h, 3)) / 12) < 10, msg: 'İç kısım boşluk olduğu için toplamamalısın, çıkarmalısın!' },
-                  { check: v => Math.abs(v - ((B - b) * Math.pow(H - h, 3)) / 12) < 5, msg: 'Önce kenarları çıkarıp sonra küp alamazsın! Doğrusu $\\frac{BH^3 - bh^3}{12}$ şeklindedir.' }
-                ]
-              }
-            ],
-            solutionSteps: [
-              R`İç boşluk ölçüleri: $b = ${B} - 2(${fmt(t, 1)}) = ${fmt(b, 1)}\text{ cm}$, $h = ${H} - 2(${fmt(t, 1)}) = ${fmt(h, 1)}\text{ cm}$.`,
-              R`Süperpozisyon: $I_x = \frac{BH^3 - bh^3}{12} = \frac{${B}\cdot${H}^3 - ${fmt(b, 1)}\cdot${fmt(h, 1)}^3}{12} = ${fmt(Ix, 2)}\text{ cm}^4$.`
-            ],
-            summaryMath: R`$$I_x = \frac{${B}\cdot ${H}^3 - ${fmt(b, 1)}\cdot ${fmt(h, 1)}^3}{12} = ${fmt(Ix, 2)}\text{ cm}^4$$`
-          };
-        }
-
-        const b = pick([6, 9, 12, 15]);
-        const h = pick([8, 10, 14, 16]);
-        const Itaban = (b * Math.pow(h, 3)) / 12;
-        const Ixbar = (b * Math.pow(h, 3)) / 36;
-        return {
-          prompt: R`Taban genişliği $b = ${b}\text{ cm}$ ve yüksekliği $h = ${h}\text{ cm}$ olan üçgen kesitin taban eksenine göre ($I_{\text{taban}}$) ve ağırlık merkezi eksenine göre ($I_{\bar{x}}$) alan atalet momentlerini bulunuz.`,
-          fields: [
-            {
-              key: 'Itaban',
-              label: 'Taban atalet momenti I_taban',
-              unit: 'cm⁴',
-              ans: Number(Itaban.toFixed(2)),
-              tol: 2.0,
-              traps: [
-                { check: v => Math.abs(v - Ixbar) < 2, msg: 'Bu ağırlık merkezi değeri ($bh^3/36$); taban ekseni için $bh^3/12$ gerekir.' }
-              ]
-            },
-            {
-              key: 'Ixbar',
-              label: 'Merkez atalet momenti I_x̄',
-              unit: 'cm⁴',
-              ans: Number(Ixbar.toFixed(2)),
-              tol: 2.0,
-              traps: [
-                { check: v => Math.abs(v - Itaban) < 2, msg: 'Ağırlık merkezinde $1/12$ değil $1/36$ katsayısı gelir!' },
-                { check: v => Math.abs(v - (h * Math.pow(b, 3)) / 36) < 2, msg: '$b$ ile $h$’yi karıştırdın; küp daima yükseklik $h$ üzerindedir.' }
-              ]
-            }
-          ],
-          solutionSteps: [
-            R`Yatay şerit genişliği $w(y) = ${b}(1 - y/${h})$ ile $I_{\text{taban}} = \int_0^{${h}} y^2 ${b}(1-y/${h})\,dy = \frac{bh^3}{12} = ${fmt(Itaban, 2)}\text{ cm}^4$.`,
-            R`Steiner teoremi ($\bar{y}=${h}/3$): $I_{\bar{x}} = \frac{bh^3}{12} - \frac{bh}{2}\left(\frac{h}{3}\right)^2 = \frac{bh^3}{36} = ${fmt(Ixbar, 2)}\text{ cm}^4$.`
-          ],
-          summaryMath: R`$$I_{\text{taban}} = ${fmt(Itaban, 2)}\text{ cm}^4, \qquad I_{\bar{x}} = ${fmt(Ixbar, 2)}\text{ cm}^4$$`
-        };
-      }
-    },
-
-    {
       id: 'gen-kiris',
+      order: 2,
       title: 'Ankastre Kirişte Maksimum Sehim',
-      badge: 'M6 · Sayısal (2. Mertebe)',
+      badge: 'Ç1 · 2. Mertebe Çözüm',
       make() {
         const P_kN = pick([4, 6, 8, 10, 12, 15]);
         const L = pick([2, 2.5, 3, 4]);
@@ -1288,6 +941,389 @@
             R`Serbest uç ($x=L$): $|y_{\max}| = \frac{PL^3}{3EI} = \frac{(${P_N})(${fmt(L, 1)})^3}{3(${E_GPa}\times 10^9)(${I_cm4}\times 10^{-8})} = ${fmt(ymax_m, 5)}\text{ m} = ${fmt(ymax_mm, 2)}\text{ mm}$.`
           ],
           summaryMath: R`$$|M_{\max}| = ${fmt(Mmax_kNm, 2)}\text{ kN}\cdot\text{m}, \qquad |y_{\max}| = \frac{PL^3}{3EI} = ${fmt(ymax_mm, 2)}\text{ mm}$$`
+        };
+      }
+    },
+
+    {
+      id: 'gen-duvar',
+      order: 2,
+      title: 'Düzlem Duvar (Klasik & Isı Üretimli)',
+      badge: 'Ç2 / Ç4 · 2. Mertebe Çözüm',
+      make() {
+        const hasGen = Math.random() < 0.5;
+        if (!hasGen) {
+          const L = pick([0.15, 0.20, 0.25, 0.30, 0.40]);
+          const k = pick([0.8, 1.2, 1.5, 2.0, 2.4]);
+          const A = pick([8, 10, 12, 15, 20]);
+          const T2 = pick([15, 20, 25, 30]);
+          const T1 = T2 + pick([60, 80, 90, 100]);
+          const Tmid = (T1 + T2) / 2;
+          const Q_W = k * A * (T1 - T2) / L;
+          const Q_kW = Q_W / 1000;
+          const qFlux_kW = k * (T1 - T2) / L / 1000;
+          const C1 = -(T1 - T2) / L;
+
+          return {
+            prompt: R`Verilen 2. mertebe ısı iletim denkleminden ($\frac{\partial^2 T}{\partial x^2}+\frac{\dot{g}}{k}=\frac{1}{\alpha}\frac{\partial T}{\partial t}$): kalınlığı $L = ${fmt(L)}$ m, yüzey alanı $A = ${A}\text{ m}^2$ ve sabit ısı iletim katsayısı $k = ${fmt(k, 1)}\text{ W/(m}\cdot^\circ\text{C)}$ olan düzlem duvarda ısı üretimi yoktur ($\dot{g}=0$). Sürekli rejimde $T(0) = ${T1}^\circ\text{C}$ ve $T(${fmt(L)}) = ${T2}^\circ\text{C}$ veriliyor. Duvar orta noktası sıcaklığını ($T(L/2)$) ve toplam ısı geçiş hızını ($\dot{Q}$) bulunuz.`,
+            fields: [
+              {
+                key: 'Tmid',
+                label: 'Orta nokta sıcaklığı T(L/2)',
+                unit: '°C',
+                ans: Number(Tmid.toFixed(2)),
+                tol: 0.5,
+                traps: [
+                  { check: v => Math.abs(v - (T1 - T2) / 2) < 1.0, msg: R`Yalnız sıcaklık farkının yarısını aldın; doğrusal profilde $T(L/2) = (T_1+T_2)/2$ olur.` }
+                ]
+              },
+              {
+                key: 'Q',
+                label: 'Isı transfer hızı Q̇',
+                unit: 'kW',
+                ans: Number(Q_kW.toFixed(3)),
+                tol: 0.08,
+                traps: [
+                  { check: v => Math.abs(v - Q_W) < 20, msg: 'Sonucu Watt (W) olarak yazdın; 1000’e bölerek kW cinsine çevir!' },
+                  { check: v => Math.abs(v - qFlux_kW) < 0.05, msg: R`Yüzey alanı $A$ ile çarpmayı unuttun (sen ısı akısı $q''$ hesapladın).` }
+                ]
+              }
+            ],
+            solutionSteps: [
+              R`Sürekli ve $\dot{g}=0$ olduğu için $\frac{d^2T}{dx^2}=0 \implies T(x)=C_1 x + C_2$.`,
+              R`Sınır koşullarından $C_2 = ${T1}$ ve $C_1 = \frac{${T2}-${T1}}{${fmt(L)}} = ${fmt(C1, 1)}\ ^\circ\text{C/m}$.`,
+              R`Orta nokta: $T(${fmt(L / 2, 3)}) = ${fmt(C1, 1)}(${fmt(L / 2, 3)}) + ${T1} = ${fmt(Tmid, 1)}^\circ\text{C}$.`,
+              R`Fourier: $\dot{Q} = -kA C_1 = -(${fmt(k, 1)})(${A})(${fmt(C1, 1)}) = ${fmt(Q_W, 0)}\text{ W} = ${fmt(Q_kW, 2)}\text{ kW}$.`
+            ],
+            summaryMath: R`$$T(x) = ${fmt(C1, 1)}x + ${T1}, \qquad T(L/2) = ${fmt(Tmid, 1)}^\circ\text{C}, \qquad \dot{Q} = ${fmt(Q_kW, 2)}\text{ kW}$$`
+          };
+        }
+
+        const L = pick([0.08, 0.10, 0.12, 0.16]);
+        const k = pick([10, 15, 20, 25]);
+        const gMW = pick([0.8, 1.0, 1.2, 1.5, 2.0]);
+        const gdot = gMW * 1e6;
+        const Ts = pick([30, 40, 50, 60]);
+        const Tmax = Ts + (gdot * L * L) / (8 * k);
+        const qsurf_kW = (gdot * L / 2) / 1000;
+        const coef = gdot / (2 * k);
+        const C1 = (gdot * L) / (2 * k);
+
+        return {
+          prompt: R`Verilen 2. mertebe ısı iletim denkleminden ($\frac{\partial^2 T}{\partial x^2}+\frac{\dot{g}}{k}=\frac{1}{\alpha}\frac{\partial T}{\partial t}$): kalınlığı $L = ${fmt(L)}$ m ve iletim katsayısı $k = ${k}\text{ W/(m}\cdot^\circ\text{C)}$ olan düzlem duvarda $\dot{g} = ${fmt(gMW, 1)}\text{ MW/m}^3$ düzgün hacimsel ısı üretimi vardır. Sürekli rejimde iki yüzey de $T(0)=T(L)=${Ts}^\circ\text{C}$ tutulmaktadır. Merkezdeki maksimum sıcaklığı ($T_{\max}$) ve bir yüzeyden çıkan ısı akısını ($q''$) bulunuz.`,
+          fields: [
+            {
+              key: 'Tmax',
+              label: 'Maksimum sıcaklık T_max',
+              unit: '°C',
+              ans: Number(Tmax.toFixed(2)),
+              tol: 0.6,
+              traps: [
+                { check: v => Math.abs(v - (Ts + (gdot * L * L) / (2 * k))) < 3, msg: R`Paydada $8k$ yerine $2k$ kullandın! $x=L/2$ konduğunda $T_{\max} = T_s + \frac{\dot{g}L^2}{8k}$ olur.` },
+                { check: v => Math.abs(v - (Ts + (gdot * L * L) / (4 * k))) < 3, msg: R`Paydada $8k$ yerine $4k$ yazdın; $x=L/2$ karesinden $4$ ve integralden $2$ gelip $8k$ yapar.` },
+                { check: v => Math.abs(v - (gdot * L * L) / (8 * k)) < 1.5, msg: R`Yüzey sıcaklığı $T_s$ değerini eklemeyi unuttun!` },
+                { check: v => Math.abs(v - (Ts + (gMW * L * L) / (8 * k))) < 0.5, msg: R`$\dot{g}$ birimini $\text{MW/m}^3$’ten $\text{W/m}^3$’e ($\times 10^6$) çevirmedin!` }
+              ]
+            },
+            {
+              key: 'qsurf',
+              label: 'Tek yüzey ısı akısı q\'\'',
+              unit: 'kW/m²',
+              ans: Number(qsurf_kW.toFixed(2)),
+              tol: 0.5,
+              traps: [
+                { check: v => Math.abs(v - (gdot * L) / 1000) < 2, msg: R`Üretilen ısının yarısı sola, yarısı sağa gider; tek yüzey için $L/2$ alınmalıdır.` },
+                { check: v => Math.abs(v - gdot * (L / 2)) < 500, msg: R`Sonucu $\text{W/m}^2$ bıraktın; $1000$’e bölüp $\text{kW/m}^2$ yaz.` }
+              ]
+            }
+          ],
+          solutionSteps: [
+            R`Birim dönüşümü: $\dot{g} = ${fmt(gMW, 1)} \times 10^6\text{ W/m}^3$. ODE: $\frac{d^2T}{dx^2} = -\frac{\dot{g}}{k}$.`,
+            R`Genel çözüm: $T(x) = -${fmt(coef, 0)}x^2 + C_1 x + ${Ts}$. $T(${fmt(L)})=${Ts}$ ile $C_1 = \frac{\dot{g}L}{2k} = ${fmt(C1, 0)}\ ^\circ\text{C/m}$.`,
+            R`Tepe noktası $x = L/2$: $T_{\max} = ${Ts} + \frac{\dot{g}L^2}{8k} = ${fmt(Tmax, 1)}^\circ\text{C}$.`,
+            R`Simetriden tek yüzey akısı: $q'' = \dot{g}\frac{L}{2} = ${fmt(qsurf_kW, 1)}\text{ kW/m}^2$.`
+          ],
+          summaryMath: R`$$T_{\max} = ${Ts} + \frac{\dot{g}L^2}{8k} = ${fmt(Tmax, 1)}^\circ\text{C}, \qquad q'' = ${fmt(qsurf_kW, 1)}\text{ kW/m}^2$$`
+        };
+      }
+    },
+
+    {
+      id: 'gen-boru',
+      order: 2,
+      title: 'Silindirik Boruda Isı Kaybı',
+      badge: 'Ç3 · 2. Mertebe Çözüm',
+      make() {
+        const L = pick([10, 15, 20, 25]);
+        const r1cm = pick([4, 5, 6, 8]);
+        const r2cm = r1cm + pick([2, 3, 4]);
+        const r1 = r1cm / 100;
+        const r2 = r2cm / 100;
+        const k = pick([15, 20, 25, 35, 40]);
+        const T2 = pick([40, 50, 60, 70]);
+        const T1 = T2 + pick([80, 90, 100, 120]);
+        const lnRatio = Math.log(r2 / r1);
+        const C1 = (T2 - T1) / lnRatio;
+        const C2 = T1 - C1 * Math.log(r1);
+        const Q_W = -2 * Math.PI * k * L * C1;
+        const Q_kW = Q_W / 1000;
+
+        return {
+          prompt: R`Verilen 2. mertebe ısı iletim denkleminden ($\frac{1}{r}\frac{\partial}{\partial r}\!\left(r\frac{\partial T}{\partial r}\right)+\frac{\dot{g}}{k}=\frac{1}{\alpha}\frac{\partial T}{\partial t}$): uzunluğu $L = ${L}\text{ m}$, iç yarıçapı $r_1 = ${r1cm}\text{ cm}$, dış yarıçapı $r_2 = ${r2cm}\text{ cm}$ ve iletim katsayısı $k = ${k}\text{ W/(m}\cdot^\circ\text{C)}$ olan buhar borusunda iç yüzey $T_1 = ${T1}^\circ\text{C}$, dış yüzey $T_2 = ${T2}^\circ\text{C}$ sıcaklığındadır. Sürekli, ısı üretimsiz durumda $T(r)=C_1\ln r + C_2$ profilindeki $C_1$ sabitini ve toplam ısı kaybını ($\dot{Q}$) bulunuz.`,
+          fields: [
+            {
+              key: 'C1',
+              label: 'C₁ katsayısı',
+              unit: '°C',
+              ans: Number(C1.toFixed(2)),
+              tol: 1.0,
+              traps: [
+                { check: v => Math.abs(v - (T1 - T2) / lnRatio) < 1.5, msg: R`İşaret hatası! $C_1 = \frac{T_2 - T_1}{\ln(r_2/r_1)}$ olmalıdır ($T_2 < T_1$ olduğu için $C_1$ negatiftir).` },
+                { check: v => Math.abs(v - (T2 - T1) / Math.log10(r2 / r1)) < 5, msg: R`Doğal logaritma $\ln$ yerine 10 tabanlı $\log_{10}$ kullandın!` }
+              ]
+            },
+            {
+              key: 'Q',
+              label: 'Toplam ısı kaybı Q̇',
+              unit: 'kW',
+              ans: Number(Q_kW.toFixed(2)),
+              tol: 2.0,
+              traps: [
+                { check: v => Math.abs(v - Q_W) < 1500, msg: R`Değeri Watt (W) olarak yazdın; $1000$’e bölüp kW yazmalısın!` },
+                { check: v => Math.abs(v - (2 * Math.PI * k * L * (T1 - T2) / (r2 - r1)) / 1000) < 15, msg: R`Silindirde $r_2 - r_1$ yerine $\ln(r_2/r_1)$ gelir; düzlem duvar gibi çözdün!` },
+                { check: v => Math.abs(v - Q_kW / L) < 0.5, msg: R`Boru uzunluğu $L = ${L}\text{ m}$ ile çarpmayı unuttun!` }
+              ]
+            }
+          ],
+          solutionSteps: [
+            R`Metre dönüşümü: $r_1 = ${fmt(r1, 2)}\text{ m}$, $r_2 = ${fmt(r2, 2)}\text{ m}$.`,
+            R`ODE: $\frac{d}{dr}(rT')=0 \implies T(r) = C_1\ln r + C_2$.`,
+            R`$C_1 = \frac{T_2 - T_1}{\ln(r_2/r_1)} = \frac{${T2} - ${T1}}{\ln(${r2cm}/${r1cm})} = ${fmt(C1, 2)}\ ^\circ\text{C}$ (ve $C_2 = ${fmt(C2, 2)}$).`,
+            R`Fourier: $\dot{Q} = -2\pi k L C_1 = -2\pi(${k})(${L})(${fmt(C1, 2)}) \approx ${fmt(Q_kW, 2)}\text{ kW}$.`
+          ],
+          summaryMath: R`$$C_1 = ${fmt(C1, 2)}\ ^\circ\text{C}, \qquad \dot{Q} = ${fmt(Q_kW, 2)}\text{ kW}$$`
+        };
+      }
+    },
+
+    {
+      id: 'gen-sivi',
+      order: 1,
+      title: 'Dönen Kapta Taşma Hızı',
+      badge: 'M1 · 1. Mertebe Kur & Çöz',
+      make() {
+        const g = 9.81;
+        const Dcm = pick([20, 24, 30, 40]);
+        const R_m = Dcm / 200;
+        const Hcm = pick([60, 70, 80]);
+        const diffCm = pick([10, 12, 15, 18]);
+        const h0cm = Hcm - diffCm; // always > Hcm/2 so overflow happens first
+        const H = Hcm / 100;
+        const h0 = h0cm / 100;
+        const rho = pick([800, 850, 900, 1000]);
+
+        const omega = (2 * Math.sqrt(g * (H - h0))) / R_m;
+        const n_rpm = (60 * omega) / (2 * Math.PI);
+
+        return {
+          prompt: R`Çapı $D = ${Dcm}\text{ cm}$, yüksekliği $H = ${Hcm}\text{ cm}$ olan silindirik kapta $h_0 = ${h0cm}\text{ cm}$ yüksekliğinde $\rho = ${rho}\text{ kg/m}^3$ yoğunluklu sıvı vardır ($g = 9{,}81\text{ m/s}^2$). Kabın sıvıyı taşırmaya başladığı kritik açısal hızı ($\omega$) ve devir sayısını ($n$) hesaplayınız.`,
+          fields: [
+            {
+              key: 'omega',
+              label: 'Kritik açısal hız ω',
+              unit: 'rad/s',
+              ans: Number(omega.toFixed(2)),
+              tol: 0.3,
+              traps: [
+                { check: v => Math.abs(v - (2 * Math.sqrt(g * (H - h0))) / (Dcm / 100)) < 0.3, msg: R`Çapı ($D$) yarıçap ($R$) sandın! $R = D/2 = ${fmt(R_m, 2)}\text{ m}$ olmalı.` },
+                { check: v => Math.abs(v - Math.sqrt(2 * g * (H - h0)) / R_m) < 0.3, msg: R`Formülde $2g$ değil $4g$ vardır! Yükselme $h_0 + \frac{\omega^2 R^2}{4g} = H$ olur.` },
+                { check: v => Math.abs(v - (2 * Math.sqrt(g * (H - h0))) / (Dcm / 2)) < 0.05, msg: R`Yarıçapı cm olarak bıraktın; metreye ($\div 100$) çevir!` }
+              ]
+            },
+            {
+              key: 'n',
+              label: 'Devir sayısı n',
+              unit: 'dev/dk',
+              ans: Number(n_rpm.toFixed(2)),
+              tol: 3.0,
+              traps: [
+                { check: v => Math.abs(v - omega / (2 * Math.PI)) < 0.2, msg: 'Saniyedeki devri (dev/s) buldun; 60 ile çarpıp dev/dk yapmalısın.' },
+                { check: v => Math.abs(v - (omega * 2 * Math.PI) / 60) < 0.2, msg: R`Dönüşüm ters! $n = \frac{60\omega}{2\pi}$ olmalıdır.` }
+              ]
+            }
+          ],
+          solutionSteps: [
+            R`Birimler: $R = D/2 = ${fmt(R_m, 2)}\text{ m}$, $H = ${fmt(H, 2)}\text{ m}$, $h_0 = ${fmt(h0, 2)}\text{ m}$. ($\rho=${rho}$ kullanılmaz!)`,
+            R`Serbest yüzey ($dP=0$): $z_s(r) = h_0 - \frac{\omega^2}{4g}(R^2 - 2r^2)$.`,
+            R`Taşma ($r=R$): $z_s(R) = h_0 + \frac{\omega^2 R^2}{4g} = H \implies \omega = \frac{2\sqrt{g(H-h_0)}}{R} = ${fmt(omega, 2)}\text{ rad/s}$.`,
+            R`Devir sayısı: $n = \frac{60\omega}{2\pi} = ${fmt(n_rpm, 2)}\text{ dev/dk}$.`
+          ],
+          summaryMath: R`$$\omega = ${fmt(omega, 2)}\text{ rad/s}, \qquad n = ${fmt(n_rpm, 2)}\text{ dev/dk}$$`
+        };
+      }
+    },
+
+    {
+      id: 'gen-egik',
+      order: 1,
+      title: 'Eğik Düzlem Çıkış & Dönüş',
+      badge: 'M2 · 1. Mertebe Kur & Çöz',
+      make() {
+        const g = 9.81;
+        const theta = pick([30, 35, 37, 40, 45]);
+        const v0 = pick([10, 12, 14, 15, 16]);
+        const mu = pick([0.15, 0.20, 0.25, 0.30]);
+        const rad = (theta * Math.PI) / 180;
+        const sinT = Math.sin(rad);
+        const cosT = Math.cos(rad);
+
+        const aUp = g * (sinT + mu * cosT);
+        const xmax = (v0 * v0) / (2 * aUp);
+        const aDown = g * (sinT - mu * cosT);
+        const vret = Math.sqrt(2 * aDown * xmax);
+
+        const xmaxNoFric = (v0 * v0) / (2 * g * sinT);
+        const xmaxWrongSign = (v0 * v0) / (2 * g * (sinT - mu * cosT));
+        const vretNoFric = Math.sqrt(2 * g * sinT * xmax);
+
+        return {
+          prompt: R`Eğim açısı $\theta = ${theta}^\circ$ ve kinetik sürtünme katsayısı $\mu = ${fmt(mu, 2)}$ olan eğik düzlemin tabanından $v_0 = ${v0}\text{ m/s}$ hızla yukarı fırlatılan bloğun çıkabileceği maksimum mesafeyi ($x_{\max}$) ve başlangıç noktasına dönüş hızını ($v_{\text{dönüş}}$) bulunuz ($g = 9{,}81\text{ m/s}^2$).`,
+          fields: [
+            {
+              key: 'xmax',
+              label: 'Maksimum çıkış mesafesi x_max',
+              unit: 'm',
+              ans: Number(xmax.toFixed(2)),
+              tol: 0.15,
+              traps: [
+                { check: v => Math.abs(v - xmaxNoFric) < 0.25, msg: R`Sürtünmeyi ihmal ettin! Çıkışta $\mu\cos\theta$ terimini eklemelisin.` },
+                { check: v => Math.abs(v - xmaxWrongSign) < 0.35, msg: R`Çıkışta sürtünme yönünü yanlış aldın! Hem yerçekimi hem sürtünme aşağı çeker ($+$).` },
+                { check: v => Math.abs(v - 2 * xmax) < 0.25, msg: R`$\int v\,dv = v^2/2$ integralindeki $2$ bölenini unuttun!` }
+              ]
+            },
+            {
+              key: 'vret',
+              label: 'Tabana dönüş hızı v_dönüş',
+              unit: 'm/s',
+              ans: Number(vret.toFixed(2)),
+              tol: 0.15,
+              traps: [
+                { check: v => Math.abs(v - v0) < 0.2, msg: R`Dönüş hızı $v_0$ ile aynı kalamaz: ya sürtünmeyi ihmal ettin ya da inişte sürtünme yönünü ters çevirmeyi unuttun (inişte $\sin\theta - \mu\cos\theta$ olmalı)!` },
+                { check: v => Math.abs(v - vretNoFric) < 0.2, msg: R`İniş fazında sürtünmeyi yok saydın; $\sin\theta - \mu\cos\theta$ kullanmalısın.` }
+              ]
+            }
+          ],
+          solutionSteps: [
+            R`Çıkış ODE: $v\frac{dv}{dx} = -g(\sin ${theta}^\circ + ${fmt(mu, 2)}\cos ${theta}^\circ) = -${fmt(aUp, 3)}\text{ m/s}^2$.`,
+            R`$x_{\max} = \frac{${v0}^2}{2(${fmt(aUp, 3)})} = ${fmt(xmax, 2)}\text{ m}$.`,
+            R`Kontrol: $\tan ${theta}^\circ = ${fmt(Math.tan(rad), 3)} > ${fmt(mu, 2)}$ olduğundan geri kayar. İniş ivmesi $a_{\text{iniş}} = g(\sin ${theta}^\circ - ${fmt(mu, 2)}\cos ${theta}^\circ) = ${fmt(aDown, 3)}\text{ m/s}^2$.`,
+            R`Dönüş hızı: $v_{\text{dönüş}} = \sqrt{2(${fmt(aDown, 3)})(${fmt(xmax, 2)})} = ${fmt(vret, 2)}\text{ m/s}$.`
+          ],
+          summaryMath: R`$$x_{\max} = ${fmt(xmax, 2)}\text{ m}, \qquad v_{\text{dönüş}} = ${fmt(vret, 2)}\text{ m/s}$$`
+        };
+      }
+    },
+
+    {
+      id: 'gen-atalet',
+      order: 1,
+      title: 'Kesit Alan Atalet Momenti',
+      badge: 'M3 / V2 · Sıfırdan Kur & Çöz',
+      make() {
+        const mode = pick([0, 1, 2]);
+        if (mode === 0) {
+          const b = pick([6, 8, 10, 12]);
+          const h = pick([14, 16, 18, 20, 24]);
+          const Ix = (b * Math.pow(h, 3)) / 12;
+          return {
+            prompt: R`Genişliği $b = ${b}\text{ cm}$, yüksekliği $h = ${h}\text{ cm}$ olan dolu dikdörtgen kesitin ağırlık merkezinden geçen yatay $x$ eksenine göre alan atalet momentini ($I_x$) hesaplayınız.`,
+            fields: [
+              {
+                key: 'Ix',
+                label: 'Merkez atalet momenti I_x',
+                unit: 'cm⁴',
+                ans: Number(Ix.toFixed(2)),
+                tol: 2.0,
+                traps: [
+                  { check: v => Math.abs(v - (h * Math.pow(b, 3)) / 12) < 5, msg: R`$b$ ile $h$’nin yerini karıştırdın! Küp daima $x$ eksenine DİK olan yüksekliğin ($h^3$) üzerindedir.` },
+                  { check: v => Math.abs(v - (b * Math.pow(h, 3)) / 3) < 10, msg: R`Merkez eksen ($1/12$) yerine taban ekseni ($1/3$) formülünü kullandın!` },
+                  { check: v => Math.abs(v - (b * Math.pow(h, 3)) / 36) < 5, msg: R`Dikdörtgende katsayı $1/36$ değil $1/12$’dir ($1/36$ üçgen içindir).` }
+                ]
+              }
+            ],
+            solutionSteps: [
+              R`Yatay şerit $dA = b\,dy$, sınırlar $y \in [-${h / 2},\; ${h / 2}]\text{ cm}$.`,
+              R`$I_x = \int_{-${h / 2}}^{${h / 2}} y^2 (${b})\,dy = \frac{bh^3}{12} = \frac{${b} \times ${h}^3}{12} = ${fmt(Ix, 2)}\text{ cm}^4$.`
+            ],
+            summaryMath: R`$$I_x = \frac{${b}\cdot ${h}^3}{12} = ${fmt(Ix, 2)}\text{ cm}^4$$`
+          };
+        }
+
+        if (mode === 1) {
+          const B = pick([10, 12, 14]);
+          const H = pick([16, 18, 20]);
+          const t = pick([1.5, 2, 2.5]);
+          const b = B - 2 * t;
+          const h = H - 2 * t;
+          const Ix = (B * Math.pow(H, 3) - b * Math.pow(h, 3)) / 12;
+          return {
+            prompt: R`Dış ölçüleri $B = ${B}\text{ cm}$, $H = ${H}\text{ cm}$ ve tüm kenarlarda et kalınlığı $t = ${fmt(t, 1)}\text{ cm}$ olan eşmerkezli içi boş kutu profilin ağırlık merkezi $x$ eksenine göre atalet momentini ($I_x$) hesaplayınız.`,
+            fields: [
+              {
+                key: 'Ix',
+                label: 'Kutu profil I_x',
+                unit: 'cm⁴',
+                ans: Number(Ix.toFixed(2)),
+                tol: 3.0,
+                traps: [
+                  { check: v => Math.abs(v - (H * Math.pow(B, 3) - h * Math.pow(b, 3)) / 12) < 5, msg: R`$B$ ve $H$’nin yerini karıştırdın; küp yüksekliğin ($H^3, h^3$) üzerinde olmalıdır.` },
+                  { check: v => Math.abs(v - (B * Math.pow(H, 3) + b * Math.pow(h, 3)) / 12) < 10, msg: 'İç kısım boşluk olduğu için toplamamalısın, çıkarmalısın!' },
+                  { check: v => Math.abs(v - ((B - b) * Math.pow(H - h, 3)) / 12) < 5, msg: R`Önce kenarları çıkarıp sonra küp alamazsın! Doğrusu $\frac{BH^3 - bh^3}{12}$ şeklindedir.` }
+                ]
+              }
+            ],
+            solutionSteps: [
+              R`İç boşluk ölçüleri: $b = ${B} - 2(${fmt(t, 1)}) = ${fmt(b, 1)}\text{ cm}$, $h = ${H} - 2(${fmt(t, 1)}) = ${fmt(h, 1)}\text{ cm}$.`,
+              R`Süperpozisyon: $I_x = \frac{BH^3 - bh^3}{12} = \frac{${B}\cdot${H}^3 - ${fmt(b, 1)}\cdot${fmt(h, 1)}^3}{12} = ${fmt(Ix, 2)}\text{ cm}^4$.`
+            ],
+            summaryMath: R`$$I_x = \frac{${B}\cdot ${H}^3 - ${fmt(b, 1)}\cdot ${fmt(h, 1)}^3}{12} = ${fmt(Ix, 2)}\text{ cm}^4$$`
+          };
+        }
+
+        const b = pick([6, 9, 12, 15]);
+        const h = pick([8, 10, 14, 16]);
+        const Itaban = (b * Math.pow(h, 3)) / 12;
+        const Ixbar = (b * Math.pow(h, 3)) / 36;
+        return {
+          prompt: R`Taban genişliği $b = ${b}\text{ cm}$ ve yüksekliği $h = ${h}\text{ cm}$ olan üçgen kesitin taban eksenine göre ($I_{\text{taban}}$) ve ağırlık merkezi eksenine göre ($I_{\bar{x}}$) alan atalet momentlerini bulunuz.`,
+          fields: [
+            {
+              key: 'Itaban',
+              label: 'Taban atalet momenti I_taban',
+              unit: 'cm⁴',
+              ans: Number(Itaban.toFixed(2)),
+              tol: 2.0,
+              traps: [
+                { check: v => Math.abs(v - Ixbar) < 2, msg: R`Bu ağırlık merkezi değeri ($bh^3/36$); taban ekseni için $bh^3/12$ gerekir.` }
+              ]
+            },
+            {
+              key: 'Ixbar',
+              label: 'Merkez atalet momenti I_x̄',
+              unit: 'cm⁴',
+              ans: Number(Ixbar.toFixed(2)),
+              tol: 2.0,
+              traps: [
+                { check: v => Math.abs(v - Itaban) < 2, msg: R`Ağırlık merkezinde $1/12$ değil $1/36$ katsayısı gelir!` },
+                { check: v => Math.abs(v - (h * Math.pow(b, 3)) / 36) < 2, msg: R`$b$ ile $h$’yi karıştırdın; küp daima yükseklik $h$ üzerindedir.` }
+              ]
+            }
+          ],
+          solutionSteps: [
+            R`Yatay şerit genişliği $w(y) = ${b}(1 - y/${h})$ ile $I_{\text{taban}} = \int_0^{${h}} y^2 ${b}(1-y/${h})\,dy = \frac{bh^3}{12} = ${fmt(Itaban, 2)}\text{ cm}^4$.`,
+            R`Steiner teoremi ($\bar{y}=${h}/3$): $I_{\bar{x}} = \frac{bh^3}{12} - \frac{bh}{2}\left(\frac{h}{3}\right)^2 = \frac{bh^3}{36} = ${fmt(Ixbar, 2)}\text{ cm}^4$.`
+          ],
+          summaryMath: R`$$I_{\text{taban}} = ${fmt(Itaban, 2)}\text{ cm}^4, \qquad I_{\bar{x}} = ${fmt(Ixbar, 2)}\text{ cm}^4$$`
         };
       }
     }

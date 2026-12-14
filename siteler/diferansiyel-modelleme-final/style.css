@@ -113,6 +113,8 @@ code{font-family:var(--mono);font-size:.9em}
   font:600 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--led-yazi);
 }
 .kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--led);box-shadow:0 0 6px rgba(255,45,32,.7);flex-shrink:0}
+.kicker.mavi{color:var(--mavi)}
+.kicker.mavi::before{background:var(--mavi);box-shadow:0 0 6px rgba(30,95,138,.65)}
 h1{font:400 44px/1.08 var(--serif);letter-spacing:-.025em;color:var(--murekkep);margin:8px 0 12px}
 h1 em{font-style:italic;color:var(--led-yazi)}
 h2{font:600 22px/1.22 var(--sans);letter-spacing:-.015em;color:var(--murekkep);margin:0 0 10px}
@@ -157,6 +159,7 @@ h3{font:600 17px/1.3 var(--sans);color:var(--murekkep);margin:16px 0 8px}
 }
 .kart.duz{background:var(--yuzey-2);box-shadow:none}
 .kart.sezgi{border-left:4px solid var(--led);background:var(--yuzey-2)}
+.kart.sezgi.mavi{border-left-color:#2B59C3}
 .kart.tuzak-kart{background:var(--bad-bg);border-color:rgba(196,36,26,.32)}
 .kart.ok-kart{background:var(--ok-bg);border-color:rgba(31,122,77,.35)}
 .kart.not-kart{background:var(--mavi-bg);border-color:rgba(30,95,138,.3)}
@@ -180,6 +183,7 @@ h3{font:600 17px/1.3 var(--sans);color:var(--murekkep);margin:16px 0 8px}
 }
 .fayans:hover{transform:translateY(-2px);border-color:var(--murekkep)}
 .fayans .ust-etiket{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 11.5px var(--mono);color:var(--led-yazi)}
+.fayans.ikinci .ust-etiket{color:var(--mavi)}
 .fayans .bas{font:600 16.5px/1.25 var(--sans);color:var(--murekkep)}
 .fayans .acik{font-size:13.5px;color:var(--ikincil);line-height:1.45}
 .fayans.bitti{border-color:rgba(31,122,77,.55);background:linear-gradient(180deg,var(--yuzey),rgba(31,122,77,.05))}
@@ -214,6 +218,8 @@ h3{font:600 17px/1.3 var(--sans);color:var(--murekkep);margin:16px 0 8px}
 .recete-kart .rk-no{
   font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--led-yazi);
 }
+.recete-kart.mavi .rk-no{color:var(--mavi)}
+.recete-kart.mavi:not(:last-child)::after{color:var(--mavi)}
 .recete-kart .rk-bas{font:600 15.5px/1.25 var(--sans);color:var(--murekkep)}
 .recete-kart .rk-metin{font-size:13.5px;color:var(--ikincil);line-height:1.48}
 .recete-kart .rk-ornek{
@@ -308,6 +314,7 @@ h3{font:600 17px/1.3 var(--sans);color:var(--murekkep);margin:16px 0 8px}
   background:rgba(255,255,255,.04);border-left:3px solid var(--led);
   font-size:13.5px;color:#DDD7CA;line-height:1.5;
 }
+.sim-yorum b,.sim-yorum strong{color:#FFF}
 
 /* ── FORMÜL KUTULARI ── */
 .formul-kutu{

@@ -48,6 +48,24 @@
     return (dm.models || []).concat(dm.variations || []);
   }
 
+  function splitModelsByOrder(dm) {
+    var models = dm.models || [];
+    var variations = dm.variations || [];
+    var all = models.concat(variations);
+    var hasOrders = all.some(function (x) { return x.order === 1 || x.order === 2; });
+    if (!hasOrders) {
+      return { firstOrder: models, secondOrder: variations, all: all };
+    }
+    var firstOrder = all.filter(function (x) { return x.order === 1; });
+    var secondOrder = all.filter(function (x) { return x.order === 2; });
+    var rest = all.filter(function (x) { return x.order !== 1 && x.order !== 2; });
+    return {
+      firstOrder: firstOrder,
+      secondOrder: secondOrder,
+      all: firstOrder.concat(secondOrder, rest)
+    };
+  }
+
   // =========================================================================
   // MATH & DOM HELPERS
   // =========================================================================
@@ -116,8 +134,8 @@
     if (!nav) return;
     var links = [
       { href: '#/', label: 'Ana Sayfa', match: function (p) { return p === '/' || p === ''; } },
-      { href: '#/model/duvar', label: 'Modeller', match: function (p) { return p.indexOf('/model') === 0; } },
-      { href: '#/kur', label: 'Denklemi Kur', match: function (p) { return p.indexOf('/kur') === 0; } },
+      { href: '#/model/sivi', label: 'Konular', match: function (p) { return p.indexOf('/model') === 0; } },
+      { href: '#/kur', label: 'Modelle & Çöz', match: function (p) { return p.indexOf('/kur') === 0; } },
       { href: '#/pratik', label: 'Sınav Pratiği', match: function (p) { return p.indexOf('/pratik') === 0; } },
       { href: '#/kartlar', label: 'Sözlük & Kartlar', match: function (p) { return p.indexOf('/kartlar') === 0; } }
     ];
@@ -132,25 +150,30 @@
   function renderHome(appEl) {
     var dm = getModelsData();
     var recipe = dm.recipe || [];
+    var solveRecipe = dm.solveRecipe || [];
     var examFormat = dm.examFormat || [];
-    var models = dm.models || [];
-    var variations = dm.variations || [];
+    var grouped = splitModelsByOrder(dm);
+    var firstOrder = grouped.firstOrder;
+    var secondOrder = grouped.secondOrder;
 
-    var recipeHtml = recipe.map(function (r) {
-      return [
-        '<div class="recete-kart">',
-        '  <div class="rk-no">ADIM ' + escapeHtml(r.no) + '</div>',
-        '  <div class="rk-bas">' + escapeHtml(r.title) + '</div>',
-        '  <div class="rk-metin">' + renderMathHTML(r.desc) + '</div>',
-        '  <div class="rk-ornek">' + renderMathHTML(r.example) + '</div>',
-        '</div>'
-      ].join('');
-    }).join('');
+    function renderRecipeCards(list, isSecond) {
+      return (list || []).map(function (r) {
+        return [
+          '<div class="recete-kart' + (isSecond ? ' mavi' : '') + '">',
+          '  <div class="rk-no">ADIM ' + escapeHtml(r.no) + '</div>',
+          '  <div class="rk-bas">' + escapeHtml(r.title) + '</div>',
+          '  <div class="rk-metin">' + renderMathHTML(r.desc) + '</div>',
+          '  <div class="rk-ornek">' + renderMathHTML(r.example) + '</div>',
+          '</div>'
+        ].join('');
+      }).join('');
+    }
 
     function tileHtml(item) {
       var done = !!appState.doneModels[item.id];
+      var isSecond = item.order === 2;
       return [
-        '<a class="fayans' + (done ? ' bitti' : '') + '" href="#/model/' + encodeURIComponent(item.id) + '">',
+        '<a class="fayans' + (isSecond ? ' ikinci' : '') + (done ? ' bitti' : '') + '" href="#/model/' + encodeURIComponent(item.id) + '">',
         '  <div class="ust-etiket"><span>' + escapeHtml(item.no) + ' · ' + escapeHtml(item.badge) + '</span></div>',
         '  <div class="bas">' + escapeHtml(item.title) + '</div>',
         '  <div class="acik">' + renderMathHTML(item.oneLiner) + '</div>',
@@ -161,10 +184,11 @@
 
     var examFormatHtml = examFormat.length > 0 ? [
       '<div class="bant"><h2>Hocanın Sınavda Soracağı 2 Tip</h2><span>Ders ses kayıtlarından · İkisi de finalde çıkacak</span></div>',
-      '<div class="izgara-2">' + examFormat.map(function (ef) {
+      '<div class="izgara-2">' + examFormat.map(function (ef, idx) {
+        var isSecondCard = idx > 0;
         return [
-          '<div class="kart sezgi" style="margin:0;">',
-          '  <div class="kicker" style="margin-bottom:6px;">' + escapeHtml(ef.tag) + '</div>',
+          '<div class="kart sezgi' + (isSecondCard ? ' mavi' : '') + '" style="margin:0;">',
+          '  <div class="kicker' + (isSecondCard ? ' mavi' : '') + '" style="margin-bottom:6px;">' + escapeHtml(ef.tag) + '</div>',
           '  <h3 style="margin-top:0;">' + escapeHtml(ef.title) + '</h3>',
           '  <p class="kucuk">' + renderMathHTML(ef.body) + '</p>',
           '</div>'
@@ -172,30 +196,41 @@
       }).join('') + '</div>'
     ].join('') : '';
 
+    var solveRecipeHtml = solveRecipe.length > 0 ? [
+      '<div class="bolum-bas" style="margin-top:26px;">',
+      '  <div><span class="no" style="color:var(--mavi);">2. MERTEBE</span><h2>2. MERTEBE VE ÜSTÜ · 4 Adımda Verilen Denklemi Çözme Reçetesi</h2></div>',
+      '  <span class="dim kucuk mono">Türetim yok · Denklem hazır verilir, çözüme odaklan</span>',
+      '</div>',
+      '<div class="recete-grid">' + renderRecipeCards(solveRecipe, true) + '</div>'
+    ].join('') : '';
+
     appEl.innerHTML = [
       '<section class="hero">',
-      '  <div class="kicker">MAT 219 · FİNAL MODELLEME ATÖLYESİ</div>',
-      '  <h1>Fiziksel olaydan <em>diferansiyel denkleme</em></h1>',
-      '  <p class="ozet">Dersteki ' + models.length + ' ana mühendislik modelini ve hocanın sınavda çevirebileceği ' + variations.length + ' yakın varyasyonu tek bir 4 adımlı kalıpla, canlı fizik laboratuvarlarıyla ve adım adım denklem kurucusuyla kavra.</p>',
+      '  <div class="kicker">MAT 219 · FİNAL MODELLEME &amp; ÇÖZÜM ATÖLYESİ</div>',
+      '  <h1>1. mertebeyi <em>modelle</em>, 2. mertebeyi <em>çöz</em></h1>',
+      '  <p class="ozet">Final stratejin net: 1. mertebe sistemlerde denklemi sıfırdan kuracaksın; 2. mertebe ve üstünde türetimi kafaya takma — verilen denklemi sınır şartlarıyla doğrudan çözeceksin.</p>',
       '  <div class="tuslar">',
-      '    <a class="tus koyu" href="#/model/duvar"><span class="led"></span>M1\'den Başla</a>',
-      '    <a class="tus" href="#/kur"><span class="led"></span>Denklemi Sen Kur</a>',
-      '    <a class="tus" href="#/pratik"><span class="led"></span>Sınav Pratiği</a>',
+      '    <a class="tus koyu" href="#/model/sivi"><span class="led"></span>1. Mertebe Modellemeye Başla</a>',
+      '    <a class="tus" href="#/model/kiris"><span class="led"></span>2. Mertebe Çözüme Geç</a>',
+      '    <a class="tus" href="#/kur"><span class="led"></span>Modelle &amp; Çöz Pratiği</a>',
       '  </div>',
       '</section>',
 
-      '<div class="bolum-bas">',
-      '  <div><span class="no">TEK KALIP</span><h2>4 Adımda Modelleme Reçetesi</h2></div>',
-      '  <span class="dim kucuk mono">Tüm ' + (models.length + variations.length) + ' problem aynı iskeletle çözülür</span>',
-      '</div>',
-      '<div class="recete-grid">' + recipeHtml + '</div>',
       examFormatHtml,
 
-      '<div class="bant"><h2>' + models.length + ' Ana Ders Modeli</h2><span>Doğrudan ders notlarından · Simülasyon + Türetim + Örnek</span></div>',
-      '<div class="izgara">' + models.map(tileHtml).join('') + '</div>',
+      '<div class="bolum-bas" style="margin-top:26px;">',
+      '  <div><span class="no">1. MERTEBE</span><h2>1. MERTEBE · 4 Adımda Sıfırdan Modelleme Reçetesi</h2></div>',
+      '  <span class="dim kucuk mono">Yalnız 1. mertebe konular için</span>',
+      '</div>',
+      '<div class="recete-grid">' + renderRecipeCards(recipe, false) + '</div>',
 
-      '<div class="bant"><h2>' + variations.length + ' Yakın Sınav Varyasyonu · Hoca değiştirip sorarsa?</h2><span>Aynı fizik yasası, tek değişen koşul</span></div>',
-      '<div class="izgara">' + variations.map(tileHtml).join('') + '</div>'
+      solveRecipeHtml,
+
+      '<div class="bant"><h2>1. Mertebe · Sıfırdan Modelle (' + firstOrder.length + ' Konu)</h2><span>Sınavda denklemi kendin kuracaksın · Simülasyon + Türetim + Örnek</span></div>',
+      '<div class="izgara">' + firstOrder.map(tileHtml).join('') + '</div>',
+
+      '<div class="bant"><h2>2. Mertebe · Verilen Denklemi Çöz (' + secondOrder.length + ' Konu)</h2><span>Denklem sınavda verilir · Türetimi ezberleme, çözüm + sınır şartı çalış</span></div>',
+      '<div class="izgara">' + secondOrder.map(tileHtml).join('') + '</div>'
     ].join('');
   }
 
@@ -204,16 +239,18 @@
   // =========================================================================
   function renderModel(appEl, modelId) {
     var dm = getModelsData();
-    var models = dm.models || [];
-    var variations = dm.variations || [];
-    var all = models.concat(variations);
+    var grouped = splitModelsByOrder(dm);
+    var firstOrder = grouped.firstOrder;
+    var secondOrder = grouped.secondOrder;
+    var all = grouped.all;
     if (!all.length) {
       appEl.innerHTML = '<div class="kart">Model verisi bulunamadı.</div>';
       return;
     }
-    var idx = all.findIndex(function (x) { return x.id === modelId; });
+    var idx = modelId ? all.findIndex(function (x) { return x.id === modelId; }) : -1;
     if (idx < 0) idx = 0;
     var item = all[idx];
+    var isSecondOrder = item.order === 2;
     var prevItem = idx > 0 ? all[idx - 1] : null;
     var nextItem = idx < all.length - 1 ? all[idx + 1] : null;
 
@@ -267,17 +304,39 @@
 
     var isDone = !!appState.doneModels[item.id];
 
+    var orderCalloutHtml = isSecondOrder
+      ? '<div class="tek-cumle" style="border-left:4px solid #2B59C3;"><span class="etik" style="background:#2B59C3;">2. MERTEBE · DENKLEM VERİLİR</span>Sınavda bu denklemi sıfırdan türetmen gerekmez. Aşağıdaki 4 adım doğrudan verilen denklemi çözme, sınır şartı koyma ve istenen sonucu bulma içindir.</div>'
+      : '';
+
+    var stepsSectionHeader = isSecondOrder
+      ? [
+          '<div class="bolum-bas" style="margin-top:20px;">',
+          '  <div><span class="no" style="color:var(--mavi);">ÇÖZÜM AKIŞI</span><h2>Verilen Denklemi Nasıl Çözeriz?</h2></div>',
+          '  <span class="dim kucuk mono">4 adım · Verilen ODE → İntegral → Sınır Şartı → Sonuç</span>',
+          '</div>'
+        ].join('')
+      : [
+          '<div class="bolum-bas" style="margin-top:20px;">',
+          '  <div><span class="no">TÜRETİM</span><h2>Denklemi Sıfırdan Nasıl Kurduk?</h2></div>',
+          '  <span class="dim kucuk mono">4 adım · Dilim → Denge → Limit → Koşul</span>',
+          '</div>'
+        ].join('');
+
+    var ctaLabel = isSecondOrder
+      ? 'Bu 2. Mertebe Denklemi Adım Adım Çöz →'
+      : 'Bu 1. Mertebe Modeli Kendin Kur →';
+
     appEl.innerHTML = [
       '<div class="konu-serit">' + all.map(function (x) { return sidebarLink(x, true); }).join('') + '</div>',
       '<div class="konu-duzen">',
       '  <aside class="konu-sol">',
-      '    <div class="grup-bas">' + models.length + ' Ana Ders Modeli</div>',
-           models.map(function (x) { return sidebarLink(x, false); }).join(''),
-      '    <div class="grup-bas">' + variations.length + ' Yakın Sınav Varyasyonu</div>',
-           variations.map(function (x) { return sidebarLink(x, false); }).join(''),
+      '    <div class="grup-bas">1. Mertebe · Modelle (' + firstOrder.length + ')</div>',
+           firstOrder.map(function (x) { return sidebarLink(x, false); }).join(''),
+      '    <div class="grup-bas">2. Mertebe · Çöz (' + secondOrder.length + ')</div>',
+           secondOrder.map(function (x) { return sidebarLink(x, false); }).join(''),
       '  </aside>',
       '  <div class="konu-sag">',
-      '    <div class="kicker">' + escapeHtml(item.no + ' · ' + item.badge) + '</div>',
+      '    <div class="kicker' + (isSecondOrder ? ' mavi' : '') + '">' + escapeHtml(item.no + ' · ' + item.badge) + '</div>',
       '    <h1 style="font-size:34px;margin-bottom:6px;">' + escapeHtml(item.title) + '</h1>',
       '    <div class="dim kucuk mono">' + escapeHtml(item.source || '') + '</div>',
       '    <div class="tek-cumle"><span class="etik">TEK CÜMLE</span>' + renderMathHTML(item.oneLiner) + '</div>',
@@ -289,10 +348,8 @@
       '      <p>' + renderMathHTML(item.intuition) + '</p>',
       '    </div>',
 
-      '    <div class="bolum-bas" style="margin-top:20px;">',
-      '      <div><span class="no">TÜRETİM</span><h2>Denklemi Nasıl Kurduk?</h2></div>',
-      '      <span class="dim kucuk mono">4 adım · Dilim → Denge → Limit → Koşul</span>',
-      '    </div>',
+           orderCalloutHtml,
+           stepsSectionHeader,
       '    <div class="model-adim-grid">' + stepsHtml + '</div>',
 
       '    <div class="kanca"><span class="etik">UNUTMA KANCASI</span>' + renderMathHTML(item.kanca) + '</div>',
@@ -319,7 +376,7 @@
 
       '    <div class="sayfa-gecis">',
       '      <label class="tamam-kutusu"><input type="checkbox" id="chk-model-done"' + (isDone ? ' checked' : '') + '> Bu konuyu bitirdim</label>',
-      '      <a class="tus koyu" href="#/kur/' + encodeURIComponent(item.id) + '"><span class="led"></span>Denklemi kendin kur →</a>',
+      '      <a class="tus koyu" href="#/kur/' + encodeURIComponent(item.id) + '"><span class="led"></span>' + ctaLabel + '</a>',
       '    </div>',
       '    <div class="sayfa-gecis" style="border-top:1px solid var(--cizgi);padding-top:14px;">',
              prevItem ? '<a class="tus kucuk" href="#/model/' + encodeURIComponent(prevItem.id) + '">← ' + escapeHtml(prevItem.no + ' · ' + (prevItem.shortTitle || prevItem.title)) + '</a>' : '<span></span>',
@@ -396,7 +453,7 @@
   }
 
   // =========================================================================
-  // VIEW 3: DENKLEMİ SEN KUR (#/kur veya #/kur/<id>)
+  // VIEW 3: MODELLE & ÇÖZ ATÖLYESİ (#/kur veya #/kur/<id>)
   // =========================================================================
   function renderBuilder(appEl, builderId) {
     var builders = getBuilderData().builders || [];
@@ -404,27 +461,41 @@
       appEl.innerHTML = '<div class="kart">Denklem kurucu verisi bulunamadı.</div>';
       return;
     }
-    var bIdx = builders.findIndex(function (b) { return b.id === builderId; });
-    if (bIdx < 0) bIdx = 0;
+    var b1 = builders.filter(function (x) { return x.order !== 2; });
+    var b2 = builders.filter(function (x) { return x.order === 2; });
+    var orderedBuilders = b1.concat(b2);
+
+    var bIdx = builderId ? builders.findIndex(function (x) { return x.id === builderId; }) : -1;
+    if (bIdx < 0) {
+      var defaultBuilder = b1[0] || builders[0];
+      bIdx = builders.indexOf(defaultBuilder);
+    }
     var b = builders[bIdx];
-    var nextB = builders[(bIdx + 1) % builders.length];
+    var ordIdx = orderedBuilders.indexOf(b);
+    var nextB = orderedBuilders[(ordIdx + 1) % orderedBuilders.length];
+    var isSecond = b.order === 2;
 
     // Ephemeral interaction state for current builder session
     var stageIdx = 0;
     var solvedStages = {}; // { [idx]: true }
     var stageAttempts = {}; // { [idx]: { optIdx, ok, fb } }
 
+    function builderPill(item) {
+      var cls = ['kur-pill'];
+      if (item.id === b.id) cls.push('aktif');
+      if (appState.doneBuilders[item.id]) cls.push('bitti');
+      return '<a href="#/kur/' + encodeURIComponent(item.id) + '" class="' + cls.join(' ') + '" style="text-decoration:none;">' + escapeHtml(item.badge + ' · ' + item.title) + '</a>';
+    }
+
     function draw() {
       var stages = b.stages || [];
       var curStage = stages[stageIdx] || stages[0];
       var allSolved = stages.length > 0 && stages.every(function (_, i) { return !!solvedStages[i]; });
 
-      var topPills = builders.map(function (item) {
-        var cls = ['kur-pill'];
-        if (item.id === b.id) cls.push('aktif');
-        if (appState.doneBuilders[item.id]) cls.push('bitti');
-        return '<a href="#/kur/' + encodeURIComponent(item.id) + '" class="' + cls.join(' ') + '" style="text-decoration:none;">' + escapeHtml(item.badge + ' · ' + item.title) + '</a>';
-      }).join('');
+      var pillsRow1 = '<div class="kicker" style="margin:6px 0 6px;">1. MERTEBE · SIFIRDAN MODELLE (' + b1.length + ')</div>' +
+        '<div class="kur-adim-bar">' + b1.map(builderPill).join('') + '</div>';
+      var pillsRow2 = '<div class="kicker mavi" style="margin:10px 0 6px;">2. MERTEBE · VERİLEN DENKLEMİ ÇÖZ (' + b2.length + ')</div>' +
+        '<div class="kur-adim-bar">' + b2.map(builderPill).join('') + '</div>';
 
       var stageBar = stages.map(function (st, i) {
         var cls = ['kur-pill'];
@@ -462,15 +533,26 @@
 
       var resultHtml = '';
       if (allSolved) {
+        var rozetText = isSecond
+          ? '✓ ÇÖZÜM TAMAMLANDI · ' + escapeHtml(b.methodTag || 'Tam Çözüm')
+          : '✓ MODEL TAMAMLANDI · ' + escapeHtml(b.methodTag || 'Tam Kurulum');
+        var doneMsg = isSecond
+          ? 'Tebrikler! Verilen 2. mertebe denklemi 4 adımda doğru çözüp sınır şartlarını ve sonucu eksiksiz çıkardın:'
+          : 'Tebrikler! 4 adımı da doğru kurup denklemi ve sınır koşullarını eksiksiz birleştirdin:';
+        var nextLabel = isSecond
+          ? 'Sıradaki Alıştırmaya Geç (' + escapeHtml(nextB.title) + ') →'
+          : 'Sıradaki Modeli Kur (' + escapeHtml(nextB.title) + ') →';
+        var resetLabel = isSecond ? 'Tekrar Çöz' : 'Tekrar Kur';
+
         resultHtml = [
           '<div class="kur-sonuc">',
-          '  <div class="kur-rozet">✓ MODEL TAMAMLANDI · ' + escapeHtml(b.methodTag || 'Tam Kurulum') + '</div>',
-          '  <p>Tebrikler! 4 adımı da doğru kurup denklemi ve sınır koşullarını eksiksiz birleştirdin:</p>',
+          '  <div class="kur-rozet">' + rozetText + '</div>',
+          '  <p>' + doneMsg + '</p>',
           '  <div class="formul-kutu"><div class="f-bas">DİFERANSİYEL DENKLEM</div>' + renderMathHTML(b.finalOde) + '</div>',
           '  <div class="formul-kutu"><div class="f-bas">SINIR / BAŞLANGIÇ KOŞULLARI</div>' + renderMathHTML(b.finalBc) + '</div>',
           '  <div class="tuslar">',
-          '    <a class="tus" href="#/kur/' + encodeURIComponent(nextB.id) + '">Sıradaki Modeli Kur (' + escapeHtml(nextB.title) + ') →</a>',
-          '    <button type="button" class="tus koyu" id="btn-reset-builder">Tekrar Kur</button>',
+          '    <a class="tus" href="#/kur/' + encodeURIComponent(nextB.id) + '">' + nextLabel + '</a>',
+          '    <button type="button" class="tus koyu" id="btn-reset-builder">' + resetLabel + '</button>',
           '    <a class="tus" href="#/model/' + encodeURIComponent(b.id) + '">Konu Anlatımına Git</a>',
           '  </div>',
           '</div>'
@@ -479,20 +561,21 @@
 
       appEl.innerHTML = [
         '<div class="bolum-bas">',
-        '  <div><span class="no">İNTERAKTİF KURUCU</span><h1>Denklemi Sen Kur</h1></div>',
-        '  <span class="dim kucuk mono">4 aşamada boş şablondan tam ODE kurulumu</span>',
+        '  <div><span class="no">İNTERAKTİF ATÖLYE</span><h1>Modelle &amp; Çöz Atölyesi</h1></div>',
+        '  <span class="dim kucuk mono">1. mertebede sıfırdan denklem kur · 2. mertebede verilen denklemi çöz</span>',
         '</div>',
-        '<div class="kur-adim-bar">' + topPills + '</div>',
+        pillsRow1,
+        pillsRow2,
         '<div class="kur-panel">',
         '  <div class="bolum-bas" style="margin-bottom:6px;">',
         '    <h2>' + escapeHtml(b.title) + '</h2>',
-        '    <span class="cip kirmizi">' + escapeHtml(b.badge) + '</span>',
+        '    <span class="cip ' + (isSecond ? 'mavi' : 'kirmizi') + '">' + escapeHtml(b.badge) + '</span>',
         '  </div>',
         '  <p style="margin-bottom:10px;">' + renderMathHTML(b.prompt) + '</p>',
            b.diagramSvg ? '<div class="kur-dia">' + b.diagramSvg + '</div>' : '',
         '  <div class="kur-adim-bar">' + stageBar + '</div>',
         '  <div class="kur-soru-kutu">',
-        '    <div class="kicker" style="margin-bottom:4px;">' + escapeHtml(curStage.title) + '</div>',
+        '    <div class="kicker' + (isSecond ? ' mavi' : '') + '" style="margin-bottom:4px;">' + escapeHtml(curStage.title) + '</div>',
         '    <div style="font-weight:600;margin-bottom:8px;">' + renderMathHTML(curStage.question) + '</div>',
         '    <div class="kur-secenekler">' + optsHtml + '</div>',
              fbHtml,
@@ -566,6 +649,7 @@
     var generators = bd.generators || [];
 
     var activeTab = 'drills'; // 'drills' | 'gen'
+    var drillFilter = 'all'; // 'all' | '1' | '2'
     var drillChoices = {}; // { [drillId]: optIdx }
     var genIdx = 0;
     var genInstance = generators[0] ? generators[0].make() : null;
@@ -576,8 +660,8 @@
     function draw() {
       var tabsHtml = [
         '<div class="sekme" style="display:inline-flex;margin:10px 0 16px;">',
-        '  <button type="button" class="' + (activeTab === 'drills' ? 'acik' : '') + '" data-ptab="drills">A) Sadece Modelle (' + drills.length + ' Hızlı Senaryo)</button>',
-        '  <button type="button" class="' + (activeTab === 'gen' ? 'acik' : '') + '" data-ptab="gen">B) Sayısal Varyasyon Üretici ("Yeni Soru Üret")</button>',
+        '  <button type="button" class="' + (activeTab === 'drills' ? 'acik' : '') + '" data-ptab="drills">A) Hızlı Refleks (' + drills.length + ' Senaryo)</button>',
+        '  <button type="button" class="' + (activeTab === 'gen' ? 'acik' : '') + '" data-ptab="gen">B) Sayısal Çözüm Üretici (' + generators.length + ' Tip)</button>',
         '</div>'
       ].join('');
 
@@ -588,8 +672,25 @@
           return ch !== undefined && d.opts[ch] && d.opts[ch].ok;
         }).length;
         var answeredCount = Object.keys(drillChoices).length;
+        var drills1Count = drills.filter(function (d) { return d.order !== 2; }).length;
+        var drills2Count = drills.filter(function (d) { return d.order === 2; }).length;
 
-        var cardsHtml = drills.map(function (d, idx) {
+        var filterBarHtml = [
+          '<div class="kur-adim-bar" style="margin-bottom:10px;">',
+          '  <button type="button" class="kur-pill' + (drillFilter === 'all' ? ' aktif' : '') + '" data-dfilter="all">Tümü (' + drills.length + ')</button>',
+          '  <button type="button" class="kur-pill' + (drillFilter === '1' ? ' aktif' : '') + '" data-dfilter="1">1. Mertebe Modelleme (' + drills1Count + ')</button>',
+          '  <button type="button" class="kur-pill' + (drillFilter === '2' ? ' aktif' : '') + '" data-dfilter="2">2. Mertebe Çözüm &amp; Sınır Şartı (' + drills2Count + ')</button>',
+          '</div>'
+        ].join('');
+
+        var visibleDrills = drills.filter(function (d) {
+          if (drillFilter === '1') return d.order !== 2;
+          if (drillFilter === '2') return d.order === 2;
+          return true;
+        });
+
+        var cardsHtml = visibleDrills.map(function (d) {
+          var origIdx = drills.indexOf(d);
           var chosen = drillChoices[d.id];
           var optsHtml = (d.opts || []).map(function (opt, oIdx) {
             var cls = ['mq-opt'];
@@ -610,10 +711,16 @@
               renderMathHTML(oFb) + '</div>';
           }
 
+          var isSecondDrill = d.order === 2;
+          var orderChip = isSecondDrill
+            ? '<span class="cip mavi">2. MERTEBE · ÇÖZÜM</span>'
+            : '<span class="cip kirmizi">1. MERTEBE · MODELLE</span>';
+
           return [
             '<div class="kart">',
-            '  <div class="bolum-bas" style="margin-bottom:8px;">',
-            '    <span class="cip mavi">' + (idx + 1) + '. ' + escapeHtml(d.tag) + '</span>',
+            '  <div class="bolum-bas" style="margin-bottom:8px;justify-content:flex-start;gap:8px;">',
+            '    ' + orderChip,
+            '    <span class="cip">' + (origIdx + 1) + '. ' + escapeHtml(d.tag) + '</span>',
             '  </div>',
             '  <p>' + renderMathHTML(d.scenario) + '</p>',
             '  <p style="margin-top:8px;"><strong>' + renderMathHTML(d.question) + '</strong></p>',
@@ -624,17 +731,26 @@
         }).join('');
 
         bodyHtml = [
+          filterBarHtml,
           '<div class="pratik-bar">',
-          '  <div><strong>Hızlı Modelleme Skoru:</strong> <span class="mono">' + rightCount + ' / ' + drills.length + ' doğru</span> <span class="dim kucuk">(' + answeredCount + ' cevaplandı)</span></div>',
+          '  <div><strong>Hızlı Refleks Skoru:</strong> <span class="mono">' + rightCount + ' / ' + drills.length + ' doğru</span> <span class="dim kucuk">(' + answeredCount + ' cevaplandı)</span></div>',
           '  <button type="button" class="tus kucuk" id="btn-reset-drills">Skoru Sıfırla</button>',
           '</div>',
           cardsHtml
         ].join('');
       } else {
         var gen = generators[genIdx];
-        var genPills = generators.map(function (g, i) {
-          return '<button type="button" class="kur-pill' + (i === genIdx ? ' aktif' : '') + '" data-gen-pick="' + i + '">' + escapeHtml(g.badge + ' · ' + g.title) + '</button>';
-        }).join('');
+        var g2List = [];
+        var g1List = [];
+        generators.forEach(function (g, i) {
+          var pill = '<button type="button" class="kur-pill' + (i === genIdx ? ' aktif' : '') + '" data-gen-pick="' + i + '">' + escapeHtml(g.badge + ' · ' + g.title) + '</button>';
+          if (g.order === 2) g2List.push(pill);
+          else g1List.push(pill);
+        });
+        var genPickerHtml = [
+          g2List.length ? '<div class="kicker mavi" style="margin:4px 0 6px;">2. MERTEBE · VERİLEN DENKLEMİ ÇÖZ</div><div class="kur-adim-bar">' + g2List.join('') + '</div>' : '',
+          g1List.length ? '<div class="kicker" style="margin:6px 0 6px;">1. MERTEBE · KUR VE ÇÖZ</div><div class="kur-adim-bar">' + g1List.join('') + '</div>' : ''
+        ].join('');
 
         if (!gen || !genInstance) {
           bodyHtml = '<div class="kart">Soru üretici bulunamadı.</div>';
@@ -686,7 +802,7 @@
           }
 
           bodyHtml = [
-            '<div class="kur-adim-bar">' + genPills + '</div>',
+            genPickerHtml,
             '<div class="uret-kart">',
             '  <div class="bolum-bas">',
             '    <div><span class="no">' + escapeHtml(gen.badge) + '</span><h2>' + escapeHtml(gen.title) + '</h2></div>',
@@ -717,6 +833,13 @@
       appEl.querySelectorAll('[data-ptab]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           activeTab = btn.getAttribute('data-ptab');
+          draw();
+        });
+      });
+
+      appEl.querySelectorAll('[data-dfilter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          drillFilter = btn.getAttribute('data-dfilter') || 'all';
           draw();
         });
       });
@@ -859,9 +982,12 @@
 
     function draw() {
       var matrixRows = matrix.map(function (m) {
+        var orderBadge = m.order === 2
+          ? '<div><span class="cip mavi" style="display:inline-block;margin-top:4px;font-size:10px;padding:1px 6px;">2. Mertebe · Çöz</span></div>'
+          : (m.order === 1 ? '<div><span class="cip kirmizi" style="display:inline-block;margin-top:4px;font-size:10px;padding:1px 6px;">1. Mertebe · Modelle</span></div>' : '');
         return [
           '<tr>',
-          '  <td><strong>' + escapeHtml(m.model) + '</strong></td>',
+          '  <td><strong>' + escapeHtml(m.model) + '</strong>' + orderBadge + '</td>',
           '  <td>' + renderMathHTML(m.slice) + '</td>',
           '  <td>' + renderMathHTML(m.law) + '</td>',
           '  <td>' + renderMathHTML(m.ode) + '</td>',
@@ -1049,9 +1175,9 @@
     if (p0 === '') {
       renderHome(appEl);
     } else if (p0 === 'model') {
-      renderModel(appEl, p1 || 'duvar');
+      renderModel(appEl, p1);
     } else if (p0 === 'kur') {
-      renderBuilder(appEl, p1 || 'duvar');
+      renderBuilder(appEl, p1);
     } else if (p0 === 'pratik') {
       renderPractice(appEl);
     } else if (p0 === 'kartlar') {
