@@ -1221,6 +1221,18 @@
    "eklendi": "2026-12-14",
    "vitrin": true,
    "taslak": true
+  },
+  {
+   "id": "p1s-titresim-modeli",
+   "tur": "site",
+   "baslik": "P1S kafa titreşimi: modelleme",
+   "ders": "Diferansiyel Denklemler",
+   "aciklama": "3D yazıcı kafası kayış ucunda neden sallanır: iki kütle + yay modeli, 4. mertebe denklemin adım adım kuruluşu ve elle çözümü, canlı RK4 deneyi",
+   "url": "siteler/p1s-titresim-modeli/",
+   "kapak": "kapak/p1s-titresim-modeli.jpg",
+   "eklendi": "2026-12-14",
+   "vitrin": true,
+   "taslak": true
   }
  ]
 }

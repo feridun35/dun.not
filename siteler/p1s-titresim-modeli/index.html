@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P1S kafası nasıl modellenir · adım adım öğrenme sayfası</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23202428'/%3E%3Ccircle cx='24' cy='8' r='4' fill='%23FF2D20'/%3E%3Ctext x='6' y='23' font-family='Georgia,serif' font-size='18' fill='%23F7F2E6'%3Ex%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<!--dunnot-ek--><meta property="og:type" content="website"><meta property="og:site_name" content="dun.not"><meta property="og:locale" content="tr_TR"><meta property="og:title" content="P1S kafa titreşimi: modelleme · dun.not"><meta property="og:description" content="3D yazıcı kafası kayış ucunda neden sallanır: iki kütle + yay modeli, 4. mertebe denklemin adım adım kuruluşu ve elle çözümü, canlı RK4 deneyi"><meta property="og:url" content="https://feridun35.github.io/dun.not/siteler/p1s-titresim-modeli/"><meta property="og:image" content="https://feridun35.github.io/dun.not/og/p1s-titresim-modeli.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><!--/dunnot-ek-->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <marker id="ah-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#202428"/></marker>
+  <marker id="ah-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#FF2D20"/></marker>
+  <marker id="ah-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1E5F8A"/></marker>
+</defs></svg>
+
+<header class="ust-bar">
+  <div class="ust-ic">
+    <div class="ust-satir">
+      <a class="logo" href="#s0">P1S<i>.</i>model</a>
+      <span class="ust-ad">hocanın reçetesi</span>
+      <ol class="serit" id="serit" aria-label="Hocanın reçetesi, 8 durak"></ol>
+    </div>
+    <nav class="indeks" id="indeks" aria-label="Bölüm dizini"><span class="il">bölüm</span></nav>
+  </div>
+</header>
+
+<main class="kap" id="ana">
+
+<!-- ═══════════ 0 ═══════════ -->
+<section class="bol bol-hero" id="s0" data-durak="" data-etiket="Giriş">
+  <div class="bolum-bas"><span class="no">Bölüm 0</span><h2>Giriş: soru ve canlı sahne</h2></div>
+  <p class="soru-buyuk">Köşede duran yazıcı kafası <em>neden sallanır</em> ve bu, yazıcının ne kadar hızlı basabileceğini nasıl sınırlar?</p>
+  <figure class="fig">
+    <div class="cv-sar"><canvas id="cv-hero" data-ar="2.3" data-ar-m="1.2" role="img" aria-label="Üstten görünüş: motor ve kasnak, esneyen kayış, kafa. Kafa köşede durunca sallanır ve baskıda dalgalı iz bırakır."></canvas></div>
+    <div class="tuslar">
+      <button class="tus" id="hero-oynat" type="button"><span class="led"></span>Oynat</button>
+      <button class="tus" id="hero-yavas" type="button" aria-pressed="false"><span class="led"></span>Yavaş çekim</button>
+    </div>
+    <figcaption>Sallanma görünür olsun diye sapma ×200 büyütülmüştür. Üstte mekanizma, altta kafanın bıraktığı plastik iz (Y köprüsü aşağı inerken kafa X'te sallanır).</figcaption>
+  </figure>
+  <div class="kanca"><span class="etik">Kanca</span><span class="t">Kayış lastik gibidir; motor durur, kafa durmaz.</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Çizimde kayış neden zikzak çizildi?</span><span class="pl">+</span></button><div class="ma" hidden>Yay gibi esnediğini göstermek için. Uzayınca zikzak seyrekleşir: kayış çelik gibi rijit değil, küçük ama sert bir yaydır.</div></div>
+</section>
+
+<!-- ═══════════ 1 ═══════════ -->
+<section class="bol" id="s1" data-durak="1">
+  <div class="bolum-bas"><span class="no">Bölüm 1</span><h2>Olay: kafa nasıl sallanıyor?</h2></div>
+  <div class="kartlar">
+    <article class="kart duo"><div>
+      <h3><span class="n">1.1</span>Kafa nasıl hareket ediyor?</h3>
+      <p>P1S bir <b>CoreXY</b>: iki motor, iki uzun kayış. Saf X hareketinde iki motor <b>aynı yöne</b> döner; yalnız kafa X'te kayar, Y köprüsü yerinde kalır.</p>
+      <p><b>Dikkat:</b> A1 gibi yazıcılarda bir motor X'i, öbürü Y'yi sürer. CoreXY'de öyle değil: hiçbir motor tek başına X ya da Y değildir. Tek motor dönerse kafa <b>çapraz</b> (45°) gider. İki motor <b>aynı yöne</b> dönerse çaprazlar birleşip <b>X</b>, <b>ters yöne</b> dönerse <b>Y</b> olur.</p>
+      <p>Bu yüzden saf X hareketinde <b>iki motor birlikte</b> çalışır: ikisi de kafayı iter, iki rotor da hızlanmak zorunda. Bu yüzden X hareketini <b>tek eksen, tek eşdeğer motor</b> gibi düşünürüz; bu eşdeğer motorun torku ve ataleti <b>iki motorun toplamıdır</b>.</p>
+    </div>
+    <figure class="fig" style="box-shadow:none">
+      <div class="cv-sar"><canvas id="cv-corexy" data-ar="1.9" data-ar-m="1.35" role="img" aria-label="CoreXY üstten şema: iki motor arkada, iki kayış, köprü ve kafa. Saf X hareketinde köprü sabit, kafa kayar."></canvas></div>
+      <figcaption>Şematik (kayış yolu sadeleştirildi). Saf X: iki motor aynı yöne döner, kayış çizgileri kafayla birlikte akar.</figcaption>
+    </figure></article>
+    <article class="kart duo"><div>
+      <h3><span class="n">1.2</span>Kayış ne?</h3>
+      <p>Cam elyafı telli kauçuk şerit (GT2, 6 mm). Çelik değil: çekince <b>mikronlarca esner</b>.</p>
+      <p>Yani küçük ama sert bir <b>yay</b>.</p></div>
+      <svg viewBox="0 0 300 100" role="img" aria-label="Kayış kesiti: dişler, kauçuk gövde ve içindeki cam elyafı teller" >
+        <rect x="20" y="22" width="260" height="34" rx="3" class="k fk"/>
+        <path d="M20 56 v10 h14 v-10 M48 56 v10 h14 v-10 M76 56 v10 h14 v-10 M104 56 v10 h14 v-10 M132 56 v10 h14 v-10 M160 56 v10 h14 v-10 M188 56 v10 h14 v-10 M216 56 v10 h14 v-10 M244 56 v10 h14 v-10 M272 56 v10 h8" class="k fk"/>
+        <g class="r th"><circle cx="40" cy="38" r="3"/><circle cx="64" cy="38" r="3"/><circle cx="88" cy="38" r="3"/><circle cx="112" cy="38" r="3"/><circle cx="136" cy="38" r="3"/><circle cx="160" cy="38" r="3"/><circle cx="184" cy="38" r="3"/><circle cx="208" cy="38" r="3"/><circle cx="232" cy="38" r="3"/><circle cx="256" cy="38" r="3"/></g>
+        <text x="150" y="14" class="c sm">kauçuk gövde</text>
+        <text x="150" y="90" class="c rd">cam elyafı teller (sert, az esner)</text>
+        <text x="298" y="76" class="e sm">GT2 dişler</text>
+      </svg>
+    </article>
+    <article class="kart tam">
+      <h3><span class="n">1.3</span>Lastik deneyi</h3>
+      <p>Elinde lastik, ucunda anahtarlık. Elini birden çek: anahtarlık önce <b>gecikir</b>, sonra <b>fırlar</b>, geçer, geri gelir.</p>
+      <p>Kafa da kayışın ucundaki anahtarlık.</p>
+    <figure class="fig" style="box-shadow:none;margin-top:8px">
+      <svg viewBox="0 0 720 190" role="img" aria-label="Lastik deneyi, 3 kare: lastik gerilir, anahtarlık fırlar ve lastiği sıkıştırır, geri gelir">
+        <g>
+          <rect x="15" y="88" width="40" height="34" rx="5" class="r fr"/><text x="35" y="80" class="c sm">anahtarlık</text>
+          <path class="k" data-zig="55,170,105,8,10"/>
+          <rect x="170" y="88" width="36" height="34" rx="9" class="k fy"/><text x="188" y="110" class="c">el</text>
+          <path d="M175 76 H215" class="b" marker-end="url(#ah-b)"/><text x="195" y="62" class="c bl">el hızla gitti</text>
+          <text x="115" y="160" class="c">1 · Elini birden çek</text><text x="115" y="178" class="c sm">anahtarlık geride, lastik gerildi</text>
+        </g>
+        <g transform="translate(250 0)">
+          <rect x="95" y="88" width="40" height="34" rx="5" class="r fr"/>
+          <path class="k" data-zig="135,170,105,8,10"/>
+          <rect x="170" y="88" width="36" height="34" rx="9" class="k fy"/><text x="188" y="110" class="c">el</text>
+          <path d="M100 76 H140" class="r" marker-end="url(#ah-r)"/><text x="120" y="62" class="c rd">fırlar</text>
+          <text x="115" y="160" class="c">2 · Fırlar, geçer</text><text x="115" y="178" class="c sm">lastik sıkıştı</text>
+        </g>
+        <g transform="translate(490 0)">
+          <rect x="40" y="88" width="40" height="34" rx="5" class="r fr"/>
+          <path class="k" data-zig="80,170,105,8,10"/>
+          <rect x="170" y="88" width="36" height="34" rx="9" class="k fy"/><text x="188" y="110" class="c">el</text>
+          <path d="M80 76 H40" class="b" marker-end="url(#ah-b)"/><text x="60" y="62" class="c bl">geri gelir</text>
+          <text x="115" y="160" class="c">3 · Geri gelir</text><text x="115" y="178" class="c sm">ileri-geri sallanır, söner</text>
+        </g>
+      </svg>
+    </figure></article>
+    <article class="kart duo"><div>
+      <h3><span class="n">1.4</span>Köşede ne oluyor?</h3>
+      <p>X'te <b>300 mm/s</b> giderken köşede çok kısa sürede durmak = çok büyük ivme.</p>
+      <p>Motor durur, kafa sallanır; nozul basmaya devam ettiği için duvarda <b>dalga</b> kalır (ringing / ghosting).</p></div>
+    <figure class="fig" style="box-shadow:none">
+      <svg viewBox="0 0 360 250" role="img" aria-label="Baskı köşesi: köşeden sonra duvarda sönen dalgalar">
+        <path d="M30 60 H250" class="k" style="stroke-width:3.4"/>
+        <path d="M250 60 V228" class="k th dash"/>
+        <path class="r" data-wave="250,60,228,15,75,28" style="stroke-width:3"/>
+        <circle cx="250" cy="60" r="6" class="k fy"/>
+        <text x="250" y="40" class="c">köşe</text>
+        <path d="M60 80 H110" class="b" marker-end="url(#ah-b)"/><text x="62" y="98" class="bl sm">baskı yönü</text>
+        <text x="148" y="150" class="e">dalga</text><text x="148" y="168" class="e rd">(ringing)</text>
+        <path d="M156 152 L214 152" class="r th" marker-end="url(#ah-r)"/>
+        <text x="272" y="128" class="sm">ideal duvar</text><text x="272" y="143" class="sm">(kesikli)</text>
+      </svg>
+    </figure></article>
+    <article class="kart tam">
+      <h3><span class="n">1.5</span>Neden önemli?</h3>
+      <p>Dalgayı önlemenin iki yolu var: <b>yavaş frenle</b> (az ivme → yavaş baskı) ya da <b>akıllı frenle</b> (input shaping; P1S açılışta titreşim kalibrasyonu yapar).</p>
+      <p><b>Sorumuz:</b> sallanma ne kadar büyük, ivme ve hız en çok ne olabilir?</p>
+    </article>
+  </div>
+  <div class="kanca"><span class="etik">Kanca</span><span class="t">Dalga = kafanın kayış ucunda sallanması. Soru = ne kadar sallanır, ne kadar hızlı gidebiliriz?</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Kafa neden motorla aynı anda durmuyor?</span><span class="pl">+</span></button><div class="ma" hidden>Arada esneyen bir kayış var; kafanın kütlesi hareketini sürdürür, kayış onu geri çeker, bu ileri-geri sallanmaya döner.</div></div>
+</section>
+
+<!-- ═══════════ 2 ═══════════ -->
+<section class="bol" id="s2" data-durak="1,2,3,4,5,6,7,8" data-etiket="Tüm reçete">
+  <div class="bolum-bas"><span class="no">Bölüm 2</span><h2>Hocanın reçetesi</h2></div>
+  <p class="ozet" style="margin-bottom:12px">Her modelleme sorusu aynı 8 durağı izler. Üstteki şerit, nerede olduğunu gösterir. Her durağın altında <b>bizdeki karşılığı</b> yazıyor.</p>
+  <div class="akis" role="list">
+    <div class="ak" role="listitem"><div class="an">DURAK 1</div><div class="ab">Sistemi tanı</div><div class="ak-bizde"><i>bizde</i>motor + kayış + kafa</div></div>
+    <div class="ak" role="listitem"><div class="an">DURAK 2</div><div class="ab">Varsayımlar</div><div class="ak-bizde"><i>bizde</i>tek eksen, kayış yay, sürtünme yok…</div></div>
+    <div class="ak" role="listitem"><div class="an">DURAK 3</div><div class="ab">Küçük parça / tek cisim</div><div class="ak-bizde"><i>bizde</i>kayıştan dx dilimi; kafa; motor</div></div>
+    <div class="ak" role="listitem"><div class="an">DURAK 4</div><div class="ab">Fizik yasası</div><div class="ak-bizde"><i>bizde</i>Newton (F = m·a), Hooke (kuvvet = sertlik × uzama), dönme için tork = atalet × açısal ivme</div></div>
+    <div class="ak" role="listitem"><div class="an">DURAK 5</div><div class="ab">Denklem</div><div class="ak-bizde"><i>bizde</i>4. mertebe ODE</div></div>
+    <div class="ak" role="listitem"><div class="an">DURAK 6</div><div class="ab">Başlangıç şartı</div><div class="ak-bizde"><i>bizde</i>her şey durgun</div></div>
+    <div class="ak" role="listitem"><div class="an">DURAK 7</div><div class="ab">Çöz</div><div class="ak-bizde"><i>bizde</i>elle + MATLAB</div></div>
+    <div class="ak" role="listitem"><div class="an">DURAK 8</div><div class="ab">Yorumla</div><div class="ak-bizde"><i>bizde</i>sallanma, ivme ve hız sınırı</div></div>
+  </div>
+  <div class="kanca"><span class="etik">Kanca</span><span class="t">Hoca "nereden çıkardın" derse: hangi duraktayım, hangi yasayı uyguladım — onu söyle.</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>"Bu denklemi nereden çıkardın?" sorusuna ilk cümlen ne olmalı?</span><span class="pl">+</span></button><div class="ma" hidden>"Durak 4'teyim, şu yasayı uyguladım": örneğin kafa için Newton, F = m·a; kayış için Hooke. Önce durağı, sonra yasayı söyle.</div></div>
+</section>
+
+<!-- ═══════════ 3 ═══════════ -->
+<section class="bol" id="s3" data-durak="1" data-etiket="Sistemi tanı → model">
+  <div class="bolum-bas"><span class="no">Bölüm 3</span><h2>Sistemi sadeleştir</h2></div>
+  <figure class="fig">
+    <div class="ts-tabs" role="group" aria-label="Dönüşüm aşamaları">
+      <button class="tus kucuk" type="button" data-ts="1" aria-pressed="true">a · Gerçek parçalar</button>
+      <button class="tus kucuk" type="button" data-ts="2" aria-pressed="false">b · Şematik</button>
+      <button class="tus kucuk" type="button" data-ts="3" aria-pressed="false">c · İdeal model</button>
+      <button class="tus kucuk koyu" type="button" id="ts-oynat"><span class="led"></span>Oynat</button>
+    </div>
+    <svg id="ts-svg" viewBox="0 30 720 200" role="img" aria-label="Gerçek motor ve kafa, şematik çizim ve sonunda iki blok arasında yay olan ideal model">
+      <g class="ts-g on" data-g="1">
+        <rect x="30" y="58" width="110" height="104" rx="8" class="k fk"/><circle cx="85" cy="110" r="30" class="r fr"/><text x="85" y="115" class="c rd">rotor J</text>
+        <text x="85" y="48" class="c sm">motor gövdesi</text>
+        <path d="M115 110 H160" class="k"/>
+        <circle cx="180" cy="110" r="22" class="k fy"/><circle cx="180" cy="110" r="27" class="k th dash"/><text x="180" y="160" class="c">kasnak r</text>
+        <path d="M180 88 H560 M180 132 H560" class="k"/><text x="370" y="78" class="c sm">kayış</text>
+        <rect x="560" y="62" width="90" height="56" rx="4" class="k fy"/><text x="605" y="95" class="c">kafa m</text>
+        <path d="M590 118 H620 L605 142z" class="fi"/><text x="605" y="162" class="c sm">nozul</text>
+      </g>
+      <g class="ts-g" data-g="2">
+        <circle cx="110" cy="110" r="34" class="k fy"/><text x="110" y="116" class="c rd">J</text>
+        <path d="M110 110 V76" class="b th dash"/><text x="120" y="98" class="bl">r</text>
+        <path d="M144 110 H190" class="k"/>
+        <path class="r" data-zig="190,560,110,14,14"/><text x="375" y="78" class="c rd">kayış = yay (k)</text>
+        <rect x="560" y="82" width="86" height="56" rx="4" class="k fy"/><text x="603" y="115" class="c">m</text>
+        <text x="110" y="168" class="c sm">rotor + kasnak</text>
+      </g>
+      <g class="ts-g" data-g="3">
+        <rect x="110" y="70" width="90" height="80" rx="4" class="k fk"/><text x="155" y="117" class="c" style="font-size:20px">M</text><text x="155" y="62" class="c sm">motor tarafı</text>
+        <path class="r" data-zig="200,480,110,12,15"/><text x="340" y="82" class="c rd">k (kayış)</text>
+        <rect x="480" y="70" width="90" height="80" rx="4" class="k fk"/><text x="525" y="117" class="c" style="font-size:20px">m</text><text x="525" y="62" class="c sm">kafa</text>
+        <path d="M30 110 H106" class="r" marker-end="url(#ah-r)"/><text x="68" y="98" class="c rd">F</text>
+        <path d="M155 172 H215" class="b" marker-end="url(#ah-b)"/><text x="150" y="190" class="bl">u</text>
+        <path d="M525 172 H585" class="b" marker-end="url(#ah-b)"/><text x="520" y="190" class="bl">x</text>
+        <path d="M155 152 V204 M525 152 V204" class="k th dash"/><text x="155" y="220" class="c sm">u = 0</text><text x="525" y="220" class="c sm">x = 0</text>
+      </g>
+    </svg>
+    <figcaption>Sağa pozitif. Konumlar (u ve x) ikisi de başlangıçtaki yerinden ölçülür.</figcaption>
+  </figure>
+  <h3 style="margin-top:18px">Semboller, günlük dille</h3>
+  <div class="sembol-izgara">
+    <div class="sembol"><div class="sy">$m$</div><div class="sd"><b>kafanın kütlesi</b>nozul, fan, ekstrüder · <em>tahmin ≈ 0,4 kg</em></div></div>
+    <div class="sembol"><div class="sy">$J$</div><div class="sd"><b>iki rotorun toplam ataleti</b>"dönmeye karşı direnci" · <em>tahmin ≈ 2 × 60 g·cm²</em></div></div>
+    <div class="sembol"><div class="sy">$r$</div><div class="sd"><b>kasnak yarıçapı</b>≈ 6,4 mm (20 dişli GT2)</div></div>
+    <div class="sembol"><div class="sy">$T,\,F$</div><div class="sd"><b>motor torku, kayışı çeken kuvvet</b>$F=T/r$</div></div>
+    <div class="sembol"><div class="sy">$k$</div><div class="sd"><b>kayışın sertliği</b>yay sabiti</div></div>
+    <div class="sembol"><div class="sy">$u,\,x$</div><div class="sd"><b>kasnakta kayışın konumu, kafanın konumu</b>$u-x$ = kayışın uzaması</div></div>
+  </div>
+  <div class="kanca"><span class="etik">Kanca</span><span class="t">Bütün yazıcı = iki ağırlık + arada bir yay.</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>$u-x$ neyi gösterir?</span><span class="pl">+</span></button><div class="ma" hidden>Kayışın uzamasını. $u$ motor (kasnak) tarafındaki ucun, $x$ kafanın konumu; ikisi eşitse kayış gevşektir.</div></div>
+</section>
+
+<!-- ═══════════ 4 ═══════════ -->
+<section class="bol" id="s4" data-durak="2">
+  <div class="bolum-bas"><span class="no">Bölüm 4</span><h2>Varsayımlar</h2></div>
+  <p class="ozet" style="margin-bottom:12px">Her kart üç şey söyler: <b>ne varsayıyoruz</b>, <b>neden makul</b>, <b>ne zaman bozulur</b>.</p>
+  <div class="vars">
+    <article class="var"><h3><span class="n">1</span>Tek eksen (X)</h3><dl><dt>Varsayım</dt><dd>Saf X hareketinde iki motor tek eşdeğer motor (tork ve atalet iki motorun toplamı).</dd><dt>Makul</dt><dd>İki motor aynı yöne, aynı işi yapıyor; ikisinin kayışı da aynı miktar gidiyor.</dd><dt class="bz">Bozulur</dt><dd>Çapraz harekette iki eksen birlikte çalışır.</dd></dl></article>
+    <article class="var"><h3><span class="n">2</span>Kafa rijit tek kütle</h3><dl><dt>Varsayım</dt><dd>Kafa kendi içinde esnemez.</dd><dt>Makul</dt><dd>Kayış kafaya göre çok daha yumuşak.</dd><dt class="bz">Bozulur</dt><dd>Çok yüksek frekansta.</dd></dl></article>
+    <article class="var"><h3><span class="n">3</span>Kayış kütlesiz</h3><dl><dt>Varsayım</dt><dd>Kayışın kütlesini sıfır alıyoruz.</dd><dt>Makul</dt><dd>Birkaç gram; kafaya göre çok küçük.</dd><dt class="bz">Bozulur</dt><dd>Kayış çok uzun ve hafif olmayan makinede.</dd></dl></article>
+    <article class="var"><h3><span class="n">4</span>Kayış doğrusal elastik</h3><dl><dt>Varsayım</dt><dd>Hooke: kuvvet = sertlik × uzama.</dd><dt>Makul</dt><dd>Uzama çok küçük (mikron).</dd><dt class="bz">Bozulur</dt><dd>Büyük gerilmede.</dd></dl></article>
+    <article class="var"><h3><span class="n">5</span>Motor sabit kuvvet F uygular</h3><dl><dt>Varsayım</dt><dd>Step motor tork sınırında "itebildiği kadar iter".</dd><dt>Makul</dt><dd>En sert hızlanmada böyle çalışır.</dd><dt class="bz">Bozulur</dt><dd>Yüksek hızda tork düşer (kısa sürede ihmal).</dd></dl></article>
+    <article class="var"><h3><span class="n">6</span>Sönüm yok (elle çözümde)</h3><dl><dt>Varsayım</dt><dd>Kayışta iç sönümü yazmıyoruz.</dd><dt>Makul</dt><dd>En kötü durumu görmek için.</dd><dt class="bz">Bozulur</dt><dd>Gerçekte sallanma söner. Sönümlü hâl MATLAB'de (ode45).</dd></dl></article>
+    <article class="var"><h3><span class="n">7</span>Sürtünme yok</h3><dl><dt>Varsayım</dt><dd>Ray sürtünmesini yazmıyoruz.</dd><dt>Makul</dt><dd>Ray sürtünmesi küçük.</dd><dt class="bz">Bozulur</dt><dd>Kirli ya da yağsız rayda.</dd></dl></article>
+    <article class="var"><h3><span class="n">8</span>Başta her şey durgun</h3><dl><dt>Varsayım</dt><dd>Kayışta ön gerginlik dışında ek uzama yok.</dd><dt>Makul</dt><dd>Hareket durgun halden başlıyor.</dd><dt class="bz">Bozulur</dt><dd>Önceki hareketin sallanması sönmeden yeni hareket başlarsa.</dd></dl></article>
+  </div>
+  <div class="kanca"><span class="etik">Kanca</span><span class="t">Her varsayımı "neden" ile söyleyebilirsen hoca seni yakalayamaz.</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Sönümü neden elle çözümde attık?</span><span class="pl">+</span></button><div class="ma" hidden>En kötü durumu görmek için. Sönüm sallanmayı azaltır, yani sönümsüz hâl güvenli tarafta kalır. Sönümlü hâl MATLAB'de ode45 ile.</div></div>
+</section>
+
+<!-- ═══════════ 5 ═══════════ -->
+<section class="bol" id="s5" data-durak="3,4">
+  <div class="bolum-bas"><span class="no">Bölüm 5</span><h2>Kayış neden yay? Küçük parçadan modelleme</h2></div>
+  <p class="ozet" style="margin-bottom:6px">Hocanın sevdiği adım: <b>küçük parça al, yasayı uygula.</b></p>
+  <div class="kartlar">
+    <figure class="fig tam">
+      <svg viewBox="0 0 720 245" role="img" aria-label="Kayıştan dx boyunda bir dilim; sol yüzünde sola N(x), sağ yüzünde sağa N(x+dx) kuvveti">
+        <rect x="30" y="26" width="660" height="26" rx="4" class="k fk"/><text x="36" y="18" class="sm">kayış (kütlesiz), toplam uzunluk L</text>
+        <rect x="340" y="26" width="36" height="26" class="r fr"/>
+        <path d="M340 52 L200 120 M376 52 L520 120" class="k th dash"/>
+        <rect x="200" y="120" width="320" height="62" class="r fr"/><text x="360" y="156" class="c" style="font-size:15px">dx dilimi</text>
+        <path d="M200 151 H122" class="r" marker-end="url(#ah-r)"/><text x="160" y="140" class="c rd">N(x)</text>
+        <path d="M520 151 H598" class="r" marker-end="url(#ah-r)"/><text x="562" y="140" class="c rd">N(x+dx)</text>
+        <path d="M200 202 H520 M200 195 V209 M520 195 V209" class="k th"/><text x="360" y="222" class="c">dx</text>
+        <text x="200" y="238" class="c sm">x</text><text x="520" y="238" class="c sm">x + dx</text>
+      </svg>
+      <figcaption>Dilimin sol yüzü sola, sağ yüzü sağa çekilir. Dilim kütlesiz.</figcaption>
+    </figure>
+    <article class="kart dar">
+      <h3><span class="n">5.1</span>İp boyunca gerilme aynı</h3>
+      <p>Dilim kütlesiz, yani kuvvetler dengede. Sözle: <b>ip boyunca gerilme aynıdır.</b></p>
+      $$N(x+dx)-N(x)=0\;\Rightarrow\;\frac{dN}{dx}=0$$
+    </article>
+    <article class="kart dar">
+      <h3><span class="n">5.2</span>Hooke: uzama kuvvetle orantılı</h3>
+      <p>Birim uzama $\varepsilon=du/dx$, gerilme $\sigma=E\varepsilon$, kuvvet $N=\sigma A$.</p>
+      $$N=EA\,\frac{du}{dx}$$
+      <details class="neden"><summary>E ve A ne?</summary><div class="nb">$E$ kayışın elastisite modülü (cam elyafı teller), $A$ kesit alanı.</div></details>
+    </article>
+    <article class="kart dar">
+      <h3><span class="n">5.3</span>Uzun kayış daha yumuşak</h3>
+      <p>$N$ sabit → $du/dx$ sabit → $u(x)=\frac{N}{EA}x+C$. $L$ boyundaki parçanın toplam uzaması $\delta$:</p>
+      $$\delta=\frac{N\,L}{EA}\;\Rightarrow\;k=\frac{EA}{L}$$
+      <details class="neden"><summary>Neden?</summary><div class="nb">Aynı kuvvetle uzun parça daha çok uzar; yani aynı uzamayı vermek için daha az kuvvet yeter. Sertlik uzunlukla ters orantılı.</div></details>
+    </article>
+    <article class="kart dar">
+      <h3><span class="n">5.4</span>İki yandan tutuş: paralel yay</h3>
+      <p>Kafanın iki yanında $L_1$ ve $L_2=L-L_1$ boyunda iki parça var. Kafa sağa gidince biri uzar, biri kısalır; <b>ikisi de kafayı geri çeker.</b></p>
+      $$k=\frac{EA}{L_1}+\frac{EA}{L_2}=\frac{EA\,L}{L_1(L-L_1)}$$
+    </article>
+    <div class="etkilesim tam">
+      <h3 style="margin:0 0 6px">Kafayı kaydır, sertliğe bak</h3>
+      <div class="cv-sar"><canvas id="cv-l1" data-ar="1.9" data-ar-m="0.95" role="img" aria-label="Kafa konumuna göre kayış sertliği: U biçimli eğri, en düşük değer ortada"></canvas></div>
+      <div class="sl-satir"><label for="l1-sl">Kafa konumu L₁</label><input type="range" id="l1-sl" min="0.1" max="0.9" step="0.01" value="0.5"><output id="l1-out" for="l1-sl"></output></div>
+      <p class="kucuk dim" style="margin-top:6px">Grafikte birim yerine $k/(EA/L)$ gösterilir (EA'nın gerçek değeri bilinmiyor). En küçük değer, kafa ortadayken: $k_{min}=4EA/L$.</p>
+    </div>
+  </div>
+  <div class="kanca"><span class="etik">Kanca</span><span class="t">Kayış = paralel iki yay. Kafa tablanın ortasındayken en yumuşak, sallanma en kötü.</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Kayış neden yay sayılıyor?</span><span class="pl">+</span></button><div class="ma" hidden>Kütlesiz bir dilimde kuvvet sabit, Hooke ile uzama kuvvetle orantılı: $k=EA/L$.</div></div>
+</section>
+
+<!-- ═══════════ 6 ═══════════ -->
+<section class="bol" id="s6" data-durak="3,4">
+  <div class="bolum-bas"><span class="no">Bölüm 6</span><h2>Motorun dönen parçası neden kütle?</h2></div>
+  <div class="kartlar">
+    <article class="kart">
+      <h3><span class="n">6.1</span>Önce sezgi</h3>
+      <p>Motor durup kalkarken içindeki <b>rotor da hızlanmalı.</b> Kayış kasnağı çevirmek için rotoru da döndürmek zorunda; rotor "ataletiyle" direnir.</p>
+      <p>Kafayla birlikte motorun içi de bir <b>ağırlık</b> gibi davranır.</p>
+    </article>
+    <figure class="fig">
+      <svg viewBox="0 0 560 250" role="img" aria-label="Kasnak: motor torku T dairesel ok, kayış kuvveti N kasnağın kenarında ters yönde">
+        <circle cx="170" cy="140" r="72" class="k fk"/><circle cx="170" cy="140" r="78" class="k th dash"/><circle cx="170" cy="140" r="12" class="k fy"/>
+        <text x="170" y="145" class="c rd">J</text>
+        <path d="M170 110 A30 30 0 1 1 140 140" class="r" marker-end="url(#ah-r)"/>
+        <text x="206" y="124" class="rd">T</text><text x="214" y="140" class="sm">motor torku</text>
+        <path d="M170 68 H530" class="k" style="stroke-width:3"/>
+        <path d="M170 140 V68" class="b th dash"/><text x="178" y="104" class="bl">r</text>
+        <path d="M170 68 H80" class="r" marker-end="url(#ah-r)"/><text x="122" y="56" class="c rd">N</text><text x="70" y="40" class="sm">kayış geri çeker</text>
+        <path d="M330 52 H430" class="b" marker-end="url(#ah-b)"/><text x="380" y="40" class="c bl">kayış kafaya doğru gider: u = r·θ</text>
+        <text x="170" y="238" class="c sm">kasnak (yarıçap r), rotor atalet J</text>
+      </svg>
+    </figure>
+  </div>
+  <div class="tur">
+    <div class="tur-k"><div class="tb"><span class="tn">6.2</span><strong>Dönme için Newton</strong></div><p class="sz">Tork = atalet × açısal ivme. Kayış, $r$ kolunda ters tork yapar.</p>$$J\ddot\theta=T-r\,N$$</div>
+    <div class="tur-k"><div class="tb"><span class="tn">6.3</span><strong>Dönmeyi düz harekete çevir</strong></div><p class="sz">Kasnak $\theta$ kadar dönerse kayış $u=r\theta$ kadar gider.</p>$$\ddot\theta=\frac{\ddot u}{r}$$</div>
+    <div class="tur-k"><div class="tb"><span class="tn">6.4</span><strong>Yerine koy, r'ye böl</strong></div><p class="sz">$J\ddot u/r = T - rN$ denklemini $r$'ye bölünce:</p>$$\frac{J}{r^2}\,\ddot u=\frac{T}{r}-N\;\Rightarrow\;\boxed{M\ddot u=F-N},\quad M=\frac{J}{r^2},\; F=\frac{T}{r}$$
+      <details class="neden"><summary>Neden J/r²?</summary><div class="nb">Yukarıdaki üç satır: $\ddot\theta=\ddot u/r$'yi tork denklemine koyup $r$'ye bölünce $J/r^2$ kütle gibi çıkar.</div></details></div>
+    <div class="tur-k mavi"><div class="tb"><span class="tn">6.5</span><strong>Sayı</strong></div><p class="sz">Saf X'te iki motor birlikte döndüğü için $J$ iki rotorun toplamı: $J\approx2\times60\ \text{g·cm}^2=1{,}2\cdot10^{-5}\ \text{kg·m}^2$, $r=6{,}4$ mm → $M\approx0{,}29$ kg (tahmin). <b>Kasnak küçük olduğu için $r^2$ paydada çok küçük;</b> küçük bir rotor bile kayışa göre "ağır" görünür. Kafanın kütlesinin üçte biri kadar.</p></div>
+  </div>
+  <div class="kanca"><span class="etik">Kanca</span><span class="t">Dönen rotor, kayışın gözünde $M=J/r^2$ kütleli bir blok.</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Neden $J/r^2$?</span><span class="pl">+</span></button><div class="ma" hidden>$J\ddot\theta=T-rN$ ve $\theta=u/r$. Yerine koyup $r$'ye bölünce $M\ddot u=F-N$, $M=J/r^2$.</div></div>
+</section>
+
+<!-- ═══════════ 7 ═══════════ -->
+<section class="bol" id="s7" data-durak="4,5">
+  <div class="bolum-bas"><span class="no">Bölüm 7</span><h2>Serbest cisim diyagramları ve Newton</h2></div>
+  <figure class="fig">
+    <svg viewBox="0 0 720 235" role="img" aria-label="İki ayrı serbest cisim diyagramı: motor bloğu M ve kafa bloğu m">
+      <path d="M24 78 H78" class="k" marker-end="url(#ah-k)"/><text x="24" y="98" class="sm">sağa pozitif</text>
+      <text x="180" y="42" class="c">Motor bloğu M</text>
+      <path d="M30 160 H340 M380 160 H700" class="k th"/>
+      <rect x="130" y="100" width="100" height="60" rx="3" class="k fk"/><text x="180" y="137" class="c" style="font-size:20px">M</text>
+      <path d="M230 118 H312" class="r" marker-end="url(#ah-r)"/><text x="276" y="108" class="c rd">F</text>
+      <path d="M130 146 H46" class="b" marker-end="url(#ah-b)"/><text x="88" y="136" class="c bl">k(u − x)</text>
+      <text x="180" y="196" class="c mo">M·ü = F − k(u − x)</text>
+      <text x="530" y="42" class="c">Kafa bloğu m</text>
+      <rect x="480" y="100" width="100" height="60" rx="3" class="k fk"/><text x="530" y="137" class="c" style="font-size:20px">m</text>
+      <path d="M580 130 H672" class="b" marker-end="url(#ah-b)"/><text x="626" y="120" class="c bl">k(u − x)</text>
+      <text x="530" y="196" class="c mo">m·ẍ = k(u − x)</text>
+    </svg>
+    <figcaption>İki blok ayrı çizilir. Mavi ok her iki blokta aynı büyüklükte, ters yönde.</figcaption>
+  </figure>
+  <div class="kartlar">
+    <article class="kart" style="border-left:4px solid var(--mavi)">
+      <h3>İşaret kuralı</h3>
+      <p>Sağa pozitif. Kayış uzarsa ($u>x$) motoru <b>geri</b> (sola), kafayı <b>ileri</b> (sağa) çeker.</p>
+      <p>Aynı kuvvet, ters yön: <b>Newton 3.</b></p>
+    </article>
+    <article class="kart">
+      <h3>Önce sözle</h3>
+      <p>"Motor tarafının kütlesi × ivmesi = motorun itmesi − kayışın geri çekmesi."</p>
+      <p>"Kafanın kütlesi × ivmesi = kayışın çekmesi."</p>
+    </article>
+    <article class="kart tam" style="background:var(--yuzey-2)">
+      <h3>Sonra denklemler (durak 5'e giriş)</h3>
+      $$M\ddot u=F-k(u-x)$$
+      $$m\ddot x=k(u-x)$$
+    </article>
+  </div>
+  <div class="kanca"><span class="etik">Kanca</span><span class="t">İki cisim, iki Newton. Kayış ikisine aynı kuvveti ters yönde uygular.</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>$u>x$ iken kayış motoru ve kafayı hangi yöne çeker?</span><span class="pl">+</span></button><div class="ma" hidden>Motoru geri (sola), kafayı ileri (sağa); büyüklükleri aynı, $k(u-x)$.</div></div>
+</section>
+
+<!-- ═══════════ 8 ═══════════ -->
+<section class="bol" id="s8" data-durak="5">
+  <div class="bolum-bas"><span class="no">Bölüm 8</span><h2>Önce basit hâl: tek kütle (motor kusursuz)</h2></div>
+  <div class="kartlar">
+    <article class="kart">
+      <h3><span class="n">8.1</span>Sezgi</h3>
+      <p>Rotor çok ağır olsaydı ($M\to\infty$) motor ne denirse <b>tam onu yapardı</b>: $u(t)$ bilinen bir fonksiyon olurdu.</p>
+    </article>
+    <article class="kart">
+      <h3><span class="n">8.2</span>Kafa denklemi tek başına</h3>
+      <p>2. mertebe yay-kütle, derste tanıdık:</p>
+      $$m\ddot x+kx=k\,u(t)$$
+    </article>
+    <article class="kart tam">
+      <h3><span class="n">8.3</span>Neden yetmiyor?</h3>
+      <p>Süspansiyon grubunun denklemiyle <b>aynı yapı</b> (onlarda yol dürtüyor, bizde motor).</p>
+      <p>Ayrıca gerçekte motor kusursuz değil: rotorun kütlesi <b>frekansı değiştiriyor.</b></p>
+    </article>
+    <article class="kart tam">
+      <h3><span class="n">8.4</span>Yan yana</h3>
+      <div class="scroll"><table class="sade">
+        <thead><tr><th></th><th>Tek kütle</th><th>İki kütle</th></tr></thead>
+        <tbody>
+          <tr><td>Motor</td><td>kusursuz, $u(t)$ bilinen</td><td>$M$ kütleli, $F$ verilir</td></tr>
+          <tr><td>Mertebe</td><td>2.</td><td>4.</td></tr>
+          <tr><td>Açısal frekans</td><td>$\omega^2=k/m$</td><td>$\omega^2=k\left(\frac1m+\frac1M\right)$</td></tr>
+          <tr><td>İlişki</td><td colspan="2">Tek kütle = büyük modelin $M\to\infty$ hâli</td></tr>
+        </tbody>
+      </table></div>
+    </article>
+  </div>
+  <div class="kanca"><span class="etik">Kanca</span><span class="t">Tek kütle = büyük modelin M → ∞ hâli. Büyük model ona bir kat ekler.</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>İki kütleli modelde $M\to\infty$ olursa $\omega^2$ ne olur?</span><span class="pl">+</span></button><div class="ma" hidden>$1/M\to0$ olur, $\omega^2\to k/m$ kalır: tek kütleli model.</div></div>
+</section>
+
+<!-- ═══════════ 9 ═══════════ -->
+<section class="bol" id="s9" data-durak="5">
+  <div class="bolum-bas"><span class="no">Bölüm 9</span><h2>İki denklemi teke indir → 4. mertebe</h2></div>
+  <p class="ozet" style="margin-bottom:4px">Her satır ayrı kart. <b style="color:var(--led-yazi)">Kırmızı</b> terim o adımda değişen yer.</p>
+  <div class="tur">
+    <div class="tur-k"><div class="tb"><span class="tn">1</span><strong>İki denklemi topla</strong></div><p class="sz">Yay terimleri birbirini götürür.</p>
+      $$M\ddot u+m\ddot x=F\;\textcolor{#C4241A}{-k(u-x)+k(u-x)}=F\quad\Rightarrow\quad \ddot u=\frac{F-m\ddot x}{M}$$
+      <details class="neden" open><summary>Neden?</summary><div class="nb">İç kuvvetler toplamda sıfır; toplam kuvvet toplam kütleyi iter.</div></details></div>
+    <div class="tur-k"><div class="tb"><span class="tn">2</span><strong>Kafa denkleminin iki kez türevini al</strong></div>
+      $$m\,x^{(4)}=k\left(\textcolor{#C4241A}{\ddot u}-\ddot x\right)$$
+      <details class="neden" open><summary>Neden?</summary><div class="nb">$\ddot u$'yu içeri sokabilmek için kafa denkleminde $\ddot u$'ya ihtiyaç var; $u$'nun kendisi değil ivmesi elimizde. $F$ sabit olduğu için türevde kaybolmaz; sorun yok.</div></details></div>
+    <div class="tur-k"><div class="tb"><span class="tn">3</span><strong>$\ddot u$'yu yerine koy</strong></div>
+      $$m\,x^{(4)}=k\left[\textcolor{#C4241A}{\frac{F-m\ddot x}{M}}-\ddot x\right]=\frac{kF}{M}-k\left(\frac mM+1\right)\ddot x$$</div>
+    <div class="tur-k"><div class="tb"><span class="tn">4</span><strong>$m$'ye böl</strong></div>
+      $$x^{(4)}+\textcolor{#C4241A}{k\left(\frac1m+\frac1M\right)}\,\ddot x=\frac{kF}{M\,m}$$</div>
+    <div class="tur-k"><div class="tb"><span class="tn">5</span><strong>Kısaltmalar</strong></div>
+      $$\omega^2=k\left(\frac1m+\frac1M\right),\qquad a=\frac{F}{M+m}$$
+      <p class="sz">Kontrol:</p>
+      $$\omega^2 a=\frac{k(M+m)}{Mm}\cdot\frac{F}{M+m}=\frac{kF}{Mm}\;\checkmark$$</div>
+  </div>
+  <div class="kutu-buyuk"><div class="f-bas">6 · Sonuç</div>$$x^{(4)}+\omega^{2}\,\ddot x=\omega^{2}a$$</div>
+  <div class="fiz">
+    <article class="kart dar"><h3>$a$ nedir?</h3><p>İki kütlenin <b>birlikte hızlandığı ortak ivme.</b> Motor kuvveti iki kütleye bölünüyor; $M/(M+m)\approx$ %42'si rotorları hızlandırmaya gidiyor (tahmin).</p></article>
+    <article class="kart dar"><h3>$\omega$ nedir?</h3><p>Kafanın <b>sallanma açısal frekansı</b>; $f=\omega/2\pi$ Hz. Ayrıca $\omega^2=k/\mu$, $\mu=\dfrac{Mm}{M+m}$ "indirgenmiş kütle".</p></article>
+    <article class="kart dar tam" style="background:var(--mavi-bg);border-color:rgba(30,95,138,.3)"><h3><span class="rozet bilgi">bilgi kutusu</span> Sönümlü hâl (çözülmez)</h3><p>Kayışa iç sönüm $c$ eklenince, $2\zeta\omega=c/\mu$ olmak üzere:</p>$$x^{(4)}+2\zeta\omega\,x^{\prime\prime\prime}+\omega^2\ddot x=\omega^2 a$$</article>
+  </div>
+  <div class="kanca"><span class="etik">Kanca</span><span class="t">İki tane 2. mertebe → birini ötekine göm → bir tane 4. mertebe.</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Neden 4. mertebe?</span><span class="pl">+</span></button><div class="ma" hidden>İki kütle, her biri 2. mertebe; birleşince 2 + 2 = 4.</div></div>
+</section>
+
+<!-- ═══════════ 10 ═══════════ -->
+<section class="bol" id="s10" data-durak="5">
+  <div class="bolum-bas"><span class="no">Bölüm 10</span><h2>Denklemi tanı</h2></div>
+  <div class="etiket-kart">
+    <div class="etk"><div class="e1">etiket 1</div><div class="e2"><b>4. mertebe</b></div><div class="e3">en yüksek türev $x^{(4)}$</div></div>
+    <div class="etk"><div class="e1">etiket 2</div><div class="e2"><b>lineer</b></div><div class="e3">$x$ ve türevleri birinci kuvvette</div></div>
+    <div class="etk"><div class="e1">etiket 3</div><div class="e2"><b>sabit katsayılı</b></div><div class="e3">$\omega^2$ bir sayı</div></div>
+    <div class="etk"><div class="e1">etiket 4</div><div class="e2"><b>homojen değil</b></div><div class="e3">sağda sabit $\omega^2 a$</div></div>
+  </div>
+  <p class="ozet" style="margin:12px 0 4px"><b>Reçete:</b> genel çözüm = homojen çözüm + özel çözüm.</p>
+  <h3>Derste öğretilen yöntemlerden hangisi?</h3>
+  <div class="scroll"><table class="sade">
+    <thead><tr><th>Yöntem</th><th>Burada</th><th>Neden</th></tr></thead>
+    <tbody>
+      <tr><td>Rasyonel kök testi</td><td><span class="rozet tahmin">gerekmiyor</span></td><td>$r^2$ parantezine alınınca doğrudan çarpanlara ayrılıyor</td></tr>
+      <tr><td>Karakteristik denklem (katlı, karmaşık kök)</td><td><span class="rozet limit">kullanılıyor</span></td><td>homojen kısım</td></tr>
+      <tr><td>Belirsiz katsayılar</td><td><span class="rozet limit">kullanılıyor</span></td><td>sağ taraf sabit</td></tr>
+      <tr><td>Parametrelerin değişimi</td><td><span class="rozet tahmin">gerekmiyor</span></td><td>çalışır ama 4. mertebede çok uzun</td></tr>
+    </tbody>
+  </table></div>
+  <div class="kanca"><span class="etik">Kanca</span><span class="t">4. mertebe, lineer, sabit katsayılı, homojen değil: genel çözüm = homojen + özel.</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Bu denklemde hangi iki yöntemi kullanacağız?</span><span class="pl">+</span></button><div class="ma" hidden>Karakteristik denklem (homojen kısım için) ve belirsiz katsayılar (sağ taraf sabit olduğu için).</div></div>
+</section>
+
+<!-- ═══════════ 11 ═══════════ -->
+<section class="bol" id="s11" data-durak="6">
+  <div class="bolum-bas"><span class="no">Bölüm 11</span><h2>Başlangıç şartları</h2></div>
+  <p class="ozet" style="margin-bottom:10px">4. mertebe → <b>4 şart.</b> Her biri fiziksel bir cümle.</p>
+  <div class="ic-izgara">
+    <div class="ic-k"><svg data-ic="1" viewBox="0 0 220 110" role="img" aria-label="Kafa başlangıç noktasında"></svg><div class="ik">$x(0)=0$</div><div class="id">Kafa başlangıç noktasında.</div></div>
+    <div class="ic-k"><svg data-ic="2" viewBox="0 0 220 110" role="img" aria-label="Kafa duruyor"></svg><div class="ik">$x'(0)=0$</div><div class="id">Kafa duruyor.</div></div>
+    <div class="ic-k"><svg data-ic="3" viewBox="0 0 220 110" role="img" aria-label="Kayış gevşemiş: u eşittir x"></svg><div class="ik">$x''(0)=0$</div><div class="id">Kayış henüz uzamamış ($u=x$), kafayı çeken kuvvet yok → ivme yok.</div></div>
+    <div class="ic-k"><svg data-ic="4" viewBox="0 0 220 110" role="img" aria-label="Kayışın uzama hızı sıfır"></svg><div class="ik">$x'''(0)=0$</div><div class="id">Kayışın uzama hızı sıfır ($\dot u=\dot x$) → ivme de değişmiyor.</div></div>
+  </div>
+  <div class="kanca"><span class="etik">Kanca</span><span class="t">Her şart bir cümle: yer, hız, kayış gerilmemiş, kayış gerilmeye başlamamış.</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>$x''(0)=0$ neden?</span><span class="pl">+</span></button><div class="ma" hidden>Kayış gerilmemiş, kafaya kuvvet yok; kuvvet yoksa ivme de yok.</div></div>
+</section>
+
+<!-- ═══════════ 12 ═══════════ -->
+<section class="bol" id="s12" data-durak="7">
+  <div class="bolum-bas"><span class="no">Bölüm 12</span><h2>Elle çözüm, tahtaya yazar gibi</h2></div>
+  <div class="tahta"><div class="tb"><span class="tn">1</span><strong>Homojen kısım</strong></div>
+    <p>Sağı 0 yap, $x=e^{rt}$ dene:</p>
+    $$r^4+\omega^2r^2=0\;\Rightarrow\;r^2\,(r^2+\omega^2)=0$$
+    <p><b>$r=0$ iki katlı</b> → katlı kök kuralı: 1 ve $t$ → $C_1+C_2t$. <b>$r=\pm i\omega$</b> ($\alpha=0,\ \beta=\omega$) → karmaşık kök kuralı: $C_3\cos\omega t+C_4\sin\omega t$.</p>
+    $$x_h=C_1+C_2t+C_3\cos\omega t+C_4\sin\omega t$$
+    <p class="dim">4. mertebe → 4 sabit ✓</p></div>
+  <div class="tahta"><div class="tb"><span class="tn">2</span><strong>Özel kısım (belirsiz katsayılar)</strong></div>
+    <p>Sağ taraf sabit → normalde $x_p=A$. Ama sabit $x_h$'de var ($C_1$) → $t$ ile çarp → $At$, o da var ($C_2t$) → bir daha $t$ ile çarp → <b>$x_p=At^2$</b>. Kural: kök 0 kaç katlıysa $t$'nin o kuvveti.</p>
+    <p>Yerine koy: $x_p''=2A$, $x_p^{(4)}=0$:</p>
+    $$\omega^2\cdot 2A=\omega^2a\;\Rightarrow\;A=\frac a2$$</div>
+  <div class="tahta"><div class="tb"><span class="tn">3</span><strong>Genel çözüm</strong></div>
+    $$x=\frac{at^2}{2}+C_1+C_2t+C_3\cos\omega t+C_4\sin\omega t$$</div>
+  <div class="tahta"><div class="tb"><span class="tn">4</span><strong>Şartlar</strong></div>
+    <p>Türevleri yaz, $t=0$ koy:</p>
+    $$\begin{aligned}x'&=at+C_2-C_3\omega\sin\omega t+C_4\omega\cos\omega t\\ x''&=a-C_3\omega^2\cos\omega t-C_4\omega^2\sin\omega t\\ x'''&=C_3\omega^3\sin\omega t-C_4\omega^3\cos\omega t\end{aligned}$$
+    $$\begin{aligned}x(0)=0&\;\Rightarrow\;C_1+C_3=0\\ x'(0)=0&\;\Rightarrow\;C_2+\omega C_4=0\\ x''(0)=0&\;\Rightarrow\;C_3=a/\omega^2\\ x'''(0)=0&\;\Rightarrow\;C_4=0\;\Rightarrow\;C_2=0,\ C_1=-a/\omega^2\end{aligned}$$</div>
+  <div class="kutu-buyuk"><div class="f-bas">5 · Sonuç</div>$$x(t)=\frac{a\,t^2}{2}-\frac{a}{\omega^2}\left(1-\cos\omega t\right)$$</div>
+  <p class="dogru-not">Doğrulama: sympy dsolve ile aynı; iki ana denkleme geri konunca sağlıyor.</p>
+  <div class="kanca"><span class="etik">Kanca · 3 kural</span><span class="t">Katlı kök → 1, t · Karmaşık kök → cos, sin · Çakışma → t ile çarp.</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Özel çözümde neden $A$ değil $At^2$?</span><span class="pl">+</span></button><div class="ma" hidden>Sabit ve $t$ homojen çözümde zaten var (0 iki katlı kök), o yüzden iki kez $t$ ile çarpılır.</div></div>
+</section>
+
+<!-- ═══════════ 13 ═══════════ -->
+<section class="bol" id="s13" data-durak="8">
+  <div class="bolum-bas"><span class="no">Bölüm 13</span><h2>Yorumla ve canlı deney</h2></div>
+  <div class="kartlar">
+    <article class="kart">
+      <h3><span class="n">13.1</span>Sonucun iki parçası</h3>
+      <div class="kutu-buyuk" style="margin:6px 0 10px;padding:6px 12px">$$x(t)=\textcolor{#FFFFFF}{\frac{a t^2}{2}}\textcolor{#FF6B61}{-\frac{a}{\omega^2}(1-\cos\omega t)}$$</div>
+      <p><b>Düzgün hızlanma</b> (beyaz terim): iki kütlenin ortak hareketi, grafikte kesikli çizgi.</p>
+      <p><b>Sallanma</b> (kırmızı terim): kafa bu çizginin etrafında, geride, 0 ile $2a/\omega^2$ arasında salınır.</p>
+    </article>
+    <figure class="fig">
+      <div class="cv-sar"><canvas id="cv-iki" data-ar="2.1" data-ar-m="0.95" role="img" aria-label="Sonucun iki parçası: ortak düzgün hızlanma ve sallanma"></canvas></div>
+      <figcaption>Varsayılan değerlerle (a = 20 m/s², f = 60 Hz).</figcaption>
+    </figure>
+    <article class="kart tam">
+      <h3><span class="n">13.2</span>Hızlanma bitince</h3>
+      <p>Hızlanma $t_1$ sürüp bitince kafa serbest sallanır. <b>En kötü:</b> dalga ivmeyle doğru, frekansın karesiyle ters orantılı.</p>
+      <p><b>$t_1$ periyodun tam katıysa dalga sıfır:</b> kafa sallanmadan sabit hıza geçer. P1S'in titreşim kalibrasyonu (input shaping) bu fikre dayanır: makine kendi $\omega$'sını ölçer, motor komutunu buna göre düzenler.</p>
+      $$A=\frac{2a}{\omega^2}\left|\sin\frac{\omega t_1}{2}\right|$$
+      $$\omega t_1=2\pi n\;\Rightarrow\;A=0$$
+    </article>
+    <article class="kart tam">
+      <h3><span class="n">13.3</span>Hız sınırı</h3>
+      <p>Dalga $A_{izin}$'i geçmesin:</p>
+      $$a_{max} = \frac{A_{izin}\,\omega^2}{2}$$
+      <p>$s$ uzunluğundaki çizgide yarı yolda hızlanıp yarı yolda yavaşlarsan $v^2=a\cdot s$:</p>
+      $$v(s) = \min\left(500\ \text{mm/s},\ \sqrt{a_{max}\, s}\right)$$
+    </article>
+  </div>
+
+  <div class="sim-kutu canli" id="canli">
+    <div class="sim-bas"><span class="sim-ad">CANLI DENEY · iki kütleli sistem</span><span class="sim-ipucu">RK4 · dt = 10 µs · A_izin = 0,02 mm</span></div>
+    <div class="sim-kontroller">
+      <div class="sim-ctrl"><label for="c-a"><span>İvme a</span><strong id="o-a"></strong></label><input type="range" id="c-a" min="1" max="20" step="0.5" value="20"></div>
+      <div class="sim-ctrl"><label for="c-m"><span>Kafa kütlesi m</span><strong id="o-m"></strong></label><input type="range" id="c-m" min="0.2" max="1" step="0.01" value="0.4"></div>
+      <div class="sim-ctrl"><label for="c-M"><span>Rotor eşdeğer kütle M</span><strong id="o-M"></strong></label><input type="range" id="c-M" min="0.05" max="0.5" step="0.01" value="0.29"></div>
+      <div class="sim-ctrl"><label for="c-k"><span>Kayış sertliği k</span><strong id="o-k"></strong></label><input type="range" id="c-k" min="5000" max="60000" step="1" value="23893"></div>
+      <div class="sim-ctrl"><label for="c-t"><span>Hızlanma süresi t₁</span><strong id="o-t"></strong></label><input type="range" id="c-t" min="5" max="60" step="0.01" value="20"></div>
+      <div class="sim-ctrl"><label for="c-z"><span>Sönüm ζ <em style="font-style:normal;color:#9AA3AE">(0 = elle çözüm)</em></span><strong id="o-z"></strong></label><input type="range" id="c-z" min="0" max="0.2" step="0.005" value="0"></div>
+    </div>
+    <div class="tuslar" style="margin-top:12px">
+      <button class="tus koyu kucuk" type="button" id="b-periyot"><span class="led"></span>t₁'i periyoda eşitle</button>
+      <button class="tus koyu kucuk" type="button" id="b-sifirla">Varsayılana dön</button>
+    </div>
+    <div class="sim-metrikler">
+      <div class="sim-metrik"><div class="mk">f = ω/2π</div><div class="mv v-mavi"><span id="r-f"></span> <small>Hz</small></div></div>
+      <div class="sim-metrik"><div class="mk">Periyot</div><div class="mv v-mavi"><span id="r-T"></span> <small>ms</small></div></div>
+      <div class="sim-metrik"><div class="mk">En kötü genlik 2a/ω²</div><div class="mv v-amber"><span id="r-A2"></span> <small>mm</small></div></div>
+      <div class="sim-metrik"><div class="mk">Bu t₁ için genlik</div><div class="mv v-led"><span id="r-A"></span> <small>mm</small></div></div>
+      <div class="sim-metrik"><div class="mk">a_max (A_izin 0,02 mm)</div><div class="mv v-ok"><span id="r-am"></span> <small>m/s²</small></div></div>
+      <div class="sim-metrik"><div class="mk">Hız, 20 mm çizgi</div><div class="mv v-ok"><span id="r-v20"></span> <small>mm/s</small></div></div>
+      <div class="sim-metrik"><div class="mk">Hız, 100 mm çizgi</div><div class="mv v-ok"><span id="r-v100"></span> <small>mm/s</small></div></div>
+    </div>
+    <div class="izg-2">
+      <div>
+        <div class="bsl"><span>Kafanın sapması x − x_cm (mm) · zaman (ms)</span><i id="r-leg"></i></div>
+        <div class="sim-tuval-sar"><canvas id="cv-main" data-ar="2.0" data-ar-m="1.3" role="img" aria-label="Kafanın ağırlık merkezine göre sapması, zamana karşı. t₁ dikey çizgiyle işaretli."></canvas></div>
+      </div>
+      <div>
+        <div class="bsl"><span>Küçük animasyon · yavaş çekim</span><button class="tus koyu kucuk" type="button" id="b-anim" aria-pressed="true" style="height:26px;font-size:12px;padding:0 10px 1px">Duraklat</button></div>
+        <div class="sim-tuval-sar"><canvas id="cv-anim" data-ar="3.0" data-ar-m="2.2" role="img" aria-label="İki blok ve aralarında yay; sapma büyütülmüş, yavaş çekimde sallanıyor"></canvas></div>
+        <div class="bsl">Genlik A(t₁) · mevcut t₁ işaretli</div>
+        <div class="sim-tuval-sar"><canvas id="cv-amp" data-ar="2.4" data-ar-m="1.7" role="img" aria-label="Genlik A, t₁'e göre: mutlak sinüs tümsekleri, sıfırlar periyodun katlarında"></canvas></div>
+      </div>
+    </div>
+    <p class="canli-not">Hesap ζ = 0 için elle çözümle çakışmalıdır (mavi kesikli eğri: −(a/ω²)(1 − cos ωt), yalnız hızlanma evresinde). Sağdaki A(t₁) eğrisi ζ = 0 içindir.</p>
+  </div>
+  <div class="kanca"><span class="etik">Kanca</span><span class="t">Dalga ∝ ivme / frekans². Fren süresi bir sallanma turuna denk gelirse dalga sıfır.</span></div>
+  <div class="mini"><button class="mq" type="button" aria-expanded="false"><span class="lb">Mini kontrol</span><span>Kayış daha sert olsa dalga ne olur?</span><span class="pl">+</span></button><div class="ma" hidden>$\omega$ büyür, $2a/\omega^2$ küçülür, dalga azalır; daha yüksek ivme kullanılabilir.</div></div>
+</section>
+
+<!-- ═══════════ 14 ═══════════ -->
+<section class="bol" id="s14" data-durak="8">
+  <div class="bolum-bas"><span class="no">Bölüm 14</span><h2>Hoca sorarsa: tekrar kartları</h2></div>
+  <p class="ozet" style="margin-bottom:10px">Soruyu oku, cevabı kafanda kur, sonra karta tıkla.</p>
+  <div class="flip-izgara">
+    <button class="flip" type="button" aria-expanded="false"><span class="fq">Neden 4. mertebe?</span><span class="fa">İki kütle, 2 + 2.</span><span class="fh">cevap için tıkla</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="fq">Neden $t^2$ denedin?</span><span class="fa">Sabit ve $t$ homojen çözümde var (0 iki katlı kök).</span><span class="fh">cevap için tıkla</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="fq">$x''(0)=0$ neden?</span><span class="fa">Kayış gerilmemiş, kafaya kuvvet yok.</span><span class="fh">cevap için tıkla</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="fq">Motor neden sabit kuvvet?</span><span class="fa">En sert hızlanmada tork sınırında.</span><span class="fh">cevap için tıkla</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="fq">Sönümü neden attın?</span><span class="fa">En kötü durum; sönümlü hâl ode45 ile.</span><span class="fh">cevap için tıkla</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="fq">$M$ nereden çıktı?</span><span class="fa">$J\ddot\theta=T-rN$, $\theta=u/r$ → $M=J/r^2$.</span><span class="fh">cevap için tıkla</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="fq">$k$ nereden çıktı?</span><span class="fa">$dx$ dilimi, Hooke, $k=EA/L$; iki yan paralel.</span><span class="fh">cevap için tıkla</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="fq">Neden parametrelerin değişimi değil?</span><span class="fa">Sağ taraf sabit, belirsiz katsayılar kısa.</span><span class="fh">cevap için tıkla</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="fq">Tek kütleli modelle ilişkisi?</span><span class="fa">$M\to\infty$ özel hâli.</span><span class="fh">cevap için tıkla</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="fq">Gerçekte neye yarıyor?</span><span class="fa">Input shaping; ivme ve hız sınırı.</span><span class="fh">cevap için tıkla</span></button>
+    <button class="flip" type="button" aria-expanded="false"><span class="fq">Bu model neyi bilmiyor?</span><span class="fa">$f$ ve $\zeta$ ölçülmedi (ringing test baskısıyla ölçülecek: $f=v\cdot N/D$), kütleler tahmin.</span><span class="fh">cevap için tıkla</span></button>
+  </div>
+</section>
+
+<!-- ═══════════ 15 ═══════════ -->
+<section class="bol" id="s15" data-durak="8">
+  <div class="bolum-bas"><span class="no">Bölüm 15</span><h2>Sayılar: ölçülen mi, tahmin mi?</h2></div>
+  <div class="kart" style="padding:10px 14px">
+    <div class="scroll"><table class="sade">
+      <thead><tr><th>Büyüklük</th><th>Değer</th><th>Durum</th></tr></thead>
+      <tbody>
+        <tr><td>P1S en yüksek ivme</td><td class="m">20 000 mm/s²</td><td><span class="rozet limit">üretici sınırı</span></td></tr>
+        <tr><td>P1S en yüksek hız</td><td class="m">500 mm/s</td><td><span class="rozet limit">üretici sınırı</span></td></tr>
+        <tr><td>$J$ (iki rotor)</td><td class="m">≈ 2 × 60 g·cm²</td><td><span class="rozet tahmin">tahmin</span> (tipik NEMA17)</td></tr>
+        <tr><td>$r$</td><td class="m">≈ 6,4 mm</td><td><span class="rozet bilgi">20 dişli GT2</span></td></tr>
+        <tr><td>$M$</td><td class="m">≈ 0,29 kg</td><td><span class="rozet tahmin">tahmin</span></td></tr>
+        <tr><td>$m$</td><td class="m">≈ 0,4 kg</td><td><span class="rozet tahmin">tahmin</span></td></tr>
+        <tr><td>$f$</td><td class="m">60 Hz varsayıldı</td><td><span class="rozet yok">ölçülmedi</span></td></tr>
+        <tr><td>$\zeta$</td><td class="m">—</td><td><span class="rozet yok">ölçülmedi</span></td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="kanca"><span class="etik">Örnek</span><span class="t">60 Hz, A_izin = 0,02 mm: 20 m/s²'de dalga ≈ 0,28 mm; a_max ≈ 1,42 m/s²; 100 mm çizgide ≈ 377 mm/s.</span></div>
+</section>
+
+</main>
+
+<footer class="alt-bar">
+  <div class="alt-ic">
+    <div class="kaynak">
+      <strong>Kaynaklar</strong>
+      <ul>
+        <li>Wang ve ark. 2018 (GT2 kayış rijitliği), Robotics 7(4):75</li>
+        <li>Klipper Resonance Compensation (ringing testi, f = v·N/D)</li>
+        <li>MAT 219 derste öğretilen yöntemler (buders.com yüksek mertebe)</li>
+      </ul>
+    </div>
+    <div class="alt-sag">Elle çözüm sympy ile doğrulandı · kütleler ve frekans tahmindir</div>
+  </div>
+</footer>
+
+<script src="katex/katex.min.js"></script>
+<script src="app.js"></script>
+<!-- filigran:imza -->
+<style>
+.imza-filigran{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;user-select:none;-webkit-user-select:none;z-index:2147483647;opacity:0.1;mix-blend-mode:difference}
+.imza-filigran svg{width:min(75vw,1100px);height:auto;max-height:70vh}
+.imza-filigran .imza-dikey{display:none}
+@media (orientation:portrait){.imza-filigran .imza-yatay{display:none}.imza-filigran .imza-dikey{display:block}}
+@media print{.imza-filigran{position:fixed}}
+</style>
+<div class="imza-filigran" aria-hidden="true"><svg class="imza-yatay" role="presentation" focusable="false" xmlns="http://www.w3.org/2000/svg" width="810.1" height="219.5" viewBox="123.8 632.4 810.1 219.5"><g opacity="1.0" transform="rotate(0.0 540 763)"><path d="m 229.64695,838.1902 c -28.21239,-3.2098 -55.39673,-14.47437 -79.59405,-28.68639 5.5881,-23.01198 46.3056,-14.07494 66.64091,-19.18322 57.14684,-4.54492 114.53225,-1.17708 171.23857,6.60401 17.907,-9.94897 35.84642,-20.48944 51.738,-33.34806 -6.24911,-12.35199 2.03886,-15.69175 5.13999,-3.99025 12.8283,-9.13706 20.67389,-15.88414 1.97151,-20.5016 -1.56369,-13.17983 19.42334,13.79607 26.18341,-5.41954 8.62425,-13.50049 29.65009,-17.36865 17.45439,3.80227 17.28126,-3.86457 35.74487,-6.01417 52.13923,-12.46291 47.23492,-29.81556 93.83784,-61.50974 144.83663,-84.60503 14.26931,7.39684 -23.65287,27.81565 -31.39554,37.38877 -32.02798,25.11844 -70.91803,38.31944 -108.98998,50.99549 -18.25053,13.139 -50.52872,32.76553 -40.07324,59.34117 23.13375,13.58205 51.97621,-5.74375 71.58756,-19.02118 14.94535,-8.59863 43.18154,-34.18747 54.46669,-27.60201 -19.18161,20.37182 -50.1535,25.74906 -67.39676,47.56009 9.02914,21.68025 44.48757,-5.26035 61.72589,-8.29655 20.67656,-5.18166 41.91626,-31.15528 57.31029,-31.87157 -16.31502,17.41229 -42.69405,28.98447 -52.04779,51.06234 22.66505,9.7762 50.45473,-5.88627 68.57582,-20.93314 50.18168,-35.92715 107.34506,-60.37376 164.63762,-82.42919 13.70918,-7.54586 60.13018,-13.73363 38.91642,13.54915 -36.74187,40.29397 -80.65828,78.37586 -135.61696,89.58381 -50.95197,14.51447 -104.6765,13.69494 -157.23404,14.61205 -74.12135,-0.32183 -148.23418,-4.52537 -221.88014,-12.94711 -49.72964,23.0733 -104.72531,42.49286 -160.33443,36.7986 z M 282.5,832.2161 c 33.6668,-6.18896 67.92751,-16.85618 97.83666,-32.449 -70.52248,-9.43052 -142.58991,-11.27181 -212.98013,-0.0567 -35.57598,6.7064 18.61635,22.79002 31.11709,27.62417 26.96408,9.31761 56.12271,9.69542 84.02638,4.8815 z m 372,-21.4819 c 10.07465,-5.01079 56.24657,7.37072 37.96077,-11.2698 -17.42587,-5.35204 -49.25816,22.28988 -65.68882,2.47957 -1.63471,-13.40258 21.83902,-27.88641 -2.68815,-15.0937 -18.02293,5.01182 -60.1575,31.73396 -63.72546,1.27944 -12.75122,-1.59859 -45.34992,23.68442 -59.52361,1.55501 -12.74632,-23.83254 20.47011,-46.38233 28.8893,-57.41179 -14.54031,3.77235 -30.55884,5.34398 -44.30306,10.71274 -15.2103,20.59079 -42.62204,20.74521 -60.5704,37.67469 -8.36804,7.11973 -41.22775,19.85991 -13.47486,19.16218 79.11081,7.71226 158.72478,11.86774 238.20115,11.10411 z m 76.90008,-7.5094 c 44.36369,-7.2374 89.42789,-20.48427 123.48987,-51.25641 18.56964,-16.43079 40.23341,-31.96856 52.11005,-53.9413 -20.16099,-11.43139 -47.17894,7.21004 -68.00857,13.87756 -30.46455,13.7157 -61.98085,25.76213 -90.63137,43.05124 -10.11572,20.3735 -43.06886,26.55375 -48.42469,45.67281 8.68438,6.8571 21.39829,3.19128 31.46471,2.5961 z m -35.43457,-14.13482 c 9.53094,-10.34284 -15.69741,9.71657 0,0 z M 724.75,771.95967 c 24.86605,-21.03581 -34.89278,24.87669 -3.44004,2.60563 z M 460.53588,758.56113 c 11.22599,-3.64274 30.40094,-21.96975 7.60653,-13.11169 -4.47087,3.27537 -25.12998,21.8305 -7.60653,13.11169 z m 20.39157,-18.48221 c 13.72235,-6.11022 12.14531,-25.88703 -1.35815,-6.88581 -4.57553,4.6712 -12.34627,9.9799 1.35815,6.88581 z m 96.39985,-24.81709 c 43.21188,-13.41805 82.28642,-39.47191 112.86907,-72.3153 -44.96357,19.95592 -85.25807,49.35065 -127.32561,74.73849 -16.71098,10.22399 12.83208,-2.65088 14.45654,-2.42319 z" fill="#ffffff" stroke="#ffffff" stroke-width="3.0" stroke-linejoin="round"/></g></svg><svg class="imza-dikey" role="presentation" focusable="false" xmlns="http://www.w3.org/2000/svg" width="642.0" height="520.1" viewBox="200.2 492.6 642.0 520.1"><g opacity="1.0" transform="rotate(-30.0 540 763)"><path d="m 229.64695,838.1902 c -28.21239,-3.2098 -55.39673,-14.47437 -79.59405,-28.68639 5.5881,-23.01198 46.3056,-14.07494 66.64091,-19.18322 57.14684,-4.54492 114.53225,-1.17708 171.23857,6.60401 17.907,-9.94897 35.84642,-20.48944 51.738,-33.34806 -6.24911,-12.35199 2.03886,-15.69175 5.13999,-3.99025 12.8283,-9.13706 20.67389,-15.88414 1.97151,-20.5016 -1.56369,-13.17983 19.42334,13.79607 26.18341,-5.41954 8.62425,-13.50049 29.65009,-17.36865 17.45439,3.80227 17.28126,-3.86457 35.74487,-6.01417 52.13923,-12.46291 47.23492,-29.81556 93.83784,-61.50974 144.83663,-84.60503 14.26931,7.39684 -23.65287,27.81565 -31.39554,37.38877 -32.02798,25.11844 -70.91803,38.31944 -108.98998,50.99549 -18.25053,13.139 -50.52872,32.76553 -40.07324,59.34117 23.13375,13.58205 51.97621,-5.74375 71.58756,-19.02118 14.94535,-8.59863 43.18154,-34.18747 54.46669,-27.60201 -19.18161,20.37182 -50.1535,25.74906 -67.39676,47.56009 9.02914,21.68025 44.48757,-5.26035 61.72589,-8.29655 20.67656,-5.18166 41.91626,-31.15528 57.31029,-31.87157 -16.31502,17.41229 -42.69405,28.98447 -52.04779,51.06234 22.66505,9.7762 50.45473,-5.88627 68.57582,-20.93314 50.18168,-35.92715 107.34506,-60.37376 164.63762,-82.42919 13.70918,-7.54586 60.13018,-13.73363 38.91642,13.54915 -36.74187,40.29397 -80.65828,78.37586 -135.61696,89.58381 -50.95197,14.51447 -104.6765,13.69494 -157.23404,14.61205 -74.12135,-0.32183 -148.23418,-4.52537 -221.88014,-12.94711 -49.72964,23.0733 -104.72531,42.49286 -160.33443,36.7986 z M 282.5,832.2161 c 33.6668,-6.18896 67.92751,-16.85618 97.83666,-32.449 -70.52248,-9.43052 -142.58991,-11.27181 -212.98013,-0.0567 -35.57598,6.7064 18.61635,22.79002 31.11709,27.62417 26.96408,9.31761 56.12271,9.69542 84.02638,4.8815 z m 372,-21.4819 c 10.07465,-5.01079 56.24657,7.37072 37.96077,-11.2698 -17.42587,-5.35204 -49.25816,22.28988 -65.68882,2.47957 -1.63471,-13.40258 21.83902,-27.88641 -2.68815,-15.0937 -18.02293,5.01182 -60.1575,31.73396 -63.72546,1.27944 -12.75122,-1.59859 -45.34992,23.68442 -59.52361,1.55501 -12.74632,-23.83254 20.47011,-46.38233 28.8893,-57.41179 -14.54031,3.77235 -30.55884,5.34398 -44.30306,10.71274 -15.2103,20.59079 -42.62204,20.74521 -60.5704,37.67469 -8.36804,7.11973 -41.22775,19.85991 -13.47486,19.16218 79.11081,7.71226 158.72478,11.86774 238.20115,11.10411 z m 76.90008,-7.5094 c 44.36369,-7.2374 89.42789,-20.48427 123.48987,-51.25641 18.56964,-16.43079 40.23341,-31.96856 52.11005,-53.9413 -20.16099,-11.43139 -47.17894,7.21004 -68.00857,13.87756 -30.46455,13.7157 -61.98085,25.76213 -90.63137,43.05124 -10.11572,20.3735 -43.06886,26.55375 -48.42469,45.67281 8.68438,6.8571 21.39829,3.19128 31.46471,2.5961 z m -35.43457,-14.13482 c 9.53094,-10.34284 -15.69741,9.71657 0,0 z M 724.75,771.95967 c 24.86605,-21.03581 -34.89278,24.87669 -3.44004,2.60563 z M 460.53588,758.56113 c 11.22599,-3.64274 30.40094,-21.96975 7.60653,-13.11169 -4.47087,3.27537 -25.12998,21.8305 -7.60653,13.11169 z m 20.39157,-18.48221 c 13.72235,-6.11022 12.14531,-25.88703 -1.35815,-6.88581 -4.57553,4.6712 -12.34627,9.9799 1.35815,6.88581 z m 96.39985,-24.81709 c 43.21188,-13.41805 82.28642,-39.47191 112.86907,-72.3153 -44.96357,19.95592 -85.25807,49.35065 -127.32561,74.73849 -16.71098,10.22399 12.83208,-2.65088 14.45654,-2.42319 z" fill="#ffffff" stroke="#ffffff" stroke-width="3.0" stroke-linejoin="round"/></g></svg></div>
+<script>(function(){var t=function(c){return!c||c==='transparent'||/rgba\(.*,\s*0\)$/.test(c)},h=document.documentElement,b=document.body;if(t(getComputedStyle(h).backgroundColor)&&(!b||t(getComputedStyle(b).backgroundColor)))h.style.backgroundColor='#fff'})()</script>
+<!-- /filigran:imza -->
+<!--dunnot-ek--><a id="dunnot-geri" href="../../" aria-label="dun.not ana sayfa"><span aria-hidden="true">&larr;</span> dun<b>.</b>not</a><style>#dunnot-geri{position:fixed;left:10px;bottom:10px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;font:600 12px/1 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:.01em;padding:8px 11px;border-radius:8px;color:#202428;background:#F7F2E6;text-decoration:none;box-shadow:0 0 0 1px #CBBFA5,0 6px 14px -8px rgba(40,30,15,.55);opacity:.92}#dunnot-geri b{color:#FF2D20;font-weight:700;margin:0 -3px}#dunnot-geri:hover{opacity:1}@media print{#dunnot-geri{display:none}}</style><script src="../../js/sayac.js"></script><!--/dunnot-ek-->
+</body>
+</html>
