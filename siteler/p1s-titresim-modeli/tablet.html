@@ -1,0 +1,966 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P1S.tablet · Sunum Rehberi &amp; 2 sn Hoca Savunma Panosu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23202428'/%3E%3Ccircle cx='24' cy='8' r='4' fill='%23FF2D20'/%3E%3Ctext x='6' y='23' font-family='Georgia,serif' font-size='18' fill='%23F7F2E6'%3Ex%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="katex/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="tablet.css">
+</head>
+<body>
+
+<header class="ust-bar" id="ust-bar">
+  <div class="ust-ic">
+    <div class="ust-satir">
+      <div class="marka-grup">
+        <a class="logo" href="#top" id="logo-btn">P1S<i>.</i>tablet</a>
+        <span class="alt-etiket">Dr. Osman Yeler · 2 sn Pano</span>
+      </div>
+      <div class="hizli-linkler">
+        <a class="link-hap" href="sunum.html">Tahta Sunumu</a>
+        <a class="link-hap" href="index.html">Tam Öğrenme</a>
+      </div>
+    </div>
+
+    <nav class="sekme-bar" role="tablist" aria-label="Tablet bölümleri">
+      <button class="sekme-btn" type="button" role="tab" id="btn-girizgah" data-tab="girizgah" aria-selected="true">
+        <span class="s-no">1</span><span>Benim Girizgâh (0–1–2)</span>
+      </button>
+      <button class="sekme-btn" type="button" role="tab" id="btn-tahta" data-tab="tahta" aria-selected="false">
+        <span class="s-no">2</span><span>Tahtaya Yaz (3–15)</span>
+      </button>
+      <button class="sekme-btn" type="button" role="tab" id="btn-hoca" data-tab="hoca" aria-selected="false">
+        <span class="s-no">3</span><span>Hoca Sorarsa (2 sn)</span>
+      </button>
+    </nav>
+
+    <div class="arama-sar">
+      <div class="arama-kutu">
+        <span class="arama-ikon" aria-hidden="true">⌕</span>
+        <input
+          id="arama-input"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="2 sn arama: corexy, 4. mertebe, t^2, kütleli, J/r, matlab, sönüm..."
+          aria-label="Tüm kartlarda anlık arama">
+        <button class="temizle-btn" id="arama-temizle" type="button" hidden>Temizle</button>
+      </div>
+      <div class="etiket-serit" aria-label="Hızlı arama etiketleri">
+        <button class="tag-chip" type="button" data-q="4. mertebe">4. mertebe</button>
+        <button class="tag-chip" type="button" data-q="J/r²">J/r²</button>
+        <button class="tag-chip" type="button" data-q="k=EA/L">k=EA/L</button>
+        <button class="tag-chip" type="button" data-q="kütleli kayış">kütleli kayış</button>
+        <button class="tag-chip" type="button" data-q="t²">t²</button>
+        <button class="tag-chip" type="button" data-q="x''(0)=0">x''(0)=0</button>
+        <button class="tag-chip" type="button" data-q="MATLAB">MATLAB</button>
+        <button class="tag-chip" type="button" data-q="input shaping">input shaping</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="kap" id="top">
+
+  <!-- ═══════════ ANLIK ARAMA SONUÇLARI ═══════════ -->
+  <section id="search-results" class="arama-sonuc" hidden aria-live="polite">
+    <div class="arama-baslik">
+      <div class="arama-bilgi" id="arama-bilgi">0 sonuç</div>
+      <button class="kucuk-btn" type="button" id="sonuc-kapat">Aramayı Kapat</button>
+    </div>
+    <div class="sonuc-liste" id="sonuc-liste"></div>
+  </section>
+
+  <!-- ═══════════ TAB 1: BENİM GİRİZGÂH (0-1-2) ═══════════ -->
+  <section class="panel" id="tab-girizgah" role="tabpanel" aria-labelledby="btn-girizgah">
+    <div class="girizgah-ust">
+      <div class="sure-kutu">
+        <span class="led-nokta" aria-hidden="true"></span>
+        <strong>Süre hedefi: ~3–3,5 dk · Slayt 1 → 4</strong>
+      </div>
+      <div class="sayi-serit">
+        <span class="sayi-hap"><b>300</b> mm/s</span>
+        <span class="sayi-hap"><b>15</b> ms</span>
+        <span class="sayi-hap"><b>20 000</b> mm/s²</span>
+        <span class="sayi-hap"><b>500</b> mm/s</span>
+        <span class="sayi-hap"><b>GT2</b> 6 mm</span>
+        <span class="sayi-hap"><b>8</b> durak</span>
+      </div>
+    </div>
+
+    <div class="slayt-izgara">
+      <!-- Slayt 1 -->
+      <article class="slayt-kart">
+        <header class="slayt-bas">
+          <div>
+            <span class="slayt-no">Slayt 1 · Bölüm 0</span>
+            <h2>Giriş: Köşede Sallanan Kafa</h2>
+          </div>
+          <span class="sure-etiket">~30 sn</span>
+        </header>
+        <div class="cue-blok cue-tahta">
+          <div class="cue-etiket">Tahtada göster</div>
+          <p><code>Oynat</code> / <code>Yavaş çekim</code> → motor dururken kafanın sallandığını ve duvardaki <b>kırmızı dalgayı</b> işaret et.</p>
+        </div>
+        <div class="cue-blok cue-soyle">
+          <div class="cue-etiket">Ne söyle</div>
+          <ol>
+            <li>P1S gibi hızlı yazıcıda kafa köşede aniden durunca <b>motor durur ama kafa durmaz</b>.</li>
+            <li>Nozul akmaya devam ettiği için duvarda ince dalgalar kalır (<b>ringing / ghosting</b>).</li>
+            <li><b>Kanca:</b> <em>“Kayış yay gibi esner; motor durur, kafa durmaz.”</em></li>
+            <li><b>Asıl soru:</b> Ne kadar sallanır, ivme ve hızı nasıl sınırlar?</li>
+          </ol>
+        </div>
+        <div class="cue-blok cue-hoca">
+          <div class="cue-etiket">Hoca sorarsa</div>
+          <p><b>“Kayış neden zikzak çizildi?”</b> → “Çelik gibi rijit değil, mikron düzeyinde esneyen sert bir yay olduğunu göstermek için.”</p>
+        </div>
+      </article>
+
+      <!-- Slayt 2 -->
+      <article class="slayt-kart">
+        <header class="slayt-bas">
+          <div>
+            <span class="slayt-no">Slayt 2 · Bölüm 1</span>
+            <h2>Kayış, İvme &amp; Gerçek Ringing</h2>
+          </div>
+          <span class="sure-etiket">~45 sn</span>
+        </header>
+        <div class="cue-blok cue-tahta">
+          <div class="cue-etiket">Tahtada göster</div>
+          <p>GT2 kayış kesiti → Köşe şeması ve <code>20 000 mm/s²</code> → Sağdaki <b>gerçek ringing fotoğrafını</b> (yukarı çıktıkça ivme ve dalga artar) göster.</p>
+        </div>
+        <div class="cue-blok cue-soyle">
+          <div class="cue-etiket">Ne söyle</div>
+          <ol>
+            <li><b>Kayış:</b> GT2 6 mm, cam elyafı telli kauçuk → küçük ama sert bir yay.</li>
+            <li><b>Suçlu hız değil ivme:</b> 300 mm/s düz giderken ivme 0; ama 15 ms'de durmak $= 300/0{,}015 = 20\,000\text{ mm/s}^2$.</li>
+            <li><b>Fotoğraf:</b> Yukarı çıktıkça ivme artıyor, köşe sonrası dalgalar da büyüyor.</li>
+            <li><b>İki çözüm:</b> Yavaş frenle (yavaş baskı) veya akıllı frenle (<b>input shaping</b> — P1S açılışta titreşim kalibrasyonu yapar).</li>
+          </ol>
+        </div>
+        <div class="cue-blok cue-hoca">
+          <div class="cue-etiket">Hoca sorarsa</div>
+          <p><b>“Hız yüksek diye mi dalga çıkıyor?”</b> → “Hayır, sabit hızda ivme sıfırdır. Dalgayı büyüten köşedeki yüksek ivme (ani hız değişimi).”</p>
+        </div>
+      </article>
+
+      <!-- Slayt 3 -->
+      <article class="slayt-kart">
+        <header class="slayt-bas">
+          <div>
+            <span class="slayt-no">Slayt 3 · Bölüm 1</span>
+            <h2>CoreXY Mekaniği</h2>
+          </div>
+          <span class="sure-etiket">~45 sn</span>
+        </header>
+        <div class="cue-blok cue-tahta">
+          <div class="cue-etiket">Tahtada göster</div>
+          <p>İki arka motorun dönüş oklarını ve <b>sabit duran Y köprüsünü</b> işaret et.</p>
+        </div>
+        <div class="cue-blok cue-soyle">
+          <div class="cue-etiket">Ne söyle</div>
+          <ol>
+            <li>A1'de 1 motor X, 1 motor Y sürer; P1S <b>CoreXY</b>'dir, hiçbir motor tek başına X/Y değil.</li>
+            <li>Tek motor → <b>çapraz (45°)</b>; aynı yön → <b>saf X</b> (Y köprüsü sabit); ters yön → <b>saf Y</b>.</li>
+            <li>Biz saf X'e bakıyoruz: iki motor aynı işi yaptığı için <b>tek eşdeğer motor</b> alıyoruz ama tork ve atalet <b>iki motorun toplamı</b>.</li>
+          </ol>
+        </div>
+        <div class="cue-blok cue-hoca">
+          <div class="cue-etiket">Hoca sorarsa</div>
+          <p><b>“Neden tek motor değil 2× atalet?”</b> → “Saf X'te iki motor birlikte dönüp aynı kayış yükünü sürüyor; iki rotor birden hızlanmak zorunda.”</p>
+        </div>
+      </article>
+
+      <!-- Slayt 4 -->
+      <article class="slayt-kart">
+        <header class="slayt-bas">
+          <div>
+            <span class="slayt-no">Slayt 4 · Yol Haritası</span>
+            <h2>Modelleme Yol Haritamız</h2>
+          </div>
+          <span class="sure-etiket">~30 sn</span>
+        </header>
+        <div class="cue-blok cue-tahta">
+          <div class="cue-etiket">Tahtada göster</div>
+          <p>8 kutuyu tek tek okuma — <b>üst 4 kutuyu (model)</b> ve <b>alt 4 kutuyu (4. mertebe + MATLAB)</b> iki hamlede göster.</p>
+        </div>
+        <div class="cue-blok cue-soyle">
+          <div class="cue-etiket">Ne söyle (25–30 sn)</div>
+          <ol>
+            <li><b>İlk 4 adım:</b> Sistemi sadeleştirip varsayımları koyacağız; kayışa <b>Hooke</b>, kafaya ve dönen rotora <b>Newton</b> yasalarını uygulayacağız.</li>
+            <li><b>Son 4 adım:</b> Motor rotorunu da kattığımız için <b>4. mertebe</b> denklem çıkacak; 4 başlangıç şartıyla <b>MATLAB <code>dsolve</code></b>'da çözüp ivme ve hız sınırını yorumlayacağız.</li>
+          </ol>
+        </div>
+        <div class="cue-blok cue-pas">
+          <div class="cue-etiket">Arkadaşa pas</div>
+          <p>“Olayımız ve yol haritamız bu. Şimdi arkadaşımız gerçek yazıcıyı nasıl iki kütle ve bir yay modeline sadeleştirdiğimizi anlatacak.”</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══════════ TAB 2: TAHTAYA YAZ (3-15) ═══════════ -->
+  <section class="panel" id="tab-tahta" role="tabpanel" aria-labelledby="btn-tahta" hidden>
+    <nav class="atla-serit" aria-label="Bölüm atlama şeridi">
+      <a class="atla-hap" href="#w-3">3 Sadeleştir</a>
+      <a class="atla-hap" href="#w-4">4 Varsayım</a>
+      <a class="atla-hap" href="#w-5">5 Kayış dx→k</a>
+      <a class="atla-hap" href="#w-6">6 Rotor M=J/r²</a>
+      <a class="atla-hap" href="#w-7">7 SCD &amp; Newton</a>
+      <a class="atla-hap" href="#w-8">8 Tek vs İki</a>
+      <a class="atla-hap" href="#w-9">9 4. Mertebe</a>
+      <a class="atla-hap" href="#w-10">10 Tanı</a>
+      <a class="atla-hap" href="#w-11">11 4 Şart</a>
+      <a class="atla-hap" href="#w-matlab">MATLAB</a>
+      <a class="atla-hap atla-yedek" href="#w-12">12 Elle Çözüm (Yedek)</a>
+      <a class="atla-hap" href="#w-13">13 Yorum/Hız</a>
+      <a class="atla-hap" href="#w-15">15 Sayılar</a>
+    </nav>
+
+    <div class="tahta-liste">
+
+      <!-- Bölüm 3 -->
+      <article class="tahta-kart" id="w-3" data-search-card data-source="Tahtaya Yaz · Bölüm 3" data-keys="bölüm 3 sadeleştir atalet momenti J sembol sözlüğü m r T F k u x u-x disk nokta türev">
+        <header class="tk-bas">
+          <span class="tk-no">Bölüm 3 · Durak 1</span>
+          <h2>Sistemi Sadeleştir &amp; Atalet ($J$)</h2>
+        </header>
+        <div class="tk-grid">
+          <div class="tk-yaz">
+            <div class="bolge-etiket">Tahtaya Yaz / Çiz</div>
+            <div class="adim-zincir">
+              <span><b>a · Gerçek:</b> gövde sabit · rotor+kasnak ($J,r$) · kayış · kafa ($m$)</span>
+              <span><b>b · Şematik:</b> gövde/nozul atılır · kayış = yay ($k$)</span>
+              <span><b>c · İdeal:</b> blok $M$ — yay $k$ — blok $m$, sağa kuvvet $F$</span>
+            </div>
+            <div class="formul-satir">
+              $$J = \sum m_i r_i^2, \qquad J_{\text{disk}} = \tfrac{1}{2}mR^2, \qquad T = J\ddot\theta$$
+            </div>
+            <div class="sembol-mini">
+              <div><b>$m \approx 0{,}4\text{ kg}$</b><span>kafa kütlesi</span></div>
+              <div><b>$J \approx 2\times 60\text{ g}\cdot\text{cm}^2$</b><span>2 rotor ataleti</span></div>
+              <div><b>$r \approx 6{,}4\text{ mm}$</b><span>20 dişli GT2 kasnak</span></div>
+              <div><b>$T,\ F = T/r$</b><span>tork, kayış çekme kuvveti</span></div>
+              <div><b>$k$</b><span>kayış yay sertliği</span></div>
+              <div><b>$u, x$</b><span>kayış ucu &amp; kafa konumu</span></div>
+              <div><b>$u - x$</b><span>kayışın uzaması</span></div>
+              <div><b>$\dot x, \ddot x$</b><span>hız, ivme (nokta = $d/dt$)</span></div>
+            </div>
+          </div>
+          <div class="tk-soyle">
+            <div class="bolge-etiket">Yanında Söyle</div>
+            <ul>
+              <li>Motor gövdesi şaseye vidalı, kıpırdamaz; dönen tek şey <b>rotor + kasnak</b>.</li>
+              <li>$M$ gerçek bir kutu değil; dönen rotorun kayış ucundan hissedilen direnci.</li>
+              <li>Nokta ($\dot x$) ile çizgi ($x'$) aynı şey: ikisi de zamana göre türev.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 4 -->
+      <article class="tahta-kart" id="w-4" data-search-card data-source="Tahtaya Yaz · Bölüm 4" data-keys="bölüm 4 varsayımlar kayış kütleli dalga denklemi pde sonsuz frekans 1/3 kütlesi ihmal sönüm">
+        <header class="tk-bas">
+          <span class="tk-no">Bölüm 4 · Durak 2</span>
+          <h2>8 Varsayım &amp; “Kayışı Kütleli Alsaydık?”</h2>
+        </header>
+        <div class="tk-grid">
+          <div class="tk-yaz">
+            <div class="bolge-etiket">Tahtaya Yaz (Tablo)</div>
+            <div class="tablo-sar">
+              <table class="mini-tbl">
+                <thead><tr><th>#</th><th>Varsayım</th><th>Denklemdeki etkisi</th></tr></thead>
+                <tbody>
+                  <tr><td>1</td><td>Tek eksen (saf X)</td><td>2 motor = 1 eşdeğer ($T_{\text{top}}, J_{\text{top}}$)</td></tr>
+                  <tr><td>2</td><td>Kafa rijit tek kütle</td><td>Tek sayı $m$, tek konum $x$</td></tr>
+                  <tr><td>3</td><td>Kayış kütlesiz</td><td>Dilimde $\sum F=0 \Rightarrow N$ her yerde sabit</td></tr>
+                  <tr><td>4</td><td>Doğrusal elastik</td><td>Hooke $k(u-x)$, mikron uzama</td></tr>
+                  <tr><td>5</td><td>Sabit motor kuvveti $F$</td><td>Sağ taraf sabit sayı $\omega^2 a$</td></tr>
+                  <tr><td>6</td><td>Sönüm yok (analitikte)</td><td>$x'''$ terimi yok (en kötü durum)</td></tr>
+                  <tr><td>7</td><td>Ray sürtünmesi yok</td><td>Kafada yalnız kayış kuvveti var</td></tr>
+                  <tr><td>8</td><td>Başta her şey durgun</td><td>4 başlangıç şartının hepsi $0$</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="uyari-kutu kirmizi-vurgu">
+              <div class="uyari-bas">Kayışı kütleli alsaydık ne değişirdi?</div>
+              <ul>
+                <li>$N$ sabit kalmazdı; kayışta çekiş dalga gibi ilerlerdi: $u(x,t)$.</li>
+                <li>ODE yerine <b>kısmi diferansiyel denklem (dalga denklemi / PDE)</b> ve <b>sonsuz sayıda doğal frekans</b> çıkardı (ders dışı).</li>
+                <li><b>Ders içi kısa yol:</b> yayın kütlesinin <b>1/3'ünü</b> uç kütlelere ekle ($m,M$ az büyür).</li>
+                <li>Kayış birkaç on gram, kafa ~400 g → frekans ~<b>%1</b> düşer → tahmini belirsizliğin yanında ihmal.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="tk-soyle">
+            <div class="bolge-etiket">Yanında Söyle</div>
+            <ul>
+              <li>Her varsayım bir sonraki formül satırını sadeleştirmek için konur.</li>
+              <li>Sönüm gerçekte var ama atmak güvenli tarafta (en büyük dalga) kalır; sunumda sönümsüz hâli MATLAB <code>dsolve</code> ile çözüyoruz (istenirse sönümlü hâl <code>ode45</code> ile sayısal çözülebilir).</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 5 -->
+      <article class="tahta-kart" id="w-5" data-search-card data-source="Tahtaya Yaz · Bölüm 5" data-keys="bölüm 5 kayış dx dilimi yay sabiti k=EA/L hooke gerilme sigma epsilon paralel orta k_min 4EA/L">
+        <header class="tk-bas">
+          <span class="tk-no">Bölüm 5 · Durak 3 &amp; 4</span>
+          <h2>Kayış $dx$ Dilimi → $k = EA/L$</h2>
+        </header>
+        <div class="tk-grid">
+          <div class="tk-yaz">
+            <div class="bolge-etiket">Tahtaya Yaz (4 Satır)</div>
+            <ol class="tahta-satirlar">
+              <li>
+                <span class="satir-no">1</span>
+                <div>$$\sum F = 0 \;\Rightarrow\; N(x+dx) - N(x) = 0 \;\Rightarrow\; \frac{dN}{dx} = 0 \quad (N\text{ sabit})$$</div>
+              </li>
+              <li>
+                <span class="satir-no">2</span>
+                <div>$$\varepsilon = \frac{du}{dx},\quad \sigma = E\varepsilon,\quad N = \sigma A \;\Rightarrow\; N = EA\,\frac{du}{dx}$$</div>
+              </li>
+              <li>
+                <span class="satir-no">3</span>
+                <div>$$u(x) = \frac{N}{EA}x + C \;\Rightarrow\; \delta = \frac{NL}{EA} \;\Rightarrow\; \boxed{k = \frac{EA}{L}}$$</div>
+              </li>
+              <li>
+                <span class="satir-no">4</span>
+                <div>$$k_{\text{top}} = \frac{EA}{L_1} + \frac{EA}{L-L_1} = \frac{EA\,L}{L_1(L-L_1)};\qquad L_1=\frac{L}{2}\Rightarrow k_{\min}=\frac{4EA}{L}$$</div>
+              </li>
+            </ol>
+          </div>
+          <div class="tk-soyle">
+            <div class="bolge-etiket">Yanında Söyle</div>
+            <ul>
+              <li>Dilim kütlesiz olduğu için kayış boyunca iç çekme kuvveti $N$ her yerde aynı.</li>
+              <li>$E$: malzeme sertliği (cam elyafı), $A$: kesit alanı.</li>
+              <li>Kafanın iki yanındaki parçalar paralel yaydır; <b>tablanın ortasında $k_{\min}$</b> → en yumuşak, sallanma en kötü.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 6 -->
+      <article class="tahta-kart" id="w-6" data-search-card data-source="Tahtaya Yaz · Bölüm 6" data-keys="bölüm 6 rotor eşdeğer kütlesi M=J/r^2 J/r2 F=T/r tork kasnak atalet 0.29 kg 42">
+        <header class="tk-bas">
+          <span class="tk-no">Bölüm 6 · Durak 3 &amp; 4</span>
+          <h2>Rotor Eşdeğer Kütlesi $M = J/r^2$</h2>
+        </header>
+        <div class="tk-grid">
+          <div class="tk-yaz">
+            <div class="bolge-etiket">Tahtaya Yaz (3 Satır)</div>
+            <ol class="tahta-satirlar">
+              <li>
+                <span class="satir-no">1</span>
+                <div>$$J\ddot\theta = T - rN$$</div>
+              </li>
+              <li>
+                <span class="satir-no">2</span>
+                <div>$$u = r\theta \;\Rightarrow\; \ddot\theta = \frac{\ddot u}{r}$$</div>
+              </li>
+              <li>
+                <span class="satir-no">3</span>
+                <div>$$\frac{J}{r^2}\ddot u = \frac{T}{r} - N \;\Rightarrow\; \boxed{M\ddot u = F - N},\quad M = \frac{J}{r^2},\ F = \frac{T}{r}$$</div>
+              </li>
+            </ol>
+            <div class="bilgi-kutu">
+              <b>Sayı kontrolü:</b> $J \approx 2\times 60\text{ g}\cdot\text{cm}^2 = 1{,}2\cdot10^{-5}\text{ kg}\cdot\text{m}^2$, $r = 6{,}4\text{ mm} \;\Rightarrow\; M \approx 0{,}29\text{ kg}$
+              <br>Kafanın ~3/4'ü kadar! Motor kuvvetinin $M/(M+m) \approx \%42$'si yalnız rotorları hızlandırmaya gider.
+            </div>
+          </div>
+          <div class="tk-soyle">
+            <div class="bolge-etiket">Yanında Söyle</div>
+            <ul>
+              <li>Dönme için Newton yazdık; kayış kaymadan sarıldığı için $\ddot\theta = \ddot u/r$ ile çizgisele çevirdik.</li>
+              <li>$r$ iki kez paydaya indi ($1/r^2$): küçük kasnak, küçücük rotoru kayışın gözünde ağır gösterir.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 7 -->
+      <article class="tahta-kart" id="w-7" data-search-card data-source="Tahtaya Yaz · Bölüm 7" data-keys="bölüm 7 serbest cisim diyagramı scd newton kuvvet işaret k(u-x) M u m x">
+        <header class="tk-bas">
+          <span class="tk-no">Bölüm 7 · Durak 4 &amp; 5</span>
+          <h2>Serbest Cisim Diyagramı &amp; Newton</h2>
+        </header>
+        <div class="tk-grid">
+          <div class="tk-yaz">
+            <div class="bolge-etiket">Tahtaya Yaz</div>
+            <div class="scd-ikili">
+              <div class="scd-kutu">
+                <div class="scd-bas">Motor bloğu $M$ (sağa $+$)</div>
+                <div class="scd-oklar">← $k(u-x)$ &nbsp;|&nbsp; <b>[ M ]</b> &nbsp;|&nbsp; $F$ →</div>
+                $$M\ddot u = F - k(u - x)$$
+              </div>
+              <div class="scd-kutu">
+                <div class="scd-bas">Kafa bloğu $m$ (sağa $+$)</div>
+                <div class="scd-oklar">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <b>[ m ]</b> &nbsp;|&nbsp; $k(u-x)$ →</div>
+                $$m\ddot x = k(u - x)$$
+              </div>
+            </div>
+          </div>
+          <div class="tk-soyle">
+            <div class="bolge-etiket">Yanında Söyle</div>
+            <ul>
+              <li><b>İşaret kuralı:</b> Sağa $+$. Kayış uzadığında ($u > x$) motoru geri (sola), kafayı ileri (sağa) çeker.</li>
+              <li>İki cisimde aynı büyüklük, zıt yön: <b>Newton 3. yasa</b> (etki–tepki).</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 8 -->
+      <article class="tahta-kart" id="w-8" data-search-card data-source="Tahtaya Yaz · Bölüm 8" data-keys="bölüm 8 tek kütle iki kütle farkı M sonsuz 2. mertebe 4. mertebe 39 Hz 60 Hz süspansiyon">
+        <header class="tk-bas">
+          <span class="tk-no">Bölüm 8 · Durak 5</span>
+          <h2>Tek Kütle vs. İki Kütle (Neden 4. Mertebe?)</h2>
+        </header>
+        <div class="tk-grid">
+          <div class="tk-yaz">
+            <div class="bolge-etiket">Tahtaya Yaz</div>
+            <div class="tablo-sar">
+              <table class="mini-tbl">
+                <thead><tr><th>Özellik</th><th>Tek kütle ($M\to\infty$)</th><th>İki kütle (Bizim model)</th></tr></thead>
+                <tbody>
+                  <tr><td>Motor</td><td>Kusursuz, $u(t)$ bilinen</td><td>$M$ kütleli, $F$ verilir</td></tr>
+                  <tr><td>Denklem</td><td>$m\ddot x + kx = k\,u(t)$</td><td>$x^{(4)} + \omega^2\ddot x = \omega^2 a$</td></tr>
+                  <tr><td>Mertebe</td><td><b>2. mertebe</b></td><td><b>4. mertebe</b></td></tr>
+                  <tr><td>Frekans</td><td>$\omega^2 = k/m$ (~39 Hz)</td><td>$\omega^2 = k(\frac{1}{m}+\frac{1}{M})$ (<b>60 Hz</b>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tk-soyle">
+            <div class="bolge-etiket">Yanında Söyle</div>
+            <ul>
+              <li>$M\to\infty$ alırsak $1/M \to 0$ olur ve tek kütleli modele geri döneriz.</li>
+              <li><b>Özgünlük:</b> Süspansiyon gibi 2. mertebe yay-kütle modellerinden farkımız, rotor ataletini katıp 4. mertebe kurmamız.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 9 -->
+      <article class="tahta-kart" id="w-9" data-search-card data-source="Tahtaya Yaz · Bölüm 9" data-keys="bölüm 9 iki denklemi teke indir 4. mertebe türetme x^(4) omega^2 a sönümlü hal indirgenmiş kütle mu zeta">
+        <header class="tk-bas">
+          <span class="tk-no">Bölüm 9 · Durak 5</span>
+          <h2>İki Denklemi Teke İndir (4. Mertebe)</h2>
+        </header>
+        <div class="tk-grid">
+          <div class="tk-yaz">
+            <div class="bolge-etiket">Tahtaya Yaz (5 Satır)</div>
+            <ol class="tahta-satirlar">
+              <li>
+                <span class="satir-no">1</span>
+                <div>$$\text{Topla: } M\ddot u + m\ddot x = F \;\Rightarrow\; \ddot u = \frac{F - m\ddot x}{M}$$</div>
+              </li>
+              <li>
+                <span class="satir-no">2</span>
+                <div>$$\text{Kafa denkleminin 2 türevi: } m\,x^{(4)} = k(\ddot u - \ddot x)$$</div>
+              </li>
+              <li>
+                <span class="satir-no">3</span>
+                <div>$$\ddot u\text{'yü koy: } m\,x^{(4)} = \frac{kF}{M} - k\!\left(\frac{m}{M} + 1\right)\ddot x$$</div>
+              </li>
+              <li>
+                <span class="satir-no">4</span>
+                <div>$$m\text{'ye böl: } x^{(4)} + k\!\left(\frac{1}{m} + \frac{1}{M}\right)\ddot x = \frac{kF}{Mm}$$</div>
+              </li>
+              <li>
+                <span class="satir-no">5</span>
+                <div>$$\omega^2 = k\!\left(\frac{1}{m}+\frac{1}{M}\right),\quad a = \frac{F}{M+m} \;\Rightarrow\; \boxed{x^{(4)} + \omega^2\ddot x = \omega^2 a}$$</div>
+              </li>
+            </ol>
+            <div class="bilgi-kutu">
+              <b>Bilgi · Sönümlü hâl:</b> $\mu = \dfrac{Mm}{M+m}$ ve $2\zeta\omega = \dfrac{c}{\mu}$ olmak üzere:
+              $$x^{(4)} + 2\zeta\omega\,x''' + \omega^2\ddot x = \omega^2 a$$
+            </div>
+          </div>
+          <div class="tk-soyle">
+            <div class="bolge-etiket">Yanında Söyle</div>
+            <ul>
+              <li>1. adımda toplayınca iç kuvvet $k(u-x)$ elenir; elimize $\ddot u$ geçer.</li>
+              <li>$u$ yerine $\ddot u$'yu sokabilmek için kafa denklemini 2 kez türevliyoruz: 2 + 2 = <b>4. mertebe</b>.</li>
+              <li>Sağlama: $\omega^2 a = \frac{k(M+m)}{Mm}\cdot\frac{F}{M+m} = \frac{kF}{Mm}$ ✓.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 10 -->
+      <article class="tahta-kart" id="w-10" data-search-card data-source="Tahtaya Yaz · Bölüm 10" data-keys="bölüm 10 denklemi tanı sınıflandırma lineer sabit katsayılı homojen değil yöntemler rasyonel kök parametrelerin değişimi belirsiz katsayılar karakteristik">
+        <header class="tk-bas">
+          <span class="tk-no">Bölüm 10 · Durak 5</span>
+          <h2>Denklemi Tanı &amp; Yöntem Seç</h2>
+        </header>
+        <div class="tk-grid">
+          <div class="tk-yaz">
+            <div class="bolge-etiket">Tahtaya Yaz (4 Etiket)</div>
+            <div class="etiket-4">
+              <div><b>4. mertebe</b><span>en yüksek türev $x^{(4)}$</span></div>
+              <div><b>Lineer</b><span>$x$ ve türevleri 1. kuvvette</span></div>
+              <div><b>Sabit katsayılı</b><span>$\omega^2$ zamana bağlı değil</span></div>
+              <div><b>Homojen değil</b><span>sağ taraf $\omega^2 a \neq 0$</span></div>
+            </div>
+            <div class="tablo-sar" style="margin-top:10px">
+              <table class="mini-tbl">
+                <thead><tr><th>Dersteki Yöntem</th><th>Durum</th><th>Neden?</th></tr></thead>
+                <tbody>
+                  <tr><td>Karakteristik denklem</td><td><span class="rozet r-ok">Kullanılır</span></td><td>Homojen kısım (katlı + karmaşık kök)</td></tr>
+                  <tr><td>Belirsiz katsayılar</td><td><span class="rozet r-ok">Kullanılır</span></td><td>Sağ taraf sabit ($\omega^2 a$)</td></tr>
+                  <tr><td>Rasyonel kök testi</td><td><span class="rozet r-not">Gerekmez</span></td><td>$r^2$ ortak çarpanı hemen ayrılır</td></tr>
+                  <tr><td>Parametrelerin değişimi</td><td><span class="rozet r-not">Gerekmez</span></td><td>4. mertebede çok uzun, gerek yok</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="tk-soyle">
+            <div class="bolge-etiket">Yanında Söyle</div>
+            <ul>
+              <li>Lineer olduğu için genel çözüm $= x_h + x_p$ (süperpozisyon).</li>
+              <li>Sabit katsayılı olduğu için $e^{rt}$ denenir.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 11 -->
+      <article class="tahta-kart" id="w-11" data-search-card data-source="Tahtaya Yaz · Bölüm 11" data-keys="bölüm 11 4 başlangıç şartı x(0)=0 x'(0)=0 x''(0)=0 x'''(0)=0 x^(4)(0) durgun">
+        <header class="tk-bas">
+          <span class="tk-no">Bölüm 11 · Durak 6</span>
+          <h2>4 Başlangıç Şartı</h2>
+        </header>
+        <div class="tk-grid">
+          <div class="tk-yaz">
+            <div class="bolge-etiket">Tahtaya Yaz</div>
+            <div class="sart-4">
+              <div><b>$x(0) = 0$</b><span>Başlangıç konumundayız (yer)</span></div>
+              <div><b>$x'(0) = 0$</b><span>Kafa duruyor (hız = 0)</span></div>
+              <div><b>$x''(0) = 0$</b><span>Kayış uzamamış ($u=x$), kuvvet yok → ivme 0</span></div>
+              <div><b>$x'''(0) = 0$</b><span>Uzama hızı 0 ($\dot u=\dot x=0$) → jerk 0</span></div>
+            </div>
+            <div class="bilgi-kutu">
+              <b>Dikkat:</b> $x^{(4)}(0) = \omega^2 a \neq 0$. Kafa harekete 4. türevle başlar ($x \approx \frac{\omega^2 a}{24}t^4$).
+            </div>
+          </div>
+          <div class="tk-soyle">
+            <div class="bolge-etiket">Yanında Söyle</div>
+            <ul>
+              <li>4. mertebe denklem = 4 integral = 4 keyfi sabit → 4 şart şarttır.</li>
+              <li>Kayış henüz gerilmediği için ilk anda kafa ivmesi $x''(0)$ sıfırdır.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- MATLAB -->
+      <article class="tahta-kart matlab-kart" id="w-matlab" data-search-card data-source="Tahtaya Yaz · MATLAB" data-keys="matlab dsolve syms pretty vpa subs double subplot plot sönümsüz p1s_cozum kod sunumda gösterilen">
+        <header class="tk-bas">
+          <span class="tk-no">Durak 7 · Sunumda Gösterilen (Hocanın Kalıbı)</span>
+          <h2>MATLAB: Sönümsüz Çözüm (<code>p1s_cozum.m</code>)</h2>
+        </header>
+        <div class="tk-grid">
+          <div class="tk-yaz">
+            <div class="kod-ust">
+              <span class="bolge-etiket" style="margin:0">p1s_cozum.m (Yalnız Derste Öğretilen Komutlar)</span>
+              <button class="kopyala-btn" type="button" data-copy="matlab-kod">Kopyala</button>
+            </div>
+            <pre class="kod-kutu" id="matlab-kod"><code>clear
+clc
+clf
+syms t
+x = dsolve('D4x + (2*pi*60)^2*D2x = (2*pi*60)^2*20', 'x(0)=0, Dx(0)=0, D2x(0)=0, D3x(0)=0', 't')
+pretty(x)
+vpa(x, 5)
+
+t = 0:0.0002:0.05;
+x1 = double(subs(x));
+x_ort = 0.5*20*t.^2;
+sapma = (x1 - x_ort)*1000;
+
+figure(1)
+subplot(2,1,1)
+plot(t*1000, x1*1000, 'r-', t*1000, x_ort*1000, 'b--')
+grid on
+title('P1S Takım Kafası Konumu (f = 60 Hz, a = 20 m/s^2)')
+xlabel('Zaman t (ms)'), ylabel('Konum x (mm)')
+legend('Kafa konumu x(t)', 'Ortak hızlanma a\cdot t^2/2')
+
+subplot(2,1,2)
+plot(t*1000, sapma, 'r-')
+grid on
+title('Kafa Sallanması: x(t) - a\cdot t^2/2 (Sönümsüz)')
+xlabel('Zaman t (ms)'), ylabel('Sapma (mm)')</code></pre>
+            <div class="formul-satir koyu-sonuc">
+              $$x(t) = \frac{\cos(120\pi t) + 7200\pi^2 t^2 - 1}{720\pi^2} = 10\,t^2 - 0{,}00014072\,(1 - \cos 377t)$$
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+              <a href="matlab_kod.png" target="_blank" style="display:block;border:1px solid var(--cizgi);border-radius:8px;overflow:hidden;background:#fff"><img src="matlab_kod.png" alt="MATLAB kodu" style="width:100%;height:auto;display:block"></a>
+              <a href="matlab_grafik.png" target="_blank" style="display:block;border:1px solid var(--cizgi);border-radius:8px;overflow:hidden;background:#fff"><img src="matlab_grafik.png" alt="MATLAB grafiği" style="width:100%;height:auto;display:block"></a>
+            </div>
+          </div>
+          <div class="tk-soyle">
+            <div class="bolge-etiket">Satır Satır Açıklama (Hoca Kalıbı)</div>
+            <ul>
+              <li><code>clear; clc; clf</code>: Çalışma alanını, komut penceresini ve figürü temizler.</li>
+              <li><code>syms t</code>: Bağımsız değişkeni sembolik tanımlar.</li>
+              <li><code>dsolve('...', '...', 't')</code>: Derste gösterilen metin kalıbıyla 4. mertebe ODE ve 4 başlangıç şartını çözer (<code>D4x</code>, <code>D2x</code>, <code>Dx</code>).</li>
+              <li><code>pretty(x)</code> ve <code>vpa(x, 5)</code>: Çözümü kesirli ve 5 basamaklı ondalık biçimde yazdırır.</li>
+              <li><code>double(subs(x))</code>: Sembolik çözüme $t$ vektörünü yerleştirip sayısal diziye çevirir.</li>
+              <li><code>subplot</code> + <code>plot</code>: Üstte konum $x(t)$ ve $at^2/2$, altta sallanma sapması (maks $-0{,}281\text{ mm}$).</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 12: YEDEK ELLE ÇÖZÜM -->
+      <article class="tahta-kart yedek-kart" id="w-12" data-search-card data-source="YEDEK · Bölüm 12 (Elle Çözüm)" data-keys="bölüm 12 elle çözüm yedek tahta karakteristik denklem katlı kök karmaşık kök belirsiz katsayılar At^2 t^2 C1 C2 C3 C4">
+        <header class="tk-bas">
+          <div class="yedek-ust">
+            <span class="yedek-rozet">YEDEK · SUNUMDA YOK, HOCA TAHTADA İSTERSE</span>
+            <span class="tk-no">Bölüm 12 · Durak 7</span>
+          </div>
+          <h2>Elle Çözüm (Adım Adım Tahtaya Yaz)</h2>
+        </header>
+        <div class="tk-grid">
+          <div class="tk-yaz">
+            <div class="bolge-etiket">Tahtaya Yaz (5 Adım)</div>
+            <ol class="tahta-satirlar">
+              <li>
+                <span class="satir-no">1</span>
+                <div>
+                  <div class="adim-bas">Homojen ($x=e^{rt}$):</div>
+                  $$r^4 + \omega^2 r^2 = 0 \;\Rightarrow\; r^2(r^2+\omega^2)=0 \;\Rightarrow\; r=0,0,\pm i\omega$$
+                  $$x_h = C_1 + C_2 t + C_3\cos\omega t + C_4\sin\omega t$$
+                </div>
+              </li>
+              <li>
+                <span class="satir-no">2</span>
+                <div>
+                  <div class="adim-bas">Özel (Belirsiz katsayılar): $A$ ve $At$ homojende var → $x_p = At^2$</div>
+                  $$x_p'' = 2A,\quad x_p^{(4)} = 0 \;\Rightarrow\; \omega^2(2A) = \omega^2 a \;\Rightarrow\; A = \frac{a}{2}$$
+                </div>
+              </li>
+              <li>
+                <span class="satir-no">3</span>
+                <div>
+                  <div class="adim-bas">Genel çözüm:</div>
+                  $$x(t) = \frac{at^2}{2} + C_1 + C_2 t + C_3\cos\omega t + C_4\sin\omega t$$
+                </div>
+              </li>
+              <li>
+                <span class="satir-no">4</span>
+                <div>
+                  <div class="adim-bas">Türevler ve $t=0$ (aşağıdan yukarı):</div>
+                  $$\begin{aligned}
+                  x' &= at + C_2 - C_3\omega\sin\omega t + C_4\omega\cos\omega t \\
+                  x'' &= a - C_3\omega^2\cos\omega t - C_4\omega^2\sin\omega t \\
+                  x''' &= C_3\omega^3\sin\omega t - C_4\omega^3\cos\omega t
+                  \end{aligned}$$
+                  $$\begin{aligned}
+                  x'''(0)=0 &\Rightarrow -C_4\omega^3=0 \Rightarrow C_4=0 \\
+                  x'(0)=0   &\Rightarrow C_2+\omega C_4=0 \Rightarrow C_2=0 \\
+                  x''(0)=0  &\Rightarrow a-C_3\omega^2=0 \Rightarrow C_3=\frac{a}{\omega^2} \\
+                  x(0)=0    &\Rightarrow C_1+C_3=0 \Rightarrow C_1=-\frac{a}{\omega^2}
+                  \end{aligned}$$
+                </div>
+              </li>
+              <li>
+                <span class="satir-no">5</span>
+                <div>
+                  <div class="adim-bas">Sonuç:</div>
+                  $$\boxed{x(t) = \frac{at^2}{2} - \frac{a}{\omega^2}\left(1 - \cos\omega t\right)}$$
+                </div>
+              </li>
+            </ol>
+          </div>
+          <div class="tk-soyle">
+            <div class="bolge-etiket">Yanında Söyle</div>
+            <ul>
+              <li><b>Katlı kök:</b> $r=0$ iki katlı olduğu için $1$ ve $t$ gelir.</li>
+              <li><b>Karmaşık kök:</b> $r = 0 \pm i\omega$ → $\cos\omega t, \sin\omega t$.</li>
+              <li><b>Çakışma kuralı:</b> $A$ ve $At$ homojende zaten bulunduğu için $t^2$ ile çarpıp $At^2$ denedik.</li>
+              <li><b>Şart sırası:</b> En kolay sıra $x'''(0) \to x'(0) \to x''(0) \to x(0)$.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 13 -->
+      <article class="tahta-kart" id="w-13" data-search-card data-source="Tahtaya Yaz · Bölüm 13" data-keys="bölüm 13 yorum input shaping hız sınırı genlik A 2a/w^2 2pi n t1 a_max v(s) 500 176 mm">
+        <header class="tk-bas">
+          <span class="tk-no">Bölüm 13 · Durak 8</span>
+          <h2>Yorum, Input Shaping &amp; Hız Sınırı</h2>
+        </header>
+        <div class="tk-grid">
+          <div class="tk-yaz">
+            <div class="bolge-etiket">Tahtaya Yaz</div>
+            <div class="formul-satir">
+              $$A = \frac{2a}{\omega^2}\left|\sin\frac{\omega t_1}{2}\right|$$
+              $$A_{\text{en kötü}} = \frac{2a}{\omega^2}\ (t_1 = T/2), \qquad \omega t_1 = 2\pi n \ (t_1 = nT) \;\Rightarrow\; A = 0$$
+              $$a_{\max} = \frac{A_{\text{izin}}\,\omega^2}{2}, \qquad v(s) = \min\!\left(500,\ \sqrt{a_{\max}\,s}\right)$$
+            </div>
+          </div>
+          <div class="tk-soyle">
+            <div class="bolge-etiket">Yanında Söyle</div>
+            <ul>
+              <li>$\frac{at^2}{2}$ ortak düzgün hızlanma; $-\frac{a}{\omega^2}(1-\cos\omega t)$ geride $0$ ile $2a/\omega^2$ arası sallanma.</li>
+              <li>$t_1 = nT$ ise hızlanma biterken salınım tam turunu tamamlar ve dalga sıfır olur (<b>Input Shaping</b>).</li>
+              <li>$v^2 = 2a(s/2) = a s$: çizginin yarısında hızlanıp yarısında yavaşlama sınırı; geçiş uzunluğu $s \approx 176\text{ mm}$.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bölüm 15 -->
+      <article class="tahta-kart" id="w-15" data-search-card data-source="Tahtaya Yaz · Bölüm 15" data-keys="bölüm 15 sayılar ölçülen tahmin 20000 500 60 Hz 377 142000 0.28 mm 1.42 m/s^2 100 mm ringing f=v*N/D">
+        <header class="tk-bas">
+          <span class="tk-no">Bölüm 15 · Durak 8</span>
+          <h2>Sayılar: Ölçülen vs. Tahmin</h2>
+        </header>
+        <div class="tk-grid">
+          <div class="tk-yaz">
+            <div class="bolge-etiket">Tahtaya Yaz</div>
+            <div class="tablo-sar">
+              <table class="mini-tbl">
+                <thead><tr><th>Büyüklük</th><th>Değer</th><th>Durum</th></tr></thead>
+                <tbody>
+                  <tr><td>P1S maks. ivme $a$</td><td><code>20 000 mm/s²</code></td><td><span class="rozet r-ok">üretici sınırı</span></td></tr>
+                  <tr><td>P1S maks. hız $v$</td><td><code>500 mm/s</code></td><td><span class="rozet r-ok">üretici sınırı</span></td></tr>
+                  <tr><td>Kasnak yarıçapı $r$</td><td><code>≈ 6,4 mm</code></td><td><span class="rozet r-mavi">20 dişli GT2</span></td></tr>
+                  <tr><td>İki rotor $J$</td><td><code>≈ 2 × 60 g·cm²</code></td><td><span class="rozet r-tah">tahmin (NEMA17)</span></td></tr>
+                  <tr><td>Eşdeğer $M = J/r^2$</td><td><code>≈ 0,29 kg</code></td><td><span class="rozet r-tah">tahmin</span></td></tr>
+                  <tr><td>Kafa kütlesi $m$</td><td><code>≈ 0,4 kg</code></td><td><span class="rozet r-tah">tahmin</span></td></tr>
+                  <tr><td>Kayış sertliği $k$</td><td><code>≈ 23 893 N/m</code></td><td><span class="rozet r-tah">60 Hz'den</span></td></tr>
+                  <tr><td>Frekans $f$</td><td><code>60 Hz</code></td><td><span class="rozet r-yok">ölçülmedi</span></td></tr>
+                  <tr><td>Sönüm $\zeta$</td><td><code>—</code></td><td><span class="rozet r-yok">ölçülmedi</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="bilgi-kutu">
+              <b>4 Satır Sayısal Kontrol ($f=60\text{ Hz},\ a=20\text{ m/s}^2,\ A_{\text{izin}}=0{,}02\text{ mm}$):</b>
+              <ol class="sayi-kontrol-list">
+                <li>$\omega = 2\pi \cdot 60 \approx 377\text{ rad/s} \;\Rightarrow\; \omega^2 \approx 142\,000$</li>
+                <li>En kötü genlik: $2a/\omega^2 = 40/142\,000 \approx \mathbf{0{,}28\text{ mm}}$</li>
+                <li>İzinli ivme: $a_{\max} = \frac{0{,}02\cdot10^{-3}\cdot142\,000}{2} \approx \mathbf{1{,}42\text{ m/s}^2}$ ($1420\text{ mm/s}^2$)</li>
+                <li>$100\text{ mm}$ çizgi hızı: $v = \sqrt{1420\cdot100} \approx \mathbf{377\text{ mm/s}}$</li>
+              </ol>
+            </div>
+          </div>
+          <div class="tk-soyle">
+            <div class="bolge-etiket">Yanında Söyle</div>
+            <ul>
+              <li>Hoca “ölçtünüz mü?” derse: $f$ ve $\zeta$ varsayıldı; gerçek $f$, ringing test baskısıyla $f = v\cdot N/D$ formülünden ölçülür.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ TAB 3: HOCA SORARSA (2 SN SAVUNMA) ═══════════ -->
+  <section class="panel" id="tab-hoca" role="tabpanel" aria-labelledby="btn-hoca" hidden>
+    <div class="hoca-ust">
+      <div class="kat-serit" role="group" aria-label="Soru kategorileri">
+        <button class="kat-btn" type="button" data-cat="all" aria-pressed="true">Tümü (24)</button>
+        <button class="kat-btn" type="button" data-cat="0-2">0–2 Giriş</button>
+        <button class="kat-btn" type="button" data-cat="3-4">3–4 Model</button>
+        <button class="kat-btn" type="button" data-cat="5-6">5–6 Kayış/Rotor</button>
+        <button class="kat-btn" type="button" data-cat="7-10">7–10 Denklem</button>
+        <button class="kat-btn" type="button" data-cat="11-12">11–12 Şart/Çözüm</button>
+        <button class="kat-btn" type="button" data-cat="matlab">MATLAB</button>
+        <button class="kat-btn" type="button" data-cat="13-15">13–15 Yorum</button>
+      </div>
+      <button class="calisma-btn" id="calisma-toggle" type="button" aria-pressed="false">
+        <span class="led-kucuk" aria-hidden="true"></span>
+        <span>Çalışma Modu (Cevapları Gizle)</span>
+      </button>
+    </div>
+
+    <div class="qa-liste" id="hoca-list">
+
+      <!-- 1 -->
+      <article class="qa-kart" data-search-card data-cat="0-2" data-source="Hoca Sorarsa · 0–2 Giriş" data-keys="kafa motor durmuyor ringing dalga kayış lastik esnek kütle">
+        <div class="qa-ust"><span class="qa-no">S1 · 0–2 Giriş</span></div>
+        <h3 class="qa-soru">Kafa neden motorla aynı anda durmuyor?</h3>
+        <div class="qa-ans">Arada esneyen GT2 kayış var. Motor dursa da kafanın kütlesi ataletle yoluna devam etmek ister, kayış uzayıp onu geri çeker; bu enerji ileri-geri sallanmaya (<b>ringing</b>) dönüşür.</div>
+      </article>
+
+      <!-- 2 -->
+      <article class="qa-kart" data-search-card data-cat="0-2" data-source="Hoca Sorarsa · 0–2 Giriş" data-keys="corexy saf x tek motor iki motor 2x atalet J eşdeğer">
+        <div class="qa-ust"><span class="qa-no">S2 · 0–2 Giriş</span></div>
+        <h3 class="qa-soru">CoreXY'de saf X'te tek motor mu iki motor mu dönüyor, modele etkisi ne?</h3>
+        <div class="qa-ans">İki motor <b>aynı yöne</b> birlikte döner (tek motor dönse kafa 45° çapraz gider). İki rotor birden hızlandığı için tek eşdeğer motor alırız ama tork $T$ ve atalet $J$ <b>iki motorun toplamıdır</b> ($J \approx 2\times 60\text{ g}\cdot\text{cm}^2$).</div>
+      </article>
+
+      <!-- 3 -->
+      <article class="qa-kart" data-search-card data-cat="0-2" data-source="Hoca Sorarsa · 0–2 Giriş" data-keys="dalga hız ivme 300 20000 15 ms köşe">
+        <div class="qa-ust"><span class="qa-no">S3 · 0–2 Giriş</span></div>
+        <h3 class="qa-soru">Dalga hızdan mı çıkıyor ivmeden mi?</h3>
+        <div class="qa-ans"><b>İvmeden.</b> Sabit 300 mm/s hızda ivme sıfırdır, kayış sabit durur. Köşede 15 ms'de durmak $a = 300/0{,}015 = 20\,000\text{ mm/s}^2$ ani ivme yaratır; genlik de $2a/\omega^2$ ile ivmeyle doğru orantılıdır.</div>
+      </article>
+
+      <!-- 4 -->
+      <article class="qa-kart" data-search-card data-cat="0-2" data-source="Hoca Sorarsa · 0–2 Giriş" data-keys="bu denklemi nereden çıkardın ilk cümle durak 4 yasa newton hooke">
+        <div class="qa-ust"><span class="qa-no">S4 · 0–2 Giriş</span></div>
+        <h3 class="qa-soru">“Bu denklemi nereden çıkardın?” sorusuna ilk cümle ne?</h3>
+        <div class="qa-ans">Önce durağı, sonra fizik yasasını söyle: <b>“Durak 4'teyim; serbest cisim diyagramından kafa ve rotor için Newton ($F=ma$, $T=J\ddot\theta$) ve kayış için Hooke ($k(u-x)$) uyguladım.”</b></div>
+      </article>
+
+      <!-- 5 -->
+      <article class="qa-kart" data-search-card data-cat="3-4" data-source="Hoca Sorarsa · 3–4 Model" data-keys="atalet momenti J nedir 1/2 mR^2 dönme T=J theta">
+        <div class="qa-ust"><span class="qa-no">S5 · 3–4 Model</span></div>
+        <h3 class="qa-soru">Atalet momenti $J$ nedir?</h3>
+        <div class="qa-ans">Düz hareketteki kütlenin dönmedeki karşılığıdır: bir cismi döndürmeye başlama veya durdurma zorluğu. $J = \sum m_i r_i^2$ (diskte $\frac{1}{2}mR^2$), dönme denklemi $T = J\ddot\theta$.</div>
+      </article>
+
+      <!-- 6 -->
+      <article class="qa-kart" data-search-card data-cat="3-4" data-source="Hoca Sorarsa · 3–4 Model" data-keys="M gerçek kutu mu u kimin konumu kasnak kayış u=r theta">
+        <div class="qa-ust"><span class="qa-no">S6 · 3–4 Model</span></div>
+        <h3 class="qa-soru">İdeal modelde $M$ gerçek bir kutu mu, $u$ kimin konumu?</h3>
+        <div class="qa-ans">Motor gövdesi şaseye vidalı, kıpırdamaz. <b>$M = J/r^2$ gerçek bir kutu değil</b>, dönen rotorun kayış ucundan hissedilen eşdeğer kütlesidir. <b>$u = r\theta$</b> da kayışın kasnaktan çıkan ucunun konumudur.</div>
+      </article>
+
+      <!-- 7 -->
+      <article class="qa-kart" data-search-card data-cat="3-4" data-source="Hoca Sorarsa · 3–4 Model" data-keys="kayış kütleli alsaydık pde dalga denklemi sonsuz frekans 1/3 kütlesi ihmal">
+        <div class="qa-ust"><span class="qa-no">S7 · 3–4 Model</span></div>
+        <h3 class="qa-soru">Kayışı kütleli alsaydık ne değişirdi?</h3>
+        <div class="qa-ans">$N$ sabit kalmazdı; ODE yerine <b>kısmi diferansiyel denklem (dalga denklemi)</b> ve sonsuz sayıda frekans çıkardı. Ders içi kısa yol: kayış kütlesinin <b>1/3'ünü</b> uçlara eklemek. Kayış birkaç on gram (kafa ~400 g) olduğu için frekans ~%1 düşer; ihmal ettik.</div>
+      </article>
+
+      <!-- 8 -->
+      <article class="qa-kart" data-search-card data-cat="3-4" data-source="Hoca Sorarsa · 3–4 Model" data-keys="motor neden sabit kuvvet F tork sınır step">
+        <div class="qa-ust"><span class="qa-no">S8 · 3–4 Model</span></div>
+        <h3 class="qa-soru">Motor neden sabit kuvvet $F$ uygular dediniz?</h3>
+        <div class="qa-ans">Step motor en sert hızlanmada tork sınırında “itebildiği kadar iter” ($F = T/r$). Yüksek hızda tork biraz düşer ama hızlanma süresi çok kısa (15–20 ms) olduğu için sabit $F$ en kötü durumu temizce yakalar.</div>
+      </article>
+
+      <!-- 9 -->
+      <article class="qa-kart" data-search-card data-cat="3-4" data-source="Hoca Sorarsa · 3–4 Model" data-keys="sönüm neden attınız sönümlü denklem x''' zeta ode45 mu">
+        <div class="qa-ust"><span class="qa-no">S9 · 3–4 Model</span></div>
+        <h3 class="qa-soru">Sönümü neden attınız? Sönümlü denklem nasıl olurdu?</h3>
+        <div class="qa-ans">Sönüm sallanmayı azaltır; sıfır almak en kötü durumu verir (güvenli taraf). Sönüm eklenince $x'''$ terimi gelir: $x^{(4)} + 2\zeta\omega x''' + \omega^2\ddot x = \omega^2 a$ ($2\zeta\omega = c/\mu$); sunumda sönümsüz <code>dsolve</code> gösteriyoruz, istenirse sönümlü hâl <code>ode45</code> ile sayısal çözülebilir.</div>
+      </article>
+
+      <!-- 10 -->
+      <article class="qa-kart" data-search-card data-cat="5-6" data-source="Hoca Sorarsa · 5–6 Kayış/Rotor" data-keys="kayış yay k=EA/L dx dilimi hooke integral">
+        <div class="qa-ust"><span class="qa-no">S10 · 5–6 Kayış/Rotor</span></div>
+        <h3 class="qa-soru">Kayış neden yay sayılıyor, $k = EA/L$ nereden çıktı?</h3>
+        <div class="qa-ans">Kayıştan $dx$ dilimi kesilir: kütlesiz olduğu için $\sum F=0 \Rightarrow N$ sabit. Hooke'tan $N = EA\,\frac{du}{dx}$; integre edince toplam uzama $\delta = \frac{NL}{EA}$. $N = k\delta$ ile eşitleyince $k = \frac{EA}{L}$ çıkar.</div>
+      </article>
+
+      <!-- 11 -->
+      <article class="qa-kart" data-search-card data-cat="5-6" data-source="Hoca Sorarsa · 5–6 Kayış/Rotor" data-keys="E A nedir elastisite modülü kesit alanı orta tablanın ortası k_min 4EA/L paralel">
+        <div class="qa-ust"><span class="qa-no">S11 · 5–6 Kayış/Rotor</span></div>
+        <h3 class="qa-soru">$E$ ve $A$ nedir? Kafa tablanın neresindeyken sallanma en kötü?</h3>
+        <div class="qa-ans">$E$ malzemenin elastisite modülü (cam elyafı teller), $A$ kayışın kesit alanı. İki yan paralel yay: $k = \frac{EA\,L}{L_1(L-L_1)}$. Payda <b>tam ortada ($L_1 = L/2$)</b> en büyük olduğundan $k_{\min} = 4EA/L$ ortadadır → sallanma en kötü ortada.</div>
+      </article>
+
+      <!-- 12 -->
+      <article class="qa-kart" data-search-card data-cat="5-6" data-source="Hoca Sorarsa · 5–6 Kayış/Rotor" data-keys="M=J/r^2 M=J/r2 F=T/r nereden geldi kasnak tork">
+        <div class="qa-ust"><span class="qa-no">S12 · 5–6 Kayış/Rotor</span></div>
+        <h3 class="qa-soru">$M = J/r^2$ ve $F = T/r$ nereden geldi?</h3>
+        <div class="qa-ans">Rotor denklemi $J\ddot\theta = T - rN$. Kayış $u = r\theta \Rightarrow \ddot\theta = \ddot u/r$. Yerine koyup $r$'ye bölünce $\frac{J}{r^2}\ddot u = \frac{T}{r} - N$. Bu $F=ma$ biçiminde olduğundan $M = J/r^2$ ve $F = T/r$ olur.</div>
+      </article>
+
+      <!-- 13 -->
+      <article class="qa-kart" data-search-card data-cat="7-10" data-source="Hoca Sorarsa · 7–10 Denklem" data-keys="serbest cisim diyagramı scd k(u-x) yön zıt newton 3">
+        <div class="qa-ust"><span class="qa-no">S13 · 7–10 Denklem</span></div>
+        <h3 class="qa-soru">Serbest cisim diyagramında $k(u-x)$ yönleri neden zıt?</h3>
+        <div class="qa-ans">Sağa $+$. Kayış uzadığında ($u > x$) aradaki gerilme iki ucunu içe doğru çeker: motoru <b>geri ($-$)</b>, kafayı <b>ileri ($+$)</b>. Aynı büyüklükte, zıt yönde: <b>Newton'un 3. yasası</b>.</div>
+      </article>
+
+      <!-- 14 -->
+      <article class="qa-kart" data-search-card data-cat="7-10" data-source="Hoca Sorarsa · 7–10 Denklem" data-keys="tek kütleli model farkı ilişkisi M sonsuz 39 Hz 60 Hz">
+        <div class="qa-ust"><span class="qa-no">S14 · 7–10 Denklem</span></div>
+        <h3 class="qa-soru">Tek kütleli modelle farkı ve ilişkisi ne?</h3>
+        <div class="qa-ans">Tek kütlede motor kusursuz kabul edilir: $m\ddot x + kx = k\,u(t)$ (2. mertebe, $\omega^2 = k/m \approx 39\text{ Hz}$). Bizim iki kütleli modelde $M \to \infty$ alınınca $1/M \to 0$ olur ve tek kütleye iner; sonlu $M$ frekansı 60 Hz'e çıkarır.</div>
+      </article>
+
+      <!-- 15 -->
+      <article class="qa-kart" data-search-card data-cat="7-10" data-source="Hoca Sorarsa · 7–10 Denklem" data-keys="neden 4. mertebe x^(4) iki denklem 2+2">
+        <div class="qa-ust"><span class="qa-no">S15 · 7–10 Denklem</span></div>
+        <h3 class="qa-soru">Neden 4. mertebe denklem çıktı?</h3>
+        <div class="qa-ans">Kafa denklemi 2. mertebe ama içinde $u$ var. Toplam denklemden elimize $u$ değil $\ddot u = \frac{F-m\ddot x}{M}$ geçiyor. $\ddot u$'yu içeri sokmak için kafa denklemini <b>2 kez türevliyoruz</b>: $m\ddot x \to m x^{(4)}$ (2 + 2 = 4. mertebe).</div>
+      </article>
+
+      <!-- 16 -->
+      <article class="qa-kart" data-search-card data-cat="7-10" data-source="Hoca Sorarsa · 7–10 Denklem" data-keys="sınıflandırma 4 etiket lineer sabit katsayılı homojen değil">
+        <div class="qa-ust"><span class="qa-no">S16 · 7–10 Denklem</span></div>
+        <h3 class="qa-soru">Denklemin sınıflandırması (4 etiketi) nedir?</h3>
+        <div class="qa-ans"><b>1) 4. mertebe</b> ($x^{(4)}$), <b>2) Lineer</b> ($x$ ve türevleri 1. kuvvette, çarpım yok), <b>3) Sabit katsayılı</b> ($\omega^2$ sabit), <b>4) Homojen değil</b> (sağ taraf $\omega^2 a \neq 0$).</div>
+      </article>
+
+      <!-- 17 -->
+      <article class="qa-kart" data-search-card data-cat="11-12" data-source="Hoca Sorarsa · 11–12 Şart/Çözüm" data-keys="neden 4 başlangıç şartı x''(0)=0 x'''(0)=0 durgun">
+        <div class="qa-ust"><span class="qa-no">S17 · 11–12 Şart/Çözüm</span></div>
+        <h3 class="qa-soru">Neden 4 başlangıç şartı var ve $x''(0)=0$, $x'''(0)=0$ neden?</h3>
+        <div class="qa-ans">4. mertebe = 4 integral sabiti → 4 şart gerekir. $t=0$'da kayış henüz gerilmediği ($u=x$) için kuvvet ve dolayısıyla <b>kafa ivmesi $x''(0)=0$</b>. Motor da kafa da durduğu ($\dot u=\dot x=0$) için uzama hızı da 0 → <b>$x'''(0)=0$</b>.</div>
+      </article>
+
+      <!-- 18 -->
+      <article class="qa-kart" data-search-card data-cat="11-12" data-source="Hoca Sorarsa · 11–12 Şart/Çözüm" data-keys="elle çözsen hangi yöntemler parametrelerin değişimi belirsiz katsayılar karakteristik">
+        <div class="qa-ust"><span class="qa-no">S18 · 11–12 Şart/Çözüm</span></div>
+        <h3 class="qa-soru">Elle çözsen hangi yöntemleri kullanırdın, neden parametrelerin değişimi değil?</h3>
+        <div class="qa-ans">Homojen kısım için <b>karakteristik denklem</b> (katlı + karmaşık kök), özel kısım için <b>belirsiz katsayılar</b>. Sağ taraf sabit olduğu için tek terim ($At^2$) yeter; parametrelerin değişimi 4. mertebede 4×4 Wronskian ve integrallerle gereksiz uzar.</div>
+      </article>
+
+      <!-- 19 -->
+      <article class="qa-kart" data-search-card data-cat="11-12" data-source="Hoca Sorarsa · 11–12 Şart/Çözüm" data-keys="özel çözüm neden A değil At^2 t^2 çakışma katlı kök">
+        <div class="qa-ust"><span class="qa-no">S19 · 11–12 Şart/Çözüm</span></div>
+        <h3 class="qa-soru">Özel çözümde neden $A$ değil $At^2$ deneniyor?</h3>
+        <div class="qa-ans">Sağ taraf sabit olduğu için ilk tahmin $A$'dır. Ancak $r=0$ iki katlı kök olduğundan sabit ($C_1$) ve $t$ ($C_2t$) zaten homojen çözümde ($x_h$) var (türevleri $0$). Çakışmayı aşmak için iki kez $t$ ile çarpıp $x_p = At^2$ deneriz.</div>
+      </article>
+
+      <!-- 20 -->
+      <article class="qa-kart" data-search-card data-cat="matlab" data-source="Hoca Sorarsa · MATLAB" data-keys="sunum neden elle çözüm yerine matlab dsolve">
+        <div class="qa-ust"><span class="qa-no">S20 · MATLAB</span></div>
+        <h3 class="qa-soru">Sunumda neden elle çözüm yerine MATLAB <code>dsolve</code> kullandınız?</h3>
+        <div class="qa-ans">4. mertebe sabit katsayılı ODE'nin cebir ve 4 sabit çözümü tahtada zaman alır; mühendislik iş akışında denklemi kurup doğruladıktan sonra sembolik çözümü MATLAB <code>dsolve</code> ile hatasız üretip fiziki yoruma geçtik (elle çözümü de yedek olarak doğruladık).</div>
+      </article>
+
+      <!-- 21 -->
+      <article class="qa-kart" data-search-card data-cat="matlab" data-source="Hoca Sorarsa · MATLAB" data-keys="matlab syms dsolve pretty vpa subs double subplot plot ne yapıyor">
+        <div class="qa-ust"><span class="qa-no">S21 · MATLAB</span></div>
+        <h3 class="qa-soru">MATLAB kodunda <code>syms</code>, <code>dsolve</code>, <code>pretty</code>, <code>vpa</code>, <code>double(subs(x))</code> ne yapıyor?</h3>
+        <div class="qa-ans"><code>syms t</code> zamanı sembolik tanımlar; <code>dsolve('...', '...', 't')</code> 4. mertebe ODE'yi ve 4 şartı çözer; <code>pretty</code> kesirli gösterir; <code>vpa</code> ondalık verir; <code>double(subs(x))</code> $t$ vektörünü yerleştirip <code>plot</code> için sayısal diziye çevirir.</div>
+      </article>
+
+      <!-- 22 -->
+      <article class="qa-kart" data-search-card data-cat="13-15" data-source="Hoca Sorarsa · 13–15 Yorum" data-keys="sonuç iki terim at^2/2 a/w^2(1-cos wt) düzgün hızlanma sallanma">
+        <div class="qa-ust"><span class="qa-no">S22 · 13–15 Yorum</span></div>
+        <h3 class="qa-soru">Sonuçtaki iki terim ne anlatıyor?</h3>
+        <div class="qa-ans">$\frac{at^2}{2}$: iki kütlenin (ağırlık merkezinin) ortak düzgün hızlanması. $-\frac{a}{\omega^2}(1-\cos\omega t)$: kafanın bu hareketin <b>gerisinde</b> $0$ ile $2a/\omega^2$ arasında yaptığı salınım. ($\omega\to\infty$ rijit kayışta sıfırlanır.)</div>
+      </article>
+
+      <!-- 23 -->
+      <article class="qa-kart" data-search-card data-cat="13-15" data-source="Hoca Sorarsa · 13–15 Yorum" data-keys="wt1=2pi n A=0 input shaping hız sınırı a_max v(s)">
+        <div class="qa-ust"><span class="qa-no">S23 · 13–15 Yorum</span></div>
+        <h3 class="qa-soru">$\omega t_1 = 2\pi n \Rightarrow A = 0$ ne demek, gerçekte neye yarıyor?</h3>
+        <div class="qa-ans">Hızlanma süresi $t_1$ periyodun tam katıysa ($t_1 = nT$), hızlanma biterken salınım tam turunu bitirir ve <b>kalan titreşim sıfır</b> olur. P1S'in <b>Input Shaping</b> kalibrasyonu ve $a_{\max}$, $v(s)$ hız sınırı doğrudan buna dayanır.</div>
+      </article>
+
+      <!-- 24 -->
+      <article class="qa-kart" data-search-card data-cat="13-15" data-source="Hoca Sorarsa · 13–15 Yorum" data-keys="hangi sayılar ölçüldü tahmin f nasıl ölçülür ringing testi f=v*N/D">
+        <div class="qa-ust"><span class="qa-no">S24 · 13–15 Yorum</span></div>
+        <h3 class="qa-soru">Hangi sayılar ölçülmüş, hangileri tahmin? $f$ nasıl ölçülür?</h3>
+        <div class="qa-ans">$20\,000\text{ mm/s}^2$, $500\text{ mm/s}$ ve $r=6{,}4\text{ mm}$ üretici verisi; $m, J, M$ tahmin; $f=60\text{ Hz}$ varsayıldı ($k$ ondan çıktı); $\zeta$ ölçülmedi. Gerçek $f$, kalibrasyon baskısında $v$ hızında $D$ boyda $N$ dalga sayılarak <b>$f = v \cdot N / D$</b> ile ölçülür.</div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<script src="katex/katex.min.js"></script>
+<script src="tablet.js"></script>
+</body>
+</html>
