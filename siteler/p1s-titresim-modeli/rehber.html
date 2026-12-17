@@ -137,26 +137,6 @@
   }
   .logo i { font-style: normal; color: var(--led); }
 
-  .sure-ust-hap {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 4px 9px;
-    border-radius: 999px;
-    background: var(--yuzey);
-    border: 1px solid var(--cizgi);
-    font: 600 12px/1 var(--mono);
-    color: var(--ikincil);
-    white-space: nowrap;
-  }
-  .sure-ust-hap::before {
-    content: '';
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--led);
-  }
-
   .ust-sag {
     display: flex;
     align-items: center;
@@ -425,33 +405,6 @@
     padding: 4px 8px;
     border-radius: 6px;
   }
-  .rol-rozet {
-    font: 700 12.5px/1 var(--sans);
-    padding: 4px 9px;
-    border-radius: 6px;
-    white-space: nowrap;
-  }
-  .rol-ben {
-    background: rgba(255, 45, 32, .11);
-    color: var(--led-yazi);
-    border: 1px solid rgba(196, 36, 26, .25);
-  }
-  .rol-arkadas {
-    background: rgba(32, 36, 40, .07);
-    color: var(--ikincil);
-    border: 1px solid var(--cizgi);
-  }
-  .rol-matlab {
-    background: linear-gradient(90deg, rgba(30, 95, 138, .12), rgba(255, 45, 32, .10));
-    color: var(--mavi);
-    border: 1px solid rgba(30, 95, 138, .32);
-  }
-  .rol-yedek {
-    background: var(--warn-bg);
-    color: #7C4704;
-    border: 1px solid rgba(166, 98, 12, .35);
-  }
-
   .kart-baslik {
     font: 700 22px/1.22 var(--sans);
     letter-spacing: -.015em;
@@ -463,15 +416,6 @@
     align-items: center;
     gap: 7px;
     flex-shrink: 0;
-  }
-  .sure-hap {
-    font: 700 13px/1 var(--mono);
-    padding: 8px 10px;
-    border-radius: 8px;
-    background: var(--kagit);
-    border: 1px solid var(--cizgi);
-    color: var(--murekkep);
-    white-space: nowrap;
   }
   .gecti-btn {
     min-height: 36px;
@@ -725,14 +669,13 @@
     .slayt-kart { padding: 15px 14px; border-radius: 13px; }
     .kart-baslik { font-size: 19.5px; }
     .kart-ust { flex-direction: column; gap: 8px; }
-    .kart-sag { width: 100%; justify-content: space-between; }
+    .kart-sag { width: 100%; justify-content: flex-end; }
     .tahta-kutu { padding: 12px 12px; }
     .tahta-adim { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; padding: 9px 10px; }
     .adim-no { width: 24px; height: 24px; font-size: 12px; }
   }
 
   @media (max-width: 440px) {
-    .sure-ust-hap { display: none; }
     .kap { padding: 12px 10px 68px; }
     .soz-kutu { padding: 12px 13px; }
     .hoca-kutu { padding: 11px 12px; }
@@ -747,7 +690,6 @@
     <div class="ust-satir">
       <div class="marka-grup">
         <a class="logo" href="#top" id="logo-btn">P1S<i>.</i>rehber</a>
-        <span class="sure-ust-hap">13–15 dk</span>
       </div>
       <div class="ust-sag">
         <div class="yazi-olcek" role="group" aria-label="Konuşma metni boyutu">
@@ -792,7 +734,7 @@
   <!-- ═══════════ BÖLÜM 1: SENİN KISMIN — GİRİZGÂH ═══════════ -->
   <section class="bolum bolum-sen" data-section="sen">
     <header class="bolum-bas">
-      <h2>1 · SENİN KISMIN — GİRİZGÂH (Slayt 1–4 · ~2,5–3 dk)</h2>
+      <h2>1 · SENİN KISMIN — GİRİZGÂH (Slayt 1–4)</h2>
     </header>
     <div class="kart-akisi">
 
@@ -802,12 +744,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 1</span>
-              <span class="rol-rozet rol-ben">★ Senin Girizgâhın</span>
             </div>
             <h3 class="kart-baslik">Giriş: Soru ve Canlı Sahne</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~45 sn</span>
             <button class="gecti-btn" type="button" data-pass="slayt-1">✓ Geçtim</button>
           </div>
         </header>
@@ -843,12 +783,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 2</span>
-              <span class="rol-rozet rol-ben">★ Senin Girizgâhın</span>
             </div>
             <h3 class="kart-baslik">Kayış Yapısı ve Köşe Dalgası (Ringing)</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~55 sn</span>
             <button class="gecti-btn" type="button" data-pass="slayt-2">✓ Geçtim</button>
           </div>
         </header>
@@ -891,12 +829,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 3</span>
-              <span class="rol-rozet rol-ben">★ Senin Girizgâhın</span>
             </div>
             <h3 class="kart-baslik">CoreXY Hareketi: İki Motor Nasıl Tek Eksen Olur?</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~45 sn</span>
             <button class="gecti-btn" type="button" data-pass="slayt-3">✓ Geçtim</button>
           </div>
         </header>
@@ -933,12 +869,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 4</span>
-              <span class="rol-rozet rol-ben">★ Senin Girizgâhın</span>
             </div>
             <h3 class="kart-baslik">Modelleme Yol Haritamız</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~25–30 sn</span>
             <button class="gecti-btn" type="button" data-pass="slayt-4">✓ Geçtim</button>
           </div>
         </header>
@@ -965,7 +899,7 @@
   <!-- ═══════════ BÖLÜM 2: ARKADAŞLARININ KISMI — TAHTA HÂKİMİYETİ ═══════════ -->
   <section class="bolum bolum-arkadas" data-section="arkadas">
     <header class="bolum-bas">
-      <h2>2 · ARKADAŞLARININ KISMI — TAHTA HÂKİMİYETİ (Slayt 5–10 · ~6,5–8 dk)</h2>
+      <h2>2 · ARKADAŞLARININ KISMI — TAHTA HÂKİMİYETİ (Slayt 5–10)</h2>
     </header>
     <div class="kart-akisi">
 
@@ -975,12 +909,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 5</span>
-              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
             </div>
             <h3 class="kart-baslik">Gerçek Yazıcıdan İdeal İki Kütle Modeline</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~50 sn</span>
             <button class="gecti-btn" type="button" data-pass="slayt-5">✓ Geçtim</button>
           </div>
         </header>
@@ -1035,12 +967,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 6</span>
-              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
             </div>
             <h3 class="kart-baslik">8 Temel Varsayım</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~50 sn</span>
             <button class="gecti-btn" type="button" data-pass="slayt-6">✓ Geçtim</button>
           </div>
         </header>
@@ -1068,12 +998,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 7</span>
-              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
             </div>
             <h3 class="kart-baslik">Kayış Neden Yay? ($dx$ Dilimi)</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~1,5–2 dk</span>
             <button class="gecti-btn" type="button" data-pass="slayt-7">✓ Geçtim</button>
           </div>
         </header>
@@ -1142,12 +1070,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 8</span>
-              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
             </div>
             <h3 class="kart-baslik">Dönen Rotor Neden Kütle Gibi Davranır?</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~1–1,5 dk</span>
             <button class="gecti-btn" type="button" data-pass="slayt-8">✓ Geçtim</button>
           </div>
         </header>
@@ -1199,12 +1125,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 9</span>
-              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
             </div>
             <h3 class="kart-baslik">Serbest Cisim Diyagramları ve İki Kütle Farkı</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~1 dk</span>
             <button class="gecti-btn" type="button" data-pass="slayt-9">✓ Geçtim</button>
           </div>
         </header>
@@ -1243,12 +1167,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 10</span>
-              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
             </div>
             <h3 class="kart-baslik">$u$'yu Eleme ve 4. Mertebe Denklem</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~1,5–2 dk</span>
             <button class="gecti-btn" type="button" data-pass="slayt-10">✓ Geçtim</button>
           </div>
         </header>
@@ -1343,7 +1265,7 @@
   <!-- ═══════════ BÖLÜM 3: SENİN KISMIN — MATLAB, SONUÇLAR & KAPANIŞ ═══════════ -->
   <section class="bolum bolum-matlab" data-section="matlab">
     <header class="bolum-bas">
-      <h2>3 · SENİN KISMIN — MATLAB, SONUÇLAR &amp; KAPANIŞ (Slayt 11–14 · ~4–5 dk)</h2>
+      <h2>3 · SENİN KISMIN — MATLAB, SONUÇLAR &amp; KAPANIŞ (Slayt 11–14)</h2>
     </header>
     <div class="kart-akisi">
 
@@ -1353,12 +1275,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 11</span>
-              <span class="rol-rozet rol-matlab">★ MATLAB &amp; Sonuçlar</span>
             </div>
             <h3 class="kart-baslik">4 Başlangıç Şartı ve MATLAB Sönümsüz Çözümü</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~1,5–2 dk</span>
             <button class="gecti-btn" type="button" data-pass="slayt-11">✓ Geçtim</button>
           </div>
         </header>
@@ -1432,12 +1352,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 12</span>
-              <span class="rol-rozet rol-matlab">★ MATLAB &amp; Sonuçlar</span>
             </div>
             <h3 class="kart-baslik">MATLAB Grafiği, Input Shaping ve Hız Sınırı</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~1,5–2 dk</span>
             <button class="gecti-btn" type="button" data-pass="slayt-12">✓ Geçtim</button>
           </div>
         </header>
@@ -1496,12 +1414,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 13</span>
-              <span class="rol-rozet rol-matlab">★ Senin · Canlı Deney</span>
             </div>
             <h3 class="kart-baslik">Canlı Deney (İki Kütleli Sistem)</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~45–60 sn</span>
             <button class="gecti-btn" type="button" data-pass="slayt-13">✓ Geçtim</button>
           </div>
         </header>
@@ -1527,12 +1443,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 14</span>
-              <span class="rol-rozet rol-matlab">★ Senin · Kapanış</span>
             </div>
             <h3 class="kart-baslik">Kapanış</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">~15 sn</span>
             <button class="gecti-btn" type="button" data-pass="slayt-14">✓ Geçtim</button>
           </div>
         </header>
@@ -1560,12 +1474,10 @@
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">YEDEK</span>
-              <span class="rol-rozet rol-yedek">★ Elle Çözüm Savunması</span>
             </div>
             <h3 class="kart-baslik">4. Mertebe Denklemin Elle Çözümü (5 Adım)</h3>
           </div>
           <div class="kart-sag">
-            <span class="sure-hap">Yedek · 5 Adım</span>
             <button class="gecti-btn" type="button" data-pass="slayt-yedek">✓ Geçtim</button>
           </div>
         </header>
