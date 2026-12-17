@@ -327,80 +327,6 @@
     padding: 16px 16px 72px;
   }
 
-  /* ── ZAMAN ÖZET ŞERİDİ ── */
-  .zaman-ozet {
-    background: var(--yuzey);
-    border: 1px solid var(--cizgi);
-    border-radius: 13px;
-    padding: 11px 14px;
-    margin-bottom: 18px;
-    box-shadow: var(--golge);
-  }
-  .zaman-ust {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
-  .zaman-bas {
-    font: 700 12.5px/1.2 var(--mono);
-    text-transform: uppercase;
-    letter-spacing: .05em;
-    color: var(--ikincil);
-  }
-  .zaman-toggle {
-    border: 1px solid var(--cizgi);
-    background: var(--yuzey-2);
-    border-radius: 7px;
-    padding: 4px 10px;
-    font: 600 12px/1.1 var(--mono);
-    color: var(--ikincil);
-  }
-  .zaman-toggle:hover { border-color: var(--murekkep); color: var(--murekkep); }
-
-  .zaman-ic {
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .zaman-izgara {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .zaman-kutu {
-    background: var(--yuzey-2);
-    border: 1px solid var(--cizgi-2);
-    border-radius: 9px;
-    padding: 8px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .zaman-kutu span {
-    font: 600 12px/1.2 var(--sans);
-    color: var(--soluk);
-  }
-  .zaman-kutu strong {
-    font: 700 15px/1.2 var(--mono);
-    color: var(--murekkep);
-  }
-  .zaman-kutu.vurgulu {
-    background: var(--bad-bg);
-    border-color: rgba(196, 36, 26, .28);
-  }
-  .zaman-kutu.vurgulu strong { color: var(--led-yazi); }
-
-  .kesim-not {
-    font: 500 13.5px/1.45 var(--sans);
-    color: var(--ikincil);
-    background: var(--warn-bg);
-    border-left: 3px solid var(--warn);
-    padding: 7px 11px;
-    border-radius: 7px;
-  }
-
   /* ── BÖLÜM BAŞLIKLARI ── */
   .bolum {
     margin-bottom: 28px;
@@ -796,7 +722,6 @@
     .link-hap { padding: 0 9px; font-size: 12px; height: 34px; }
     .olcek-btn { min-width: 34px; height: 34px; padding: 0 7px; }
     .olcek-deger { height: 34px; padding: 0 6px; }
-    .zaman-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .slayt-kart { padding: 15px 14px; border-radius: 13px; }
     .kart-baslik { font-size: 19.5px; }
     .kart-ust { flex-direction: column; gap: 8px; }
@@ -837,8 +762,8 @@
 
     <div class="filtre-bar" role="group" aria-label="Bölüm filtresi">
       <button class="filtre-btn aktif" type="button" data-filter="all">Tümü</button>
-      <button class="filtre-btn" type="button" data-filter="mine">★ Benim + MATLAB (1–4, 11–12)</button>
-      <button class="filtre-btn" type="button" data-filter="friends">Arkadaşlar (5–10, 13–14)</button>
+      <button class="filtre-btn" type="button" data-filter="mine">★ Benim + MATLAB (1–4, 11–14)</button>
+      <button class="filtre-btn" type="button" data-filter="friends">Arkadaşlar (5–10)</button>
       <button class="filtre-btn" type="button" data-filter="yedek">Yedek Elle Çözüm</button>
     </div>
 
@@ -855,45 +780,14 @@
       <a class="atla-hap" href="#slayt-10" data-target="slayt-10">10</a>
       <a class="atla-hap oncelik" href="#slayt-11" data-target="slayt-11"><span class="oncelik-nokta" aria-hidden="true"></span>11</a>
       <a class="atla-hap oncelik" href="#slayt-12" data-target="slayt-12"><span class="oncelik-nokta" aria-hidden="true"></span>12</a>
-      <a class="atla-hap" href="#slayt-13" data-target="slayt-13">13</a>
-      <a class="atla-hap" href="#slayt-14" data-target="slayt-14">14</a>
+      <a class="atla-hap oncelik" href="#slayt-13" data-target="slayt-13"><span class="oncelik-nokta" aria-hidden="true"></span>13</a>
+      <a class="atla-hap oncelik" href="#slayt-14" data-target="slayt-14"><span class="oncelik-nokta" aria-hidden="true"></span>14</a>
       <a class="atla-hap yedek-hap" href="#slayt-yedek" data-target="slayt-yedek">Yedek</a>
     </nav>
   </div>
 </header>
 
 <main class="kap" id="top">
-
-  <!-- ═══════════ ZAMAN ÖZETİ ═══════════ -->
-  <section class="zaman-ozet" aria-label="Süre özeti">
-    <div class="zaman-ust">
-      <div class="zaman-bas">Sunum Süre Planı · Toplam 13–15 dk</div>
-      <button class="zaman-toggle" type="button" id="zaman-toggle" aria-expanded="true" aria-controls="zaman-ic">Gizle</button>
-    </div>
-    <div class="zaman-ic" id="zaman-ic">
-      <div class="zaman-izgara">
-        <div class="zaman-kutu vurgulu">
-          <span>Girizgâh (1–4)</span>
-          <strong>2,5–3 dk</strong>
-        </div>
-        <div class="zaman-kutu">
-          <span>Modelleme (5–10)</span>
-          <strong>6,5–8 dk</strong>
-        </div>
-        <div class="zaman-kutu vurgulu">
-          <span>MATLAB &amp; Deney (11–14)</span>
-          <strong>4–5 dk</strong>
-        </div>
-        <div class="zaman-kutu">
-          <span>Toplam</span>
-          <strong>13–15 dk</strong>
-        </div>
-      </div>
-      <div class="kesim-not">
-        <b>Hızlı 10 dk kesim notu:</b> Slayt 6'da yalnız 3 kritik varsayım + Slayt 7 ara cebri atla.
-      </div>
-    </div>
-  </section>
 
   <!-- ═══════════ BÖLÜM 1: SENİN KISMIN — GİRİZGÂH ═══════════ -->
   <section class="bolum bolum-sen" data-section="sen">
@@ -1446,10 +1340,10 @@
     </div>
   </section>
 
-  <!-- ═══════════ BÖLÜM 3: MATLAB, SONUÇLAR & CANLI DENEY ═══════════ -->
+  <!-- ═══════════ BÖLÜM 3: SENİN KISMIN — MATLAB, SONUÇLAR & KAPANIŞ ═══════════ -->
   <section class="bolum bolum-matlab" data-section="matlab">
     <header class="bolum-bas">
-      <h2>3 · MATLAB, SONUÇLAR &amp; CANLI DENEY (Slayt 11–14 · ~4–5 dk)</h2>
+      <h2>3 · SENİN KISMIN — MATLAB, SONUÇLAR &amp; KAPANIŞ (Slayt 11–14 · ~4–5 dk)</h2>
     </header>
     <div class="kart-akisi">
 
@@ -1597,12 +1491,12 @@
       </article>
 
       <!-- SLAYT 13 -->
-      <article class="slayt-kart" id="slayt-13" data-slide="13" data-group="friends">
+      <article class="slayt-kart oncelik-matlab" id="slayt-13" data-slide="13" data-group="mine">
         <header class="kart-ust">
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 13</span>
-              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
+              <span class="rol-rozet rol-matlab">★ Senin · Canlı Deney</span>
             </div>
             <h3 class="kart-baslik">Canlı Deney (İki Kütleli Sistem)</h3>
           </div>
@@ -1628,12 +1522,12 @@
       </article>
 
       <!-- SLAYT 14 -->
-      <article class="slayt-kart" id="slayt-14" data-slide="14" data-group="friends">
+      <article class="slayt-kart oncelik-matlab" id="slayt-14" data-slide="14" data-group="mine">
         <header class="kart-ust">
           <div class="kart-sol">
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 14</span>
-              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
+              <span class="rol-rozet rol-matlab">★ Senin · Kapanış</span>
             </div>
             <h3 class="kart-baslik">Kapanış</h3>
           </div>
@@ -1890,9 +1784,6 @@ function applyFilter(filterName) {
     sec.hidden = !hasVisible;
   }
 
-  const zamanOzet = $('.zaman-ozet');
-  if (zamanOzet) zamanOzet.hidden = filterName === 'yedek';
-
   observeSlides();
 }
 
@@ -1995,16 +1886,6 @@ document.addEventListener('DOMContentLoaded', () => {
       syncPassedUI();
     });
   }
-
-  // Zaman özeti daralt/genişlet
-  const zamanToggle = $('#zaman-toggle');
-  const zamanIc = $('#zaman-ic');
-  zamanToggle?.addEventListener('click', () => {
-    const expanded = zamanToggle.getAttribute('aria-expanded') === 'true';
-    zamanToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-    zamanToggle.textContent = expanded ? 'Göster' : 'Gizle';
-    if (zamanIc) zamanIc.hidden = expanded;
-  });
 
   // Filtre butonları
   for (const btn of $$('.filtre-btn')) {
