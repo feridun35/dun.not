@@ -1,0 +1,2064 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P1S.rehber · Teleprompter &amp; Tahta Rehberi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23202428'/%3E%3Ccircle cx='24' cy='8' r='4' fill='%23FF2D20'/%3E%3Ctext x='6' y='23' font-family='Georgia,serif' font-size='18' fill='%23F7F2E6'%3Ex%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./katex/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --kagit: #EAE2CF;
+    --kagit-2: #E0D7C2;
+    --yuzey: #F7F2E6;
+    --yuzey-2: #FBF8F0;
+    --cizgi: #CBBFA5;
+    --cizgi-2: #DCD1B9;
+    --murekkep: #202428;
+    --ikincil: #4A4F54;
+    --soluk: #686C70;
+    --led: #FF2D20;
+    --led-yazi: #C4241A;
+    --mavi: #1E5F8A;
+    --mavi-bg: rgba(30, 95, 138, .09);
+    --ok: #1F7A4D;
+    --ok-bg: rgba(31, 122, 77, .10);
+    --warn: #A6620C;
+    --warn-bg: rgba(166, 98, 12, .11);
+    --bad-bg: rgba(255, 45, 32, .07);
+    --panel: #191D21;
+    --panel-2: #22272D;
+    --panel-cizgi: #323A42;
+    --sans: 'Archivo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+    --mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace;
+    --golge: 0 1px 1px rgba(50, 40, 20, .14), 0 12px 24px -16px rgba(50, 40, 20, .28);
+    --speech-size: 18px;
+    --sticky-h: 146px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    color: var(--murekkep);
+    font: 16px/1.55 var(--sans);
+    background: var(--kagit);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    min-height: 100vh;
+    overflow-x: clip;
+    -webkit-tap-highlight-color: rgba(30, 95, 138, .15);
+  }
+
+  a { color: inherit; text-underline-offset: 3px; }
+  button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+  strong, b { font-weight: 700; color: var(--murekkep); }
+  code {
+    font-family: var(--mono);
+    font-size: .86em;
+    background: rgba(32, 36, 40, .08);
+    padding: 1px 6px;
+    border-radius: 5px;
+    color: var(--murekkep);
+  }
+  :focus-visible { outline: 2px solid var(--murekkep); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  /* ── KaTeX ── */
+  .katex { font-size: 1.04em; }
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    margin: .45em 0;
+    padding: 3px 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tahta-kutu .katex { color: #F7F2E6; }
+  .tahta-kutu .katex .mord,
+  .tahta-kutu .katex .mbin,
+  .tahta-kutu .katex .mrel,
+  .tahta-kutu .katex .mopen,
+  .tahta-kutu .katex .mclose,
+  .tahta-kutu .katex .mpunct,
+  .tahta-kutu .katex .minner,
+  .tahta-kutu .katex .mop { color: inherit; }
+  .tahta-kutu .katex-display { font-size: 1.1em; }
+
+  /* ── ÜST SABİT BAR ── */
+  .ust-bar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(234, 226, 207, .96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--cizgi);
+    box-shadow: 0 4px 18px -12px rgba(40, 30, 15, .36);
+  }
+
+  .ust-ic {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 16px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  /* Satır 1 */
+  .ust-satir {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .marka-grup {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .logo {
+    font: 700 20px/1 var(--sans);
+    letter-spacing: -.025em;
+    text-decoration: none;
+    color: var(--murekkep);
+    white-space: nowrap;
+  }
+  .logo i { font-style: normal; color: var(--led); }
+
+  .sure-ust-hap {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    font: 600 12px/1 var(--mono);
+    color: var(--ikincil);
+    white-space: nowrap;
+  }
+  .sure-ust-hap::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--led);
+  }
+
+  .ust-sag {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .yazi-olcek {
+    display: inline-flex;
+    align-items: center;
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .olcek-btn {
+    min-width: 38px;
+    height: 36px;
+    padding: 0 9px;
+    border: none;
+    background: transparent;
+    font: 700 13.5px/1 var(--mono);
+    color: var(--murekkep);
+    transition: background .12s;
+  }
+  .olcek-btn:hover:not(:disabled) { background: var(--kagit-2); }
+  .olcek-btn:disabled { opacity: .35; cursor: default; }
+  .olcek-deger {
+    padding: 0 7px;
+    font: 600 11.5px/1 var(--mono);
+    color: var(--soluk);
+    border-left: 1px solid var(--cizgi-2);
+    border-right: 1px solid var(--cizgi-2);
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .link-hap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 11px;
+    border-radius: 9px;
+    border: 1px solid var(--cizgi);
+    background: var(--yuzey);
+    font: 600 13px/1 var(--sans);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .12s, border-color .12s;
+  }
+  .link-hap:hover { background: var(--yuzey-2); border-color: var(--murekkep); }
+
+  /* Satır 2: 4 Filtre Butonu */
+  .filtre-bar {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 1px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .filtre-bar::-webkit-scrollbar { display: none; }
+
+  .filtre-btn {
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 9px;
+    border: 1px solid var(--cizgi);
+    background: var(--yuzey);
+    font: 600 13px/1 var(--sans);
+    color: var(--ikincil);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background .12s, color .12s, border-color .12s;
+  }
+  .filtre-btn:hover { border-color: var(--murekkep); color: var(--murekkep); }
+  .filtre-btn.aktif {
+    background: var(--murekkep);
+    border-color: var(--murekkep);
+    color: var(--yuzey-2);
+  }
+  .filtre-btn[data-filter="mine"].aktif {
+    background: var(--led-yazi);
+    border-color: var(--led-yazi);
+    color: #fff;
+  }
+  .filtre-btn[data-filter="yedek"].aktif {
+    background: var(--warn);
+    border-color: var(--warn);
+    color: #fff;
+  }
+
+  /* Satır 3: Hızlı Atlama Şeridi */
+  .atla-bar {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 1px 0 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .atla-bar::-webkit-scrollbar { display: none; }
+
+  .atla-hap {
+    position: relative;
+    min-width: 36px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--cizgi);
+    background: var(--yuzey);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font: 700 13px/1 var(--mono);
+    color: var(--ikincil);
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background .12s, border-color .12s, color .12s, transform .08s;
+  }
+  .atla-hap:hover { background: var(--yuzey-2); border-color: var(--murekkep); color: var(--murekkep); }
+  .atla-hap.oncelik {
+    border-color: rgba(196, 36, 26, .42);
+  }
+  .atla-hap .oncelik-nokta {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--led);
+    flex-shrink: 0;
+  }
+  .atla-hap.yedek-hap {
+    border-color: rgba(166, 98, 12, .45);
+    color: var(--warn);
+    background: rgba(166, 98, 12, .08);
+  }
+  .atla-hap.aktif {
+    background: var(--murekkep);
+    border-color: var(--murekkep);
+    color: var(--yuzey-2);
+  }
+  .atla-hap.oncelik.aktif {
+    background: var(--led-yazi);
+    border-color: var(--led-yazi);
+    color: #fff;
+  }
+  .atla-hap.oncelik.aktif .oncelik-nokta {
+    background: #fff;
+  }
+  .atla-hap.yedek-hap.aktif {
+    background: var(--warn);
+    border-color: var(--warn);
+    color: #fff;
+  }
+  .atla-hap.gecildi {
+    opacity: .62;
+  }
+
+  /* ── ANA KONTEYNER ── */
+  .kap {
+    max-width: 980px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 16px 16px 72px;
+  }
+
+  /* ── ZAMAN ÖZET ŞERİDİ ── */
+  .zaman-ozet {
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    border-radius: 13px;
+    padding: 11px 14px;
+    margin-bottom: 18px;
+    box-shadow: var(--golge);
+  }
+  .zaman-ust {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .zaman-bas {
+    font: 700 12.5px/1.2 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--ikincil);
+  }
+  .zaman-toggle {
+    border: 1px solid var(--cizgi);
+    background: var(--yuzey-2);
+    border-radius: 7px;
+    padding: 4px 10px;
+    font: 600 12px/1.1 var(--mono);
+    color: var(--ikincil);
+  }
+  .zaman-toggle:hover { border-color: var(--murekkep); color: var(--murekkep); }
+
+  .zaman-ic {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .zaman-izgara {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .zaman-kutu {
+    background: var(--yuzey-2);
+    border: 1px solid var(--cizgi-2);
+    border-radius: 9px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .zaman-kutu span {
+    font: 600 12px/1.2 var(--sans);
+    color: var(--soluk);
+  }
+  .zaman-kutu strong {
+    font: 700 15px/1.2 var(--mono);
+    color: var(--murekkep);
+  }
+  .zaman-kutu.vurgulu {
+    background: var(--bad-bg);
+    border-color: rgba(196, 36, 26, .28);
+  }
+  .zaman-kutu.vurgulu strong { color: var(--led-yazi); }
+
+  .kesim-not {
+    font: 500 13.5px/1.45 var(--sans);
+    color: var(--ikincil);
+    background: var(--warn-bg);
+    border-left: 3px solid var(--warn);
+    padding: 7px 11px;
+    border-radius: 7px;
+  }
+
+  /* ── BÖLÜM BAŞLIKLARI ── */
+  .bolum {
+    margin-bottom: 28px;
+  }
+  .bolum-bas {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 6px 0 12px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: var(--kagit-2);
+    border: 1px solid var(--cizgi);
+  }
+  .bolum-bas h2 {
+    font: 700 14px/1.3 var(--mono);
+    letter-spacing: .03em;
+    color: var(--murekkep);
+  }
+  .bolum-sen .bolum-bas {
+    background: rgba(196, 36, 26, .09);
+    border-color: rgba(196, 36, 26, .28);
+  }
+  .bolum-sen .bolum-bas h2 { color: var(--led-yazi); }
+  .bolum-matlab .bolum-bas {
+    background: rgba(30, 95, 138, .10);
+    border-color: rgba(30, 95, 138, .30);
+  }
+  .bolum-matlab .bolum-bas h2 { color: var(--mavi); }
+  .bolum-yedek .bolum-bas {
+    background: var(--warn-bg);
+    border-color: rgba(166, 98, 12, .35);
+  }
+  .bolum-yedek .bolum-bas h2 { color: #7C4704; }
+
+  .kart-akisi {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* ── SLAYT KARTI ── */
+  .slayt-kart {
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi);
+    border-radius: 15px;
+    padding: 18px 20px;
+    box-shadow: var(--golge);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    scroll-margin-top: calc(var(--sticky-h) + 12px);
+    transition: opacity .2s ease, filter .2s ease;
+  }
+  .slayt-kart.oncelik-ben {
+    border-top: 3px solid var(--led);
+  }
+  .slayt-kart.oncelik-matlab {
+    border-top: 3px solid var(--mavi);
+  }
+  .slayt-kart.yedek-kart {
+    border-top: 3px solid var(--warn);
+  }
+  .slayt-kart.gecti {
+    opacity: .56;
+    filter: saturate(.75);
+  }
+
+  /* Kart Başlığı */
+  .kart-ust {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--cizgi-2);
+  }
+  .kart-sol {
+    min-width: 0;
+    flex: 1;
+  }
+  .kart-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+  .slayt-kodu {
+    font: 700 12.5px/1 var(--mono);
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--ikincil);
+    background: var(--kagit);
+    border: 1px solid var(--cizgi);
+    padding: 4px 8px;
+    border-radius: 6px;
+  }
+  .rol-rozet {
+    font: 700 12.5px/1 var(--sans);
+    padding: 4px 9px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .rol-ben {
+    background: rgba(255, 45, 32, .11);
+    color: var(--led-yazi);
+    border: 1px solid rgba(196, 36, 26, .25);
+  }
+  .rol-arkadas {
+    background: rgba(32, 36, 40, .07);
+    color: var(--ikincil);
+    border: 1px solid var(--cizgi);
+  }
+  .rol-matlab {
+    background: linear-gradient(90deg, rgba(30, 95, 138, .12), rgba(255, 45, 32, .10));
+    color: var(--mavi);
+    border: 1px solid rgba(30, 95, 138, .32);
+  }
+  .rol-yedek {
+    background: var(--warn-bg);
+    color: #7C4704;
+    border: 1px solid rgba(166, 98, 12, .35);
+  }
+
+  .kart-baslik {
+    font: 700 22px/1.22 var(--sans);
+    letter-spacing: -.015em;
+    color: var(--murekkep);
+  }
+
+  .kart-sag {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+  }
+  .sure-hap {
+    font: 700 13px/1 var(--mono);
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--kagit);
+    border: 1px solid var(--cizgi);
+    color: var(--murekkep);
+    white-space: nowrap;
+  }
+  .gecti-btn {
+    min-height: 36px;
+    padding: 0 11px;
+    border-radius: 8px;
+    border: 1px solid var(--cizgi);
+    background: var(--yuzey-2);
+    font: 600 13px/1 var(--sans);
+    color: var(--ikincil);
+    white-space: nowrap;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .gecti-btn:hover { border-color: var(--ok); color: var(--ok); }
+  .slayt-kart.gecti .gecti-btn {
+    background: var(--ok);
+    border-color: var(--ok);
+    color: #fff;
+  }
+
+  /* Blok Etiketleri */
+  .blok-etiket {
+    font: 700 12px/1 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Ekranda Ne Yapacaksın */
+  .ekran-kutu {
+    border-radius: 10px;
+    padding: 11px 14px;
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn);
+    font-size: 15.5px;
+    line-height: 1.5;
+    color: var(--murekkep);
+  }
+  .ekran-kutu.mavi-ekran {
+    background: var(--mavi-bg);
+    border-left-color: var(--mavi);
+  }
+  .ekran-kutu .blok-etiket { color: #8A5007; }
+  .ekran-kutu.mavi-ekran .blok-etiket { color: var(--mavi); }
+
+  /* Ağızdan Çıkacak Söz */
+  .soz-kutu {
+    border-radius: 11px;
+    padding: 14px 16px;
+    background: var(--yuzey-2);
+    border: 1px solid var(--cizgi-2);
+    border-left: 4px solid var(--mavi);
+    font-size: var(--speech-size);
+    line-height: 1.6;
+    color: var(--murekkep);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .slayt-kart.oncelik-ben .soz-kutu {
+    border-left-color: var(--led);
+  }
+  .slayt-kart.oncelik-matlab .soz-kutu {
+    border-left-color: var(--led);
+  }
+  .soz-kutu .blok-etiket {
+    color: var(--mavi);
+    margin-bottom: 2px;
+  }
+  .slayt-kart.oncelik-ben .soz-kutu .blok-etiket,
+  .slayt-kart.oncelik-matlab .soz-kutu .blok-etiket {
+    color: var(--led-yazi);
+  }
+  .soz-kutu p { margin: 0; }
+  .sahne-not {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--ikincil);
+  }
+
+  .varsayim-liste {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .varsayim-liste li {
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: var(--yuzey);
+    border: 1px solid var(--cizgi-2);
+  }
+
+  /* Tahtaya Yazılacak İşlemler */
+  .tahta-kutu {
+    border-radius: 12px;
+    padding: 14px 16px;
+    background: var(--panel);
+    color: #F7F2E6;
+    border: 1px solid var(--panel-cizgi);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tahta-kutu .blok-etiket {
+    color: #A9C9DF;
+    margin-bottom: 2px;
+  }
+  .tahta-kutu strong, .tahta-kutu b { color: #FFFFFF; }
+  .tahta-kutu code {
+    background: rgba(255, 255, 255, .12);
+    color: #F7F2E6;
+  }
+
+  .tahta-alt-not {
+    font-size: 14.5px;
+    color: #CFD5DB;
+    line-height: 1.45;
+  }
+
+  .tahta-adimlar {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .tahta-adim {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: var(--panel-2);
+    border: 1px solid var(--panel-cizgi);
+  }
+  .tahta-adim.tek-kolon {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .adim-no {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .18);
+    color: #F7F2E6;
+    font: 700 13px/1 var(--mono);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .adim-ic {
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #EFEAE0;
+  }
+  .adim-aciklama {
+    font-size: 15px;
+    color: #D2D8DE;
+    margin-bottom: 3px;
+  }
+  .adim-alt-not {
+    font-size: 14px;
+    color: #B8C1CA;
+    margin-top: 3px;
+  }
+
+  .tahta-yok {
+    padding: 9px 13px;
+    border-radius: 9px;
+    background: rgba(32, 36, 40, .05);
+    border: 1px dashed var(--cizgi);
+    font: 600 13.5px/1.3 var(--mono);
+    color: var(--soluk);
+  }
+
+  /* Hoca Kesip Ne Sorabilir? */
+  .hoca-kutu {
+    border-radius: 11px;
+    padding: 13px 15px;
+    background: var(--bad-bg);
+    border: 1px solid rgba(196, 36, 26, .22);
+    border-left: 4px solid var(--led);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .hoca-kutu .blok-etiket {
+    color: var(--led-yazi);
+    margin-bottom: 0;
+  }
+  .qa-liste {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .qa-satir {
+    background: var(--yuzey-2);
+    border: 1px solid rgba(196, 36, 26, .16);
+    border-radius: 8px;
+    padding: 9px 12px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .qa-soru {
+    font-weight: 700;
+    font-style: italic;
+    color: var(--led-yazi);
+  }
+  .qa-ok {
+    font-weight: 700;
+    color: var(--soluk);
+    margin: 0 5px;
+  }
+  .qa-cevap {
+    color: var(--murekkep);
+  }
+
+  /* ── YUKARI ÇIK ── */
+  .yukari-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 45;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--cizgi);
+    background: rgba(247, 242, 230, .94);
+    box-shadow: var(--golge);
+    font: 700 18px/1 var(--mono);
+    color: var(--murekkep);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity .15s, transform .15s;
+  }
+  .yukari-btn:hover { background: var(--yuzey-2); border-color: var(--murekkep); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 760px) {
+    .ust-ic { padding: 7px 12px 8px; gap: 6px; }
+    .logo { font-size: 18px; }
+    .link-hap { padding: 0 9px; font-size: 12px; height: 34px; }
+    .olcek-btn { min-width: 34px; height: 34px; padding: 0 7px; }
+    .olcek-deger { height: 34px; padding: 0 6px; }
+    .zaman-izgara { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .slayt-kart { padding: 15px 14px; border-radius: 13px; }
+    .kart-baslik { font-size: 19.5px; }
+    .kart-ust { flex-direction: column; gap: 8px; }
+    .kart-sag { width: 100%; justify-content: space-between; }
+    .tahta-kutu { padding: 12px 12px; }
+    .tahta-adim { grid-template-columns: 24px minmax(0, 1fr); gap: 8px; padding: 9px 10px; }
+    .adim-no { width: 24px; height: 24px; font-size: 12px; }
+  }
+
+  @media (max-width: 440px) {
+    .sure-ust-hap { display: none; }
+    .kap { padding: 12px 10px 68px; }
+    .soz-kutu { padding: 12px 13px; }
+    .hoca-kutu { padding: 11px 12px; }
+    .ekran-kutu { padding: 10px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="ust-bar" id="ust-bar">
+  <div class="ust-ic">
+    <div class="ust-satir">
+      <div class="marka-grup">
+        <a class="logo" href="#top" id="logo-btn">P1S<i>.</i>rehber</a>
+        <span class="sure-ust-hap">13–15 dk</span>
+      </div>
+      <div class="ust-sag">
+        <div class="yazi-olcek" role="group" aria-label="Konuşma metni boyutu">
+          <button class="olcek-btn" type="button" id="font-dec" aria-label="Yazıyı küçült">A−</button>
+          <span class="olcek-deger" id="font-val">18px</span>
+          <button class="olcek-btn" type="button" id="font-inc" aria-label="Yazıyı büyüt">A+</button>
+        </div>
+        <a class="link-hap" href="sunum.html">Tahta Sunumu</a>
+        <a class="link-hap" href="tablet.html">Tablet Panosu</a>
+      </div>
+    </div>
+
+    <div class="filtre-bar" role="group" aria-label="Bölüm filtresi">
+      <button class="filtre-btn aktif" type="button" data-filter="all">Tümü</button>
+      <button class="filtre-btn" type="button" data-filter="mine">★ Benim + MATLAB (1–4, 11–12)</button>
+      <button class="filtre-btn" type="button" data-filter="friends">Arkadaşlar (5–10, 13–14)</button>
+      <button class="filtre-btn" type="button" data-filter="yedek">Yedek Elle Çözüm</button>
+    </div>
+
+    <nav class="atla-bar" id="atla-bar" aria-label="Slayt hızlı atlama">
+      <a class="atla-hap oncelik" href="#slayt-1" data-target="slayt-1"><span class="oncelik-nokta" aria-hidden="true"></span>1</a>
+      <a class="atla-hap oncelik" href="#slayt-2" data-target="slayt-2"><span class="oncelik-nokta" aria-hidden="true"></span>2</a>
+      <a class="atla-hap oncelik" href="#slayt-3" data-target="slayt-3"><span class="oncelik-nokta" aria-hidden="true"></span>3</a>
+      <a class="atla-hap oncelik" href="#slayt-4" data-target="slayt-4"><span class="oncelik-nokta" aria-hidden="true"></span>4</a>
+      <a class="atla-hap" href="#slayt-5" data-target="slayt-5">5</a>
+      <a class="atla-hap" href="#slayt-6" data-target="slayt-6">6</a>
+      <a class="atla-hap" href="#slayt-7" data-target="slayt-7">7</a>
+      <a class="atla-hap" href="#slayt-8" data-target="slayt-8">8</a>
+      <a class="atla-hap" href="#slayt-9" data-target="slayt-9">9</a>
+      <a class="atla-hap" href="#slayt-10" data-target="slayt-10">10</a>
+      <a class="atla-hap oncelik" href="#slayt-11" data-target="slayt-11"><span class="oncelik-nokta" aria-hidden="true"></span>11</a>
+      <a class="atla-hap oncelik" href="#slayt-12" data-target="slayt-12"><span class="oncelik-nokta" aria-hidden="true"></span>12</a>
+      <a class="atla-hap" href="#slayt-13" data-target="slayt-13">13</a>
+      <a class="atla-hap" href="#slayt-14" data-target="slayt-14">14</a>
+      <a class="atla-hap yedek-hap" href="#slayt-yedek" data-target="slayt-yedek">Yedek</a>
+    </nav>
+  </div>
+</header>
+
+<main class="kap" id="top">
+
+  <!-- ═══════════ ZAMAN ÖZETİ ═══════════ -->
+  <section class="zaman-ozet" aria-label="Süre özeti">
+    <div class="zaman-ust">
+      <div class="zaman-bas">Sunum Süre Planı · Toplam 13–15 dk</div>
+      <button class="zaman-toggle" type="button" id="zaman-toggle" aria-expanded="true" aria-controls="zaman-ic">Gizle</button>
+    </div>
+    <div class="zaman-ic" id="zaman-ic">
+      <div class="zaman-izgara">
+        <div class="zaman-kutu vurgulu">
+          <span>Girizgâh (1–4)</span>
+          <strong>2,5–3 dk</strong>
+        </div>
+        <div class="zaman-kutu">
+          <span>Modelleme (5–10)</span>
+          <strong>6,5–8 dk</strong>
+        </div>
+        <div class="zaman-kutu vurgulu">
+          <span>MATLAB &amp; Deney (11–14)</span>
+          <strong>4–5 dk</strong>
+        </div>
+        <div class="zaman-kutu">
+          <span>Toplam</span>
+          <strong>13–15 dk</strong>
+        </div>
+      </div>
+      <div class="kesim-not">
+        <b>Hızlı 10 dk kesim notu:</b> Slayt 6'da yalnız 3 kritik varsayım + Slayt 7 ara cebri atla.
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ BÖLÜM 1: SENİN KISMIN — GİRİZGÂH ═══════════ -->
+  <section class="bolum bolum-sen" data-section="sen">
+    <header class="bolum-bas">
+      <h2>1 · SENİN KISMIN — GİRİZGÂH (Slayt 1–4 · ~2,5–3 dk)</h2>
+    </header>
+    <div class="kart-akisi">
+
+      <!-- SLAYT 1 -->
+      <article class="slayt-kart oncelik-ben" id="slayt-1" data-slide="1" data-group="mine">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 1</span>
+              <span class="rol-rozet rol-ben">★ Senin Girizgâhın</span>
+            </div>
+            <h3 class="kart-baslik">Giriş: Soru ve Canlı Sahne</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~45 sn</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-1">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="ekran-kutu">
+          <div class="blok-etiket">Ekranda Ne Yapacaksın</div>
+          <p>Slayt açılınca animasyon zaten dönüyor. Başlarken <code>Yavaş çekim</code> butonuna bas ki sınıf kayışın esneyip kafanın ileri-geri sallanmasını net görsün.</p>
+        </div>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
+          <p>Hocam, arkadaşlar merhaba. Biz 3D yazıcılarda, özel olarak Bambu Lab P1S'te çok bilinen bir mühendislik problemini modelledik: <b>Köşede duran yazıcı kafası neden sallanır ve bu sallanma yazıcının ulaşabileceği hızı nasıl sınırlar?</b></p>
+          <p>Ekrandaki animasyonda üstten bakıyoruz. Motor kayışı çekiyor, kafa geliyor ve köşede motor aniden duruyor. Ama bakın: motor durduğu hâlde kafa durmuyor, birkaç kez ileri-geri sallanıp ideal duvarın dışına taşıyor. Bunun tek sebebi aradaki kayışın tamamen rijit değil, çok sert de olsa bir <b>yay gibi esnemesi</b>.</p>
+        </div>
+
+        <div class="tahta-yok">Tahta: yazılacak işlem yok</div>
+
+        <div class="hoca-kutu">
+          <div class="blok-etiket">Hoca Kesip Ne Sorabilir?</div>
+          <div class="qa-liste">
+            <div class="qa-satir">
+              <span class="qa-soru">“Bu sallanma gözle görünür mü, kaç mm?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">Mikron–onda bir milimetre mertebesinde; ekranda 200 kat büyütülmüş. Ama 3D baskıda katmanlar $0{,}2\text{ mm}$ olduğu için $0{,}1\text{ mm}$'lik sapma bile duvarda belirgin iz bırakıyor.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAYT 2 -->
+      <article class="slayt-kart oncelik-ben" id="slayt-2" data-slide="2" data-group="mine">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 2</span>
+              <span class="rol-rozet rol-ben">★ Senin Girizgâhın</span>
+            </div>
+            <h3 class="kart-baslik">Kayış Yapısı ve Köşe Dalgası (Ringing)</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~55 sn</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-2">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="ekran-kutu">
+          <div class="blok-etiket">Ekranda Ne Yapacaksın</div>
+          <p>Soldan sağa 3 kartı sırayla göster. Sağdaki gerçek baskı fotoğrafına <b>tıklayıp 2 saniye büyüt</b>, sonra <code>Esc</code> veya tıkla kapat.</p>
+        </div>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
+          <p>Peki bu olay gerçekte nasıl görünüyor?</p>
+          <p><b>Solda</b> yazıcının kullandığı GT2 6 mm kayışın kesiti var. Dışı kauçuk, içinde cam elyafı teller var. Çektiğimizde gözle göremeyeceğimiz kadar, mikron seviyesinde uzuyor — yani küçük ama çok sert bir yay.</p>
+          <p><b>Ortada</b> şematik olarak görüyorsunuz: kafa köşeye gelip yön değiştirirken durduğu anda sallanıyor ve plastik akmaya devam ettiği için duvarda bu dalgalar kalıyor. Buna 3D baskıda <b>ringing</b> diyoruz.</p>
+          <p><b>Sağda</b> gerçek bir 3D baskı testi var <span class="sahne-not">(fotoğrafa tıkla, büyüt)</span>. Bu testte yukarı çıktıkça yazıcının ivmesi artırılıyor. Aşağıda duvar temizken yukarı çıktıkça köşenin hemen yanındaki dalgaların nasıl büyüdüğünü net görüyoruz. Yani burada suçlu sabit hız değil, <b>köşedeki ani ivme</b>.</p>
+        </div>
+
+        <div class="tahta-kutu">
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Yalnız hoca ivmeyi sorarsa kenara 1 satır</div>
+          <div class="tahta-adim tek-kolon">
+            <div class="adim-ic">$$a = \frac{\Delta v}{\Delta t} = \frac{300\text{ mm/s}}{0{,}015\text{ s}} = 20\,000\text{ mm/s}^2 = 20\text{ m/s}^2 \approx 2g$$</div>
+          </div>
+        </div>
+
+        <div class="hoca-kutu">
+          <div class="blok-etiket">Hoca Kesip Ne Sorabilir?</div>
+          <div class="qa-liste">
+            <div class="qa-satir">
+              <span class="qa-soru">“Neden suçlu hız değil de ivme?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">Sabit hızda net kuvvet sıfır ($F = ma = 0$), kayışta ek uzama olmaz. Yön değiştirirken ya da hızlanırken kuvvet gerekir, kayış o zaman esner.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAYT 3 -->
+      <article class="slayt-kart oncelik-ben" id="slayt-3" data-slide="3" data-group="mine">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 3</span>
+              <span class="rol-rozet rol-ben">★ Senin Girizgâhın</span>
+            </div>
+            <h3 class="kart-baslik">CoreXY Hareketi: İki Motor Nasıl Tek Eksen Olur?</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~45 sn</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-3">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="ekran-kutu">
+          <div class="blok-etiket">Ekranda Ne Yapacaksın</div>
+          <p>Animasyonda iki motorun aynı yöne dönüp sadece kafayı X'te kaydırdığını göster.</p>
+        </div>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
+          <p>Bambu Lab P1S klasik Kartezyen değil, <b>CoreXY</b> mekanizmalı bir yazıcı. Yani bir motor X'i, diğer motor Y'yi sürmüyor; iki motor tek bir kayış ağına bağlı.</p>
+          <p>Sağdaki üç kurala bakarsak: <b>Tek motor</b> dönerse kafa 45 derece <b>çapraz</b> gider. <b>İki motor aynı yöne</b> dönerse Y köprüsü sabit kalır, yalnız kafa <b>saf X</b> ekseninde kayar. <b>İki motor ters yöne</b> dönerse köprü kafayla birlikte <b>saf Y</b> ekseninde hareket eder.</p>
+          <p>Biz modelde en temiz ve en sert durum olan <b>saf X hareketini</b> alıyoruz. İki motor aynı yöne eşzamanlı döndüğü için bunları <b>tek bir eşdeğer motor</b> gibi düşünebiliyoruz; yalnız torku ve rotor ataletini iki motorun toplamı olarak alıyoruz.</p>
+        </div>
+
+        <div class="tahta-yok">Tahta: yazılacak işlem yok</div>
+
+        <div class="hoca-kutu">
+          <div class="blok-etiket">Hoca Kesip Ne Sorabilir?</div>
+          <div class="qa-liste">
+            <div class="qa-satir">
+              <span class="qa-soru">“İki motoru nasıl tek motor yaptınız?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">Saf X'te iki motorun açısal hızı ve ivmesi birebir aynı ($\theta_A = \theta_B$). İkisinin dönme denklemlerini toplayınca $2J_{\text{tek}}\ddot\theta = 2T_{\text{tek}} - rN$ olur; yani tek eşdeğer motor, $2\times$ tork ve $2\times$ atalet.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAYT 4 -->
+      <article class="slayt-kart oncelik-ben" id="slayt-4" data-slide="4" data-group="mine">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 4</span>
+              <span class="rol-rozet rol-ben">★ Senin Girizgâhın</span>
+            </div>
+            <h3 class="kart-baslik">Modelleme Yol Haritamız</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~25–30 sn</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-4">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="ekran-kutu">
+          <div class="blok-etiket">Ekranda Ne Yapacaksın</div>
+          <p>8 kutuyu tek tek okuma! Sol 4'lü (fizik) ve sağ 4'lü (matematik) diye iki blokta özetle ve pası arkadaşına ver.</p>
+        </div>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
+          <p>Ders boyunca izlediğimiz 8 duraklı modelleme sırasını burada iki adımda özetledik:</p>
+          <p><b>İlk dört durakta</b> gerçek yazıcıyı fiziksel modele indiriyoruz: sistemi sadeleştirip varsayımları koyuyoruz, sonra küçük parça ($dx$ dilimi) ve üç temel yasayla — Newton, Hooke ve Tork — hareket denklemlerini yazıyoruz.</p>
+          <p><b>Son dört durakta</b> bu denklemleri birleştirip <b>4. mertebe</b> bir diferansiyel denklem çıkarıyoruz, 4 başlangıç şartını yazıp <b>MATLAB'da <code>dsolve</code></b> ile sönümsüz çözümünü alıyoruz. En sonunda da bu çözümden genliği, maksimum ivmeyi, hız sınırını ve P1S'in <b>input shaping</b> kalibrasyonunu yorumlayacağız.</p>
+          <p><b>Pas verme:</b> Şimdi arkadaşım gerçek yazıcıyı ideal iki kütleli modele nasıl sadeleştirdiğimizi anlatacak.</p>
+        </div>
+
+        <div class="tahta-yok">Tahta: yazılacak işlem yok</div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ BÖLÜM 2: ARKADAŞLARININ KISMI — TAHTA HÂKİMİYETİ ═══════════ -->
+  <section class="bolum bolum-arkadas" data-section="arkadas">
+    <header class="bolum-bas">
+      <h2>2 · ARKADAŞLARININ KISMI — TAHTA HÂKİMİYETİ (Slayt 5–10 · ~6,5–8 dk)</h2>
+    </header>
+    <div class="kart-akisi">
+
+      <!-- SLAYT 5 -->
+      <article class="slayt-kart" id="slayt-5" data-slide="5" data-group="friends">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 5</span>
+              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
+            </div>
+            <h3 class="kart-baslik">Gerçek Yazıcıdan İdeal İki Kütle Modeline</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~50 sn</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-5">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="ekran-kutu mavi-ekran">
+          <div class="blok-etiket">Ekranda Ne Yapacaksın</div>
+          <p><code>a · Gerçek parçalar</code> → <code>b · Şematik</code> → <code>c · İdeal model</code> sekmelerine sırayla tıkla (veya <code>Oynat</code>).</p>
+        </div>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
+          <p>Gerçek sistemde üç ana parça var: motorun içindeki dönen <b>rotor</b> (ataleti $J$) ve ucundaki <b>kasnak</b> (yarıçapı $r$), aradaki <b>kayış</b> ve ucundaki <b>kafa</b> (kütlesi $m$).</p>
+          <p>Şematik hâlde kayışı yay ($k$) gibi gösteriyoruz. Birazdan göstereceğimiz dönüşümle dönen rotoru da düz hareket eden bir eşdeğer kütle $M$ gibi yazınca, tüm yazıcı en sade hâline iniyor: <b>aralarında $k$ yayı bulunan iki kütle ($M$ ve $m$)</b>.</p>
+          <p>Motor tarafının konumuna $u$, kafanın konumuna $x$ diyoruz. İkisinin farkı $u - x$ kayışın o anki uzaması oluyor.</p>
+        </div>
+
+        <div class="tahta-kutu">
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler</div>
+          <ol class="tahta-adimlar">
+            <li class="tahta-adim">
+              <span class="adim-no">1</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">İki kütle + yay şeması çiz:</div>
+                <div>$F \to [M]$ (konum $u$) $\sim\sim k \sim\sim$ $[m]$ (konum $x$)</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">2</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Kayış uzaması:</div>
+                <div>$$\delta = u - x$$</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="hoca-kutu">
+          <div class="blok-etiket">Hoca Kesip Ne Sorabilir?</div>
+          <div class="qa-liste">
+            <div class="qa-satir">
+              <span class="qa-soru">“Bu sayılar ($m\approx 0{,}4\text{ kg}$, $J\approx 2\times 60\text{ g}\cdot\text{cm}^2$) nereden?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">$r \approx 6{,}4\text{ mm}$ 20 dişli GT2 kasnağın gerçek ölçüsü (çevre $20\times 2 = 40\text{ mm} \Rightarrow r = 40/(2\pi)$). $m$ ve $J$ tipik NEMA17 / literatür bazlı tahmin, ölçülmedi.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAYT 6 -->
+      <article class="slayt-kart" id="slayt-6" data-slide="6" data-group="friends">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 6</span>
+              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
+            </div>
+            <h3 class="kart-baslik">8 Temel Varsayım</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~50 sn</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-6">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz (her birini 'neden'iyle kısa söyle)</div>
+          <ul class="varsayim-liste">
+            <li><b>1. Tek eksen (X):</b> Saf X'te iki motor tek eşdeğer motor olur (çaprazda bozulur).</li>
+            <li><b>2. Kafa rijit:</b> Tek nokta kütle $m$, kendi içinde esnemiyor.</li>
+            <li><b>3. Kayış kütlesiz:</b> Kayış birkaç gram, kafaya göre ihmal → iç kuvvet $N$ kayış boyunca sabit.</li>
+            <li><b>4. Doğrusal elastik:</b> Uzama mikron mertebesinde, Hooke yasası geçerli.</li>
+            <li><b>5. Sabit kuvvet $F$:</b> En sert hızlanmada step motor tork sınırında çalışır (“itebildiği kadar iter”).</li>
+            <li><b>6. Sönüm yok:</b> En kötü durumu (üst sınırı) görmek için; mühendislikte güvenli taraf.</li>
+            <li><b>7. Sürtünme yok:</b> Doğrusal ray sürtünmesi motor kuvvetine göre küçük.</li>
+            <li><b>8. Başta durgun:</b> $t=0$'da hız, konum ve ek uzama yok.</li>
+          </ul>
+        </div>
+
+        <div class="tahta-yok">Tahta: yazılacak işlem yok</div>
+      </article>
+
+      <!-- SLAYT 7 -->
+      <article class="slayt-kart" id="slayt-7" data-slide="7" data-group="friends">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 7</span>
+              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
+            </div>
+            <h3 class="kart-baslik">Kayış Neden Yay? ($dx$ Dilimi)</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~1,5–2 dk</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-7">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="ekran-kutu mavi-ekran">
+          <div class="blok-etiket">Ekranda Ne Yapacaksın</div>
+          <p>Önce soldaki $dx$ dilimini göster, sonra sağdaki $L_1$ kaydırıcısını kenardan ortaya kaydırıp $k$'nin ortada en küçük olduğunu göster.</p>
+        </div>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
+          <p>Kayışı kafadan “yay olsun” diye almadık; küçük bir $dx$ dilimi kesip türettik. Kayış kütlesiz olduğu için $dx$ dilimindeki sağ ve sol çekme kuvvetleri dengede olmak zorunda; yani iç kuvvet $N$ kayış boyunca sabit. Hooke yasasını uygulayıp $L$ boyunca integre edince $k = EA/L$ çıkar — uzun kayış daha yumuşaktır.</p>
+          <p>Kafanın iki yanında $L_1$ ve $L - L_1$ boyunda iki kayış parçası var. Kafa sağa kayınca sol parça uzayıp geri çeker, sağ parça gevşeyip ön gerginliği azaltır — ikisi de aynı yönde direnir, yani <b>paralel iki yay</b>. Kaydırıcıyı ortaya getirince sertliğin en düşük değere ($4EA/L$) indiğini görüyoruz. Yani en kötü titreşim tablanın tam ortasında olur.</p>
+        </div>
+
+        <div class="tahta-kutu">
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler</div>
+          <ol class="tahta-adimlar">
+            <li class="tahta-adim">
+              <span class="adim-no">1</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">$dx$ diliminde kuvvet dengesi (kütlesiz):</div>
+                <div>$$N(x+dx) - N(x) = 0 \;\Rightarrow\; \frac{dN}{dx} = 0 \;\Rightarrow\; N = \text{sabit}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">2</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Hooke yasası ($\varepsilon = \frac{du}{dx}$, $\sigma = E\varepsilon$, $N = \sigma A$):</div>
+                <div>$$N = EA\,\frac{du}{dx}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">3</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">$N$ sabit olduğundan $0$'dan $L$'ye integre et:</div>
+                <div>$$\delta = \int_0^L \frac{N}{EA}\,dx = \frac{NL}{EA} \;\Rightarrow\; N = \underbrace{\frac{EA}{L}}_{k}\,\delta$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">4</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">İki yandaki kayış paralel yay:</div>
+                <div>$$k = \frac{EA}{L_1} + \frac{EA}{L - L_1} = \frac{EA\,L}{L_1(L - L_1)}$$</div>
+                <div class="adim-alt-not">Orta noktada $L_1 = L/2 \;\Rightarrow\; k_{\min} = \dfrac{4EA}{L}$.</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="hoca-kutu">
+          <div class="blok-etiket">Hoca Kesip Ne Sorabilir?</div>
+          <div class="qa-liste">
+            <div class="qa-satir">
+              <span class="qa-soru">“$E$ ve $A$ ne?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">$E$ kayışın elastisite modülü (cam elyafı tellerden gelir), $A$ kayışın kesit alanı.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAYT 8 -->
+      <article class="slayt-kart" id="slayt-8" data-slide="8" data-group="friends">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 8</span>
+              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
+            </div>
+            <h3 class="kart-baslik">Dönen Rotor Neden Kütle Gibi Davranır?</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~1–1,5 dk</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-8">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
+          <p>Motor sadece kafayı değil, kendi içindeki ağır rotoru da hızlandırmak zorunda. Kasnak yarıçapı $r$ ile dönme hareketini düz harekete çevirince, dönen rotor kayışın gözünde $M = J/r^2$ kütleli bir blok gibi davranır.</p>
+          <p>Alttaki sayı çok çarpıcı: iki rotorun toplam ataleti $J \approx 120\text{ g}\cdot\text{cm}^2$ çok küçük görünür, ama kasnak yarıçapı $r = 6{,}4\text{ mm}$ paydada karesiyle durduğu için $M \approx 0{,}29\text{ kg}$ çıkıyor. Kafa $0{,}4\text{ kg}$ idi — yani motorun kendi ataleti neredeyse kafa kadar ağırlık yaratıyor, ihmal edemeyiz.</p>
+        </div>
+
+        <div class="tahta-kutu">
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · 3 Satır — Kesin Bil</div>
+          <ol class="tahta-adimlar">
+            <li class="tahta-adim">
+              <span class="adim-no">1</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Dönme için Newton yasası:</div>
+                <div>$$J\ddot\theta = T - rN$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">2</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Dönmeden düz harekete çevrim (kayış kaymadan dönüyor):</div>
+                <div>$$u = r\theta \;\Rightarrow\; \ddot\theta = \frac{\ddot u}{r}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">3</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Yerine koy ve iki tarafı $r$'ye böl:</div>
+                <div>$$J\frac{\ddot u}{r} = T - rN \;\xrightarrow{\div r}\; \underbrace{\frac{J}{r^2}}_{M}\ddot u = \underbrace{\frac{T}{r}}_{F} - N \;\Rightarrow\; \boxed{M\ddot u = F - N}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">4</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Sayısal kontrol (sorarsa):</div>
+                <div>$$M = \frac{1{,}2\times 10^{-5}\text{ kg}\cdot\text{m}^2}{(6{,}4\times 10^{-3}\text{ m})^2} = \frac{1{,}2\times 10^{-5}}{4{,}096\times 10^{-5}} \approx 0{,}29\text{ kg}$$</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- SLAYT 9 -->
+      <article class="slayt-kart" id="slayt-9" data-slide="9" data-group="friends">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 9</span>
+              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
+            </div>
+            <h3 class="kart-baslik">Serbest Cisim Diyagramları ve İki Kütle Farkı</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~1 dk</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-9">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
+          <p>Artık iki kütleyi ayırıp serbest cisim diyagramlarını çiziyoruz. Sağa doğru pozitif seçtik. Kayış uzadığında ($u > x$) motoru geri, kafayı ileri çeker — etki-tepki (Newton 3).</p>
+          <p>Motor tarafı için $M\ddot u = F - k(u-x)$, kafa tarafı için $m\ddot x = k(u-x)$.</p>
+          <p>Alttaki karşılaştırma önemli: Eğer motorun rotorunu ihmal etseydik ($M \to \infty$, kusursuz motor) denklem <b>2. mertebe</b> klasik yay-kütle olurdu ($\omega^2 = k/m$). Biz rotoru da hesaba kattığımız için iki kütleli, <b>4. mertebe</b> bir model elde ediyoruz ve frekans $\omega^2 = k(1/m + 1/M)$ oluyor.</p>
+        </div>
+
+        <div class="tahta-kutu">
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler</div>
+          <ol class="tahta-adimlar">
+            <li class="tahta-adim">
+              <span class="adim-no">1</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Motor bloğu $[M]$ (sağa $F$, sola $k(u-x)$):</div>
+                <div>$$M\ddot u = F - k(u - x)$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">2</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Kafa bloğu $[m]$ (sağa $k(u-x)$):</div>
+                <div>$$m\ddot x = k(u - x)$$</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- SLAYT 10 -->
+      <article class="slayt-kart" id="slayt-10" data-slide="10" data-group="friends">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 10</span>
+              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
+            </div>
+            <h3 class="kart-baslik">$u$'yu Eleme ve 4. Mertebe Denklem</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~1,5–2 dk</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-10">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
+          <p>Elimizde iki bilinmeyen ($u$ ve $x$) ve iki 2. mertebe denklem var. Biz baskı kalitesini belirleyen kafa konumu $x(t)$'yi istediğimiz için $u$'yu eliyoruz.</p>
+          <p>Önce iki denklemi topluyoruz; iç kuvvet olan yay terimleri birbirini götürür ve $\ddot u$'yü çekeriz. Sonra kafa denkleminin iki kez türevini alıp $\ddot u$'yü yerine koyarız. Kısaltmaları yapınca ana model denklemimiz çıkar: $x^{(4)} + \omega^2\ddot x = \omega^2 a$.</p>
+          <p>Bu denklem <b>4. mertebe, lineer, sabit katsayılı ve homojen değil</b> (sağda sabit terim var).</p>
+        </div>
+
+        <div class="tahta-kutu">
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Hiç Adım Atlamadan</div>
+          <ol class="tahta-adimlar">
+            <li class="tahta-adim">
+              <span class="adim-no">1</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">İki denklemi topla ($-k(u-x)$ ve $+k(u-x)$ gider):</div>
+                <div>$$M\ddot u + m\ddot x = F \;\Rightarrow\; \ddot u = \frac{F - m\ddot x}{M}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">2</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Kafa denkleminin ($m\ddot x = k(u-x)$) zamana göre iki kez türevini al:</div>
+                <div>$$m\,x^{(4)} = k(\ddot u - \ddot x)$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">3</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Bulduğumuz $\ddot u$'yü yerine koy:</div>
+                <div>$$m\,x^{(4)} = k\left(\frac{F - m\ddot x}{M} - \ddot x\right) = \frac{kF}{M} - k\left(\frac{m}{M} + 1\right)\ddot x$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">4</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">İki tarafı $m$'ye böl ve $\ddot x$ terimini sola al:</div>
+                <div>$$x^{(4)} + k\left(\frac{1}{m} + \frac{1}{M}\right)\ddot x = \frac{kF}{Mm}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">5</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Kısaltmaları tanımla ($\mu = \frac{Mm}{M+m}$ indirgenmiş kütle):</div>
+                <div>$$\omega^2 = k\left(\frac{1}{m} + \frac{1}{M}\right) = \frac{k(M+m)}{Mm}, \qquad a = \frac{F}{M+m}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">6</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Sağ taraf kontrolü:</div>
+                <div>$$\omega^2 a = \frac{k(M+m)}{Mm}\cdot\frac{F}{M+m} = \frac{kF}{Mm} \;\checkmark$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">7</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Ana model denklemi:</div>
+                <div>$$\boxed{x^{(4)} + \omega^2\ddot x = \omega^2 a}$$</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="hoca-kutu">
+          <div class="blok-etiket">Hoca Kesip Ne Sorabilir?</div>
+          <div class="qa-liste">
+            <div class="qa-satir">
+              <span class="qa-soru">“Neden 4. mertebe çıktı?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">İki serbestlik derecesi (iki kütle) var; her biri 2. mertebe Newton denklemi verir. Birini ötekine gömünce $2 + 2 = 4$.</span>
+            </div>
+            <div class="qa-satir">
+              <span class="qa-soru">“$\omega$ ve $a$ fiziksel olarak ne?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">$a = F/(M+m)$ iki kütlenin birlikte hızlandığı ortak ivme; $\omega = \sqrt{k/\mu}$ kafanın sallanma açısal frekansı.</span>
+            </div>
+            <div class="qa-satir">
+              <span class="qa-soru">“Sönüm eklense ne olur?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">$x^{(4)} + 2\zeta\omega x''' + \omega^2\ddot x = \omega^2 a$ olur.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ BÖLÜM 3: MATLAB, SONUÇLAR & CANLI DENEY ═══════════ -->
+  <section class="bolum bolum-matlab" data-section="matlab">
+    <header class="bolum-bas">
+      <h2>3 · MATLAB, SONUÇLAR &amp; CANLI DENEY (Slayt 11–14 · ~4–5 dk)</h2>
+    </header>
+    <div class="kart-akisi">
+
+      <!-- SLAYT 11 -->
+      <article class="slayt-kart oncelik-matlab" id="slayt-11" data-slide="11" data-group="mine">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 11</span>
+              <span class="rol-rozet rol-matlab">★ MATLAB &amp; Sonuçlar</span>
+            </div>
+            <h3 class="kart-baslik">4 Başlangıç Şartı ve MATLAB Sönümsüz Çözümü</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~1,5–2 dk</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-11">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="ekran-kutu mavi-ekran">
+          <div class="blok-etiket">Ekranda Ne Yapacaksın</div>
+          <p>Önce sağ üstteki 4 başlangıç şartını göster, sonra soldaki <code>matlab_kod.png</code> görseline <b>tıkla ve büyüt</b>, kodun kritik satırlarını tek tek açıkla, sonra kapatıp sağ alttaki sonucu göster.</p>
+        </div>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
+          <p>Denklemimiz 4. mertebe olduğu için tek bir çözüm bulabilmek adına <b>4 başlangıç şartına</b> ihtiyacımız var. Hepsinin doğrudan fiziksel karşılığı var: $x(0)=0$ kafa başlangıçta, $x'(0)=0$ kafa durgun, $x''(0)=0$ başta kayış ek uzamamış ($m\ddot x = k(u-x)=0$) yani kuvvet ve ivme sıfır, $x'''(0)=0$ iki taraf da durgun olduğu için uzama hızı da sıfır.</p>
+          <p>Şimdi bu başlangıç değer problemini derste gördüğümüz MATLAB komutlarıyla çözüyoruz <span class="sahne-not">(kodu büyüt)</span>: <code>clear; clc; clf</code> temizlik yapar, <code>syms t</code> sembolik zaman tanımlar. 4. satırda <b><code>dsolve</code></b> ile denklemimizi yazıyoruz: <code>D4x</code> dördüncü türev, <code>D2x</code> ikinci türev. Bambu Lab P1S'in tipik frekansı $f = 60\text{ Hz}$ ($\omega = 2\pi\cdot 60$) ve maksimum ivme $a = 20\text{ m/s}^2$'yi koyup 4 başlangıç şartıyla (<code>x(0)=0, Dx(0)=0, D2x(0)=0, D3x(0)=0</code>) çözdürüyoruz. <code>pretty(x)</code> kesirli, <code>vpa(x, 5)</code> 5 anlamlı basamakla ondalık yazar.</p>
+          <p>Command Window çıktısına bakın: <code>0.00014072*cos(376.99*t) + 10.0*t^2 - 0.00014072</code>. Bunu gruplayınca sağ alttaki temiz formül çıkıyor: <b>ilk parça ($10t^2$)</b> ideal düzgün hızlanma ($\frac{1}{2}at^2$), <b>ikinci parça ($-0{,}141\text{ mm}\cdot(1-\cos 377t)$)</b> kafanın sallanması. $1-\cos\omega t$ ifadesi $0$ ile $2$ arasında gezdiği için sapma en fazla $2a/\omega^2 \approx 0{,}281\text{ mm}$ olur.</p>
+          <p>Devamında <code>t = 0:0.0002:0.05</code> ile 0–50 ms tanımlıyoruz, <code>double(subs(x))</code> ile sayısallaştırıp ideal hareket <code>x_ort = 0.5*20*t.^2</code>'yi çıkarıyoruz ve milimetreye çevirip (<code>*1000</code>) <code>subplot</code> ile iki grafik çizdiriyoruz.</p>
+        </div>
+
+        <div class="tahta-kutu">
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler</div>
+          <ol class="tahta-adimlar">
+            <li class="tahta-adim">
+              <span class="adim-no">1</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">4 başlangıç şartı:</div>
+                <div>$$x(0)=0,\quad x'(0)=0,\quad x''(0)=0,\quad x'''(0)=0$$</div>
+                <div class="adim-alt-not"><i>(yer · hız · ek uzama yok · uzama hızı yok)</i></div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">2</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">MATLAB <code>dsolve</code> çözümü:</div>
+                <div>$$x(t) = \frac{at^2}{2} - \frac{a}{\omega^2}(1 - \cos\omega t)$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">3</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Maksimum sallanma genliği ($1 - \cos\omega t \in [0, 2]$):</div>
+                <div>$$\text{maks sapma} = \frac{2a}{\omega^2} = \frac{2\cdot 20}{(120\pi)^2} \approx 0{,}000281\text{ m} = 0{,}281\text{ mm}$$</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="hoca-kutu">
+          <div class="blok-etiket">Hoca Kesip Ne Sorabilir?</div>
+          <div class="qa-liste">
+            <div class="qa-satir">
+              <span class="qa-soru">“Kodda neden <code>t.^2</code> kullandın, nokta ne işe yarıyor?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap"><code>t</code> bir vektör (251 nokta); her elemanın ayrı ayrı karesini almak için eleman bazlı üs <code>.^</code> gerekir.</span>
+            </div>
+            <div class="qa-satir">
+              <span class="qa-soru">“Neden <code>double(subs(x))</code> yazdın?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap"><code>dsolve</code> sembolik ifade döndürür; <code>subs(x)</code> içine <code>t</code> vektörünü koyar, <code>double</code> onu <code>plot</code>'un çizebileceği ondalık sayı dizisine çevirir.</span>
+            </div>
+            <div class="qa-satir">
+              <span class="qa-soru">“Neden $f = 60\text{ Hz}$ aldınız?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">Tipik CoreXY/P1S mertebesi varsayıldı; gerçek makinede ölçülmedi, ringing test baskısında $f = v\cdot N / D$ ile ölçülebilir.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- SLAYT 12 -->
+      <article class="slayt-kart oncelik-matlab" id="slayt-12" data-slide="12" data-group="mine">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 12</span>
+              <span class="rol-rozet rol-matlab">★ MATLAB &amp; Sonuçlar</span>
+            </div>
+            <h3 class="kart-baslik">MATLAB Grafiği, Input Shaping ve Hız Sınırı</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~1,5–2 dk</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-12">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="ekran-kutu mavi-ekran">
+          <div class="blok-etiket">Ekranda Ne Yapacaksın</div>
+          <p>Soldaki <code>matlab_grafik.png</code> görselini <b>tıklayıp büyüt</b>, üst ve alt grafiği 10 saniye açıkla, sonra kapatıp sağdaki 3 kartı sırayla anlat.</p>
+        </div>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
+          <p><b>Üst grafikte</b> kırmızı çizgi gerçek kafa konumu $x(t)$, mavi kesikli çizgi ideal düzgün hızlanma $at^2/2$. İkisi neredeyse üst üste biniyor çünkü 50 ms'de kafa $25\text{ mm}$ yol alıyor ama sallanma $0{,}28\text{ mm}$. Farkı görmek için <b>alt grafikte</b> $x(t) - at^2/2$ sapmasını ayrı çizdik.</p>
+          <p>Alt grafikte kafa sürekli negatif tarafta, $0$ ile $-0{,}281\text{ mm}$ arasında salınıyor; çünkü motor öne fırlayınca kayış esner ve kafa ideal konumunun <b>gerisinde</b> kalır. Sönümsüz olduğu için genlik sabit; $60\text{ Hz}$'de periyot $16{,}67\text{ ms}$, yani $50\text{ ms}$'de tam 3 salınım var.</p>
+          <p><span class="sahne-not">(grafiği kapat, sağ 3 kart)</span> Bu çözümden üç mühendislik sonucu çıkıyor: <b>1) Serbest salınım genliği:</b> $t_1$ sonunda kuvvet kesilince $A = \frac{2a}{\omega^2}|\sin(\omega t_1/2)|$ — dalga ivmeyle doğru, frekansın karesiyle ters orantılı. <b>2) Input Shaping:</b> $\omega t_1 = 2\pi n$, yani hızlanma süresi periyodun tam katıysa genlik <b>tam sıfır</b> olur! P1S'in baskı öncesi titreyerek yaptığı kalibrasyon tam olarak bu. <b>3) İvme ve hız sınırı:</b> Kalibrasyon olmasa ve en fazla $A_{\text{izin}} = 0{,}02\text{ mm}$ dalgaya izin versek $a_{\max} \approx 1{,}42\text{ m/s}^2$'ye düşer, 100 mm çizgide $377\text{ mm/s}$'yi geçemezdik. P1S'in $20\text{ m/s}^2$'yi kullanabilmesi input shaping sayesinde.</p>
+        </div>
+
+        <div class="tahta-kutu">
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Hoca Formüllerin Nereden Geldiğini Sorarsa</div>
+          <ol class="tahta-adimlar">
+            <li class="tahta-adim">
+              <span class="adim-no">1</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">$t &gt; t_1$ serbest salınım (süperpozisyon: $t_1$'de $-a$ eklemek):</div>
+                <div>$$x_{\text{sapma}}(t) = -\frac{a}{\omega^2}(1 - \cos\omega t) + \frac{a}{\omega^2}\big(1 - \cos\omega(t - t_1)\big) = \frac{a}{\omega^2}\big[\cos\omega t - \cos\omega(t - t_1)\big]$$</div>
+                <div>$$A = \frac{2a}{\omega^2}\left|\sin\frac{\omega t_1}{2}\right|$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">2</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Sıfır dalga şartı (Input Shaping):</div>
+                <div>$$\sin\frac{\omega t_1}{2} = 0 \;\Rightarrow\; \omega t_1 = 2\pi n \;\Rightarrow\; t_1 = n\frac{2\pi}{\omega} = nT$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">3</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">İvme sınırı ($A_{\max} = \frac{2a}{\omega^2} \le A_{\text{izin}}$):</div>
+                <div>$$a_{\max} = \frac{A_{\text{izin}}\,\omega^2}{2} \approx 1{,}42\text{ m/s}^2 \quad (f=60\text{ Hz},\; A_{\text{izin}}=0{,}02\text{ mm})$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">4</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Hız sınırı ($s/2$ hızlan, $s/2$ dur; $v^2 = 2 a_{\max}\cdot\frac{s}{2}$):</div>
+                <div>$$v(s) = \min\!\left(500\text{ mm/s},\ \sqrt{a_{\max}\,s}\right)$$</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </article>
+
+      <!-- SLAYT 13 -->
+      <article class="slayt-kart" id="slayt-13" data-slide="13" data-group="friends">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 13</span>
+              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
+            </div>
+            <h3 class="kart-baslik">Canlı Deney (İki Kütleli Sistem)</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~45–60 sn</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-13">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="ekran-kutu mavi-ekran">
+          <div class="blok-etiket">Ekranda Ne Yapacaksın</div>
+          <p>1) Önce varsayılan hâlde ($t_1=20\text{ ms}, \zeta=0$) $t_1$'den sonra sallanmanın devam ettiğini göster. 2) <b><code>t₁'i periyoda eşitle</code></b> butonuna bas → $t_1=16{,}67\text{ ms}$ olur, kırmızı çizgi sıfıra oturur! 3) <code>Sönüm ζ</code> kaydırıcısını $0{,}05$ civarına çekip dalganın sönmesini göster.</p>
+        </div>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
+          <p>Son olarak bu sonucu canlı simülasyonda doğrulayalım. Şu an $f = 60\text{ Hz}$, $t_1 = 20\text{ ms}$ ve sönümsüz hâldeyiz; hızlanma bittikten sonra kafa hâlâ sallanıyor.</p>
+          <p>Şimdi <b><code>t₁'i periyoda eşitle</code></b> dediğimizde <span class="sahne-not">(butona bas)</span> $t_1$ tam bir periyot olan $16{,}67\text{ ms}$'ye geliyor ve bakın: hızlanma bittiği anda kafa zınk diye sıfır sallanmayla yoluna devam ediyor. Input shaping'in canlı kanıtı bu.</p>
+          <p>Gerçek kayışta az da olsa iç sönüm vardır <span class="sahne-not">($\zeta$'yı hafif artır)</span>; sönüm eklenince dalgalar üstel olarak küçülüp yok oluyor.</p>
+        </div>
+
+        <div class="tahta-yok">Tahta: yazılacak işlem yok</div>
+      </article>
+
+      <!-- SLAYT 14 -->
+      <article class="slayt-kart" id="slayt-14" data-slide="14" data-group="friends">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">SLAYT 14</span>
+              <span class="rol-rozet rol-arkadas">Arkadaşlar</span>
+            </div>
+            <h3 class="kart-baslik">Kapanış</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">~15 sn</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-14">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
+          <p>Özetle 3D yazıcı kafasının köşedeki sallanmasını iki kütleli 4. mertebe diferansiyel denklemle modelledik, MATLAB'da çözdük ve hız sınırının neden ivmeden geldiğini gösterdik. Dinlediğiniz için teşekkürler, sorularınız varsa alabiliriz.</p>
+        </div>
+
+        <div class="tahta-yok">Tahta: yazılacak işlem yok</div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════════ BÖLÜM 4: YEDEK — ELLE ÇÖZÜM ═══════════ -->
+  <section class="bolum bolum-yedek" data-section="yedek">
+    <header class="bolum-bas">
+      <h2>4 · YEDEK — HOCA “ELLE ÇÖZ BAKALIM” DERSE (5 Adım)</h2>
+    </header>
+    <div class="kart-akisi">
+
+      <article class="slayt-kart yedek-kart" id="slayt-yedek" data-slide="yedek" data-group="yedek">
+        <header class="kart-ust">
+          <div class="kart-sol">
+            <div class="kart-meta">
+              <span class="slayt-kodu">YEDEK</span>
+              <span class="rol-rozet rol-yedek">★ Elle Çözüm Savunması</span>
+            </div>
+            <h3 class="kart-baslik">4. Mertebe Denklemin Elle Çözümü (5 Adım)</h3>
+          </div>
+          <div class="kart-sag">
+            <span class="sure-hap">Yedek · 5 Adım</span>
+            <button class="gecti-btn" type="button" data-pass="slayt-yedek">✓ Geçtim</button>
+          </div>
+        </header>
+
+        <div class="tahta-kutu">
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Sabit Katsayılı 4. Mertebe ODE</div>
+          <div class="tahta-alt-not">
+            <b>Denklem:</b> $x^{(4)} + \omega^2\ddot x = \omega^2 a$, şartlar $x(0)=x'(0)=x''(0)=x'''(0)=0$.
+          </div>
+          <ol class="tahta-adimlar">
+            <li class="tahta-adim">
+              <span class="adim-no">1</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama"><b>Adım 1 — Homojen çözüm ($x_h$, karakteristik denklem):</b> Sağ tarafı $0$ yap, $x = e^{rt}$ dene:</div>
+                <div>$$r^4 + \omega^2 r^2 = 0 \;\Rightarrow\; r^2(r^2 + \omega^2) = 0$$</div>
+                <div class="adim-alt-not">
+                  • $r_{1,2} = 0$ (iki katlı kök): $1$ ve $t$ gelir $\Rightarrow C_1 + C_2 t$<br>
+                  • $r_{3,4} = \pm i\omega$ (karmaşık kök, $\alpha=0, \beta=\omega$): $\Rightarrow C_3\cos\omega t + C_4\sin\omega t$
+                </div>
+                <div>$$x_h = C_1 + C_2 t + C_3\cos\omega t + C_4\sin\omega t$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">2</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama"><b>Adım 2 — Özel çözüm ($x_p$, belirsiz katsayılar + çakışma kuralı):</b> Sağ taraf sabit ($\omega^2 a$), normalde $x_p = A$ denenir. Ama sabit $x_h$'de var ($C_1$), $t$ ile çarp $\to At$ o da var ($C_2 t$), bir kez daha $t$ ile çarp $\to x_p = At^2$ (kök $0$ iki katlı olduğu için $t^2$).</div>
+                <div>$$x_p = At^2 \;\Rightarrow\; x_p'' = 2A,\; x_p^{(4)} = 0 \;\Rightarrow\; \omega^2(2A) = \omega^2 a \;\Rightarrow\; A = \frac{a}{2} \;\Rightarrow\; x_p = \frac{at^2}{2}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">3</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama"><b>Adım 3 — Genel çözüm:</b></div>
+                <div>$$x(t) = \frac{at^2}{2} + C_1 + C_2 t + C_3\cos\omega t + C_4\sin\omega t$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">4</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama"><b>Adım 4 — Türevleri yaz ve $t=0$ koy:</b></div>
+                <div class="adim-alt-not">
+                  • $x(0) = C_1 + C_3 = 0$<br>
+                  • $x'(t) = at + C_2 - C_3\omega\sin\omega t + C_4\omega\cos\omega t \;\Rightarrow\; x'(0) = C_2 + \omega C_4 = 0$<br>
+                  • $x''(t) = a - C_3\omega^2\cos\omega t - C_4\omega^2\sin\omega t \;\Rightarrow\; x''(0) = a - \omega^2 C_3 = 0 \;\Rightarrow\; C_3 = \dfrac{a}{\omega^2}$<br>
+                  • $x'''(t) = C_3\omega^3\sin\omega t - C_4\omega^3\cos\omega t \;\Rightarrow\; x'''(0) = -\omega^3 C_4 = 0 \;\Rightarrow\; C_4 = 0$<br>
+                  • Geri yerine koy: $C_2 = 0$, $C_1 = -\dfrac{a}{\omega^2}$.
+                </div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">5</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama"><b>Adım 5 — Sonuç (MATLAB ile birebir aynı):</b></div>
+                <div>$$\boxed{x(t) = \frac{at^2}{2} - \frac{a}{\omega^2}(1 - \cos\omega t)}$$</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="hoca-kutu">
+          <div class="blok-etiket">Hoca Sorarsa (Elle Çözüm)</div>
+          <div class="qa-liste">
+            <div class="qa-satir">
+              <span class="qa-soru">“Neden $t^2$ denedin?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">Sabit ve $t$ homojen çözümde zaten var (çünkü $r=0$ iki katlı kök); onları denersem sol taraf sıfır çıkar.</span>
+            </div>
+            <div class="qa-satir">
+              <span class="qa-soru">“Neden parametrelerin değişimi yapmadın?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">Sağ taraf sabit olduğu için belirsiz katsayılar 3 satırda biter; parametrelerin değişimi 4. mertebede $4\times 4$ Wronskian gerektirir, çok uzun.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<button class="yukari-btn" id="yukari-btn" type="button" aria-label="En üste çık" hidden>↑</button>
+
+<script src="./katex/katex.min.js"></script>
+<script>
+'use strict';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ── KaTeX TreeWalker (tablet.js / app.js ile birebir) ── */
+function renderMath(root) {
+  if (typeof katex === 'undefined') return;
+  const nodes = [];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode(n) {
+      const p = n.parentElement;
+      if (!p || p.closest('script,style,.katex,textarea,svg,canvas,pre,code')) {
+        return NodeFilter.FILTER_REJECT;
+      }
+      return n.nodeValue.includes('$') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    },
+  });
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  const re = /\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g;
+  for (const n of nodes) {
+    const s = n.nodeValue;
+    const frag = document.createDocumentFragment();
+    let last = 0;
+    let m;
+    re.lastIndex = 0;
+    while ((m = re.exec(s))) {
+      if (m.index > last) frag.append(s.slice(last, m.index));
+      const disp = m[1] !== undefined;
+      const sp = document.createElement('span');
+      try {
+        katex.render((disp ? m[1] : m[2]).trim(), sp, {
+          displayMode: disp,
+          throwOnError: false,
+          strict: 'ignore',
+        });
+      } catch (e) {
+        sp.textContent = m[0];
+      }
+      frag.append(sp);
+      last = re.lastIndex;
+    }
+    if (last < s.length) frag.append(s.slice(last));
+    n.replaceWith(frag);
+  }
+}
+
+/* ── Sticky Bar Yüksekliğini Senkronize Et ── */
+function syncStickyHeight() {
+  const bar = $('#ust-bar');
+  if (!bar) return;
+  const h = Math.ceil(bar.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--sticky-h', `${h}px`);
+}
+
+/* ── Yazı Boyutu (15px–23px, localStorage) ── */
+const FONT_KEY = 'p1s-rehber-font-size';
+const FONT_MIN = 15;
+const FONT_MAX = 23;
+const FONT_DEF = 18;
+let fontSize = FONT_DEF;
+
+function applyFontSize(size) {
+  fontSize = Math.min(FONT_MAX, Math.max(FONT_MIN, Number(size) || FONT_DEF));
+  document.documentElement.style.setProperty('--speech-size', `${fontSize}px`);
+  const valEl = $('#font-val');
+  const decEl = $('#font-dec');
+  const incEl = $('#font-inc');
+  if (valEl) valEl.textContent = `${fontSize}px`;
+  if (decEl) decEl.disabled = fontSize <= FONT_MIN;
+  if (incEl) incEl.disabled = fontSize >= FONT_MAX;
+  try {
+    localStorage.setItem(FONT_KEY, String(fontSize));
+  } catch (e) {}
+}
+
+/* ── "✓ Geçtim" Durumu (sessionStorage) ── */
+const PASS_KEY = 'p1s-rehber-passed';
+let passedSet = new Set();
+
+function loadPassed() {
+  try {
+    const raw = sessionStorage.getItem(PASS_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) passedSet = new Set(arr);
+    }
+  } catch (e) {}
+}
+
+function savePassed() {
+  try {
+    sessionStorage.setItem(PASS_KEY, JSON.stringify([...passedSet]));
+  } catch (e) {}
+}
+
+function syncPassedUI() {
+  for (const card of $$('.slayt-kart')) {
+    const id = card.id;
+    const isPassed = passedSet.has(id);
+    card.classList.toggle('gecti', isPassed);
+    const btn = card.querySelector('.gecti-btn');
+    if (btn) {
+      btn.textContent = isPassed ? '✓ Geçildi' : '✓ Geçtim';
+      btn.setAttribute('aria-pressed', isPassed ? 'true' : 'false');
+    }
+    const pill = $(`.atla-hap[data-target="${id}"]`);
+    if (pill) pill.classList.toggle('gecildi', isPassed);
+  }
+}
+
+/* ── Filtre Mantığı ── */
+let currentFilter = 'all';
+
+function applyFilter(filterName) {
+  currentFilter = filterName;
+  for (const btn of $$('.filtre-btn')) {
+    const active = btn.dataset.filter === filterName;
+    btn.classList.toggle('aktif', active);
+    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+  }
+
+  for (const card of $$('.slayt-kart')) {
+    const group = card.dataset.group;
+    const show = filterName === 'all' || group === filterName;
+    card.hidden = !show;
+  }
+
+  for (const sec of $$('.bolum')) {
+    const hasVisible = $$('.slayt-kart', sec).some((c) => !c.hidden);
+    sec.hidden = !hasVisible;
+  }
+
+  const zamanOzet = $('.zaman-ozet');
+  if (zamanOzet) zamanOzet.hidden = filterName === 'yedek';
+
+  observeSlides();
+}
+
+/* ── Aktif Slayt İzleyici (IntersectionObserver) ── */
+let slideObserver = null;
+let manualLockUntil = 0;
+
+function setActivePill(targetId) {
+  const pills = $$('.atla-hap');
+  for (const pill of pills) {
+    pill.classList.toggle('aktif', pill.dataset.target === targetId);
+  }
+  const activePill = $(`.atla-hap[data-target="${targetId}"]`);
+  const bar = $('#atla-bar');
+  if (activePill && bar && bar.scrollWidth > bar.clientWidth) {
+    const left = activePill.offsetLeft - bar.clientWidth / 2 + activePill.offsetWidth / 2;
+    bar.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  }
+}
+
+function observeSlides() {
+  if (slideObserver) {
+    slideObserver.disconnect();
+    slideObserver = null;
+  }
+  const visibleCards = $$('.slayt-kart').filter((c) => !c.hidden);
+  if (visibleCards.length === 0) return;
+
+  if (!('IntersectionObserver' in window)) {
+    setActivePill(visibleCards[0].id);
+    return;
+  }
+
+  const visibleRatios = new Map();
+  slideObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          visibleRatios.set(entry.target.id, entry.intersectionRatio);
+        } else {
+          visibleRatios.delete(entry.target.id);
+        }
+      }
+      if (Date.now() < manualLockUntil) return;
+      if (visibleRatios.size === 0) return;
+
+      // En üstte veya en yüksek görünürlükte olan kartı seç
+      let bestId = null;
+      let bestScore = -1;
+      for (const card of visibleCards) {
+        if (!visibleRatios.has(card.id)) continue;
+        const rect = card.getBoundingClientRect();
+        const stickyH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-h')) || 140;
+        const dist = Math.abs(rect.top - stickyH - 16);
+        const ratio = visibleRatios.get(card.id) || 0;
+        const score = ratio * 2 - dist / 1200;
+        if (score > bestScore) {
+          bestScore = score;
+          bestId = card.id;
+        }
+      }
+      if (bestId) setActivePill(bestId);
+    },
+    {
+      rootMargin: '-18% 0px -48% 0px',
+      threshold: [0.05, 0.25, 0.5, 0.75],
+    }
+  );
+
+  for (const card of visibleCards) {
+    slideObserver.observe(card);
+  }
+}
+
+/* ── Başlatma ── */
+document.addEventListener('DOMContentLoaded', () => {
+  renderMath(document.body);
+
+  // Font boyutu
+  let savedFont = FONT_DEF;
+  try {
+    const stored = localStorage.getItem(FONT_KEY);
+    if (stored) savedFont = Number(stored);
+  } catch (e) {}
+  applyFontSize(savedFont);
+
+  $('#font-dec')?.addEventListener('click', () => applyFontSize(fontSize - 1));
+  $('#font-inc')?.addEventListener('click', () => applyFontSize(fontSize + 1));
+
+  // Geçtim durumu
+  loadPassed();
+  syncPassedUI();
+  for (const btn of $$('.gecti-btn')) {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.pass;
+      if (!id) return;
+      if (passedSet.has(id)) passedSet.delete(id);
+      else passedSet.add(id);
+      savePassed();
+      syncPassedUI();
+    });
+  }
+
+  // Zaman özeti daralt/genişlet
+  const zamanToggle = $('#zaman-toggle');
+  const zamanIc = $('#zaman-ic');
+  zamanToggle?.addEventListener('click', () => {
+    const expanded = zamanToggle.getAttribute('aria-expanded') === 'true';
+    zamanToggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+    zamanToggle.textContent = expanded ? 'Göster' : 'Gizle';
+    if (zamanIc) zamanIc.hidden = expanded;
+  });
+
+  // Filtre butonları
+  for (const btn of $$('.filtre-btn')) {
+    btn.addEventListener('click', () => {
+      applyFilter(btn.dataset.filter || 'all');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // Hızlı atlama hapları (gizli slaytsa filtreyi Tümü'ye çek)
+  for (const pill of $$('.atla-hap')) {
+    pill.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetId = pill.dataset.target;
+      const targetEl = targetId ? document.getElementById(targetId) : null;
+      if (!targetEl) return;
+
+      if (targetEl.hidden && currentFilter !== 'all') {
+        applyFilter('all');
+      }
+
+      syncStickyHeight();
+      manualLockUntil = Date.now() + 750;
+      setActivePill(targetId);
+
+      requestAnimationFrame(() => {
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  // Yukarı çık butonu
+  const yukariBtn = $('#yukari-btn');
+  const updateYukari = () => {
+    if (yukariBtn) yukariBtn.hidden = window.scrollY < 320;
+  };
+  window.addEventListener('scroll', updateYukari, { passive: true });
+  yukariBtn?.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  updateYukari();
+
+  // Sticky bar yüksekliği
+  syncStickyHeight();
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(syncStickyHeight);
+    const bar = $('#ust-bar');
+    if (bar) ro.observe(bar);
+  }
+  window.addEventListener('resize', syncStickyHeight);
+
+  // İlk gözlemci
+  applyFilter('all');
+});
+</script>
+</body>
+</html>
