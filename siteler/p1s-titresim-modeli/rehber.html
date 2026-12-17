@@ -1013,40 +1013,54 @@
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p>Kayışı kafadan “yay olsun” diye almadık; küçük bir $dx$ dilimi kesip türettik. Kayış kütlesiz olduğu için $dx$ dilimindeki sağ ve sol çekme kuvvetleri dengede olmak zorunda; yani iç kuvvet $N$ kayış boyunca sabit. Hooke yasasını uygulayıp $L$ boyunca integre edince $k = EA/L$ çıkar — uzun kayış daha yumuşaktır.</p>
-          <p>Kafanın iki yanında $L_1$ ve $L - L_1$ boyunda iki kayış parçası var. Kafa sağa kayınca sol parça uzayıp geri çeker, sağ parça gevşeyip ön gerginliği azaltır — ikisi de aynı yönde direnir, yani <b>paralel iki yay</b>. Kaydırıcıyı ortaya getirince sertliğin en düşük değere ($4EA/L$) indiğini görüyoruz. Yani en kötü titreşim tablanın tam ortasında olur.</p>
+          <p>Kayışı kafadan “yay olsun” diye almadık; küçük bir $dx$ dilimi kesip adım adım türettik. Önce $dx$ dilimindeki sağ ve sol çekme kuvvetlerini yazıyoruz: $N(x+dx) - N(x) = 0$. İki tarafı $dx$'e bölüp $dx \to 0$ alınca türevi sıfır çıkıyor ($\frac{dN}{dx}=0$); türevi sıfır olduğu için iç kuvvet $N$ kayış boyunca <b>sabit</b>.</p>
+          <p>Sonra Hooke yasasını üç parçadan birleştiriyoruz: birim uzama $\varepsilon = \frac{du}{dx}$, gerilme $\sigma = E\varepsilon$, iç kuvvet $N = \sigma A$. $\sigma$'yı yerine koyunca $N = EA\frac{du}{dx}$ geliyor. Buradan $\frac{du}{dx}$'i yalnız bırakıp $x=0$'dan $L$'ye integre ediyoruz — $N$, $E$, $A$ sabit olduğu için integralin dışına çıkar ve toplam uzama $\delta = \frac{NL}{EA}$ bulunur. $N$'yi yalnız bırakınca $N = \frac{EA}{L}\delta$ olur; bunu yay yasası $N = k\delta$ ile karşılaştırınca tek kolun yay sabiti $k = \frac{EA}{L}$ çıkar. Yani uzun kayış daha yumuşaktır.</p>
+          <p>Kafanın iki yanında $L_1$ ve $L_2 = L - L_1$ boyunda iki kayış parçası var. Kafa sağa $\delta$ kayınca sol kol uzayıp geri çeker, sağ kol gevşeyip ön gerginlikten düşer — ikisi de aynı yönde direnir, yani <b>paralel iki yay</b>. İki yay sabitini toplayıp payda eşitleyince $k = \frac{EA\,L}{L_1(L-L_1)}$ gelir. Kafa ortadayken $L_1 = L/2$ yerine koyarsak payda $L^2/4$ olur ve $k_{\min} = \frac{4EA}{L}$ çıkar. Yani en yumuşak nokta ve en kötü titreşim tablanın tam ortasındadır.</p>
         </div>
 
         <div class="tahta-kutu">
-          <div class="blok-etiket">Tahtaya Yazılacak İşlemler</div>
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Hiç Adım Atlamadan</div>
           <ol class="tahta-adimlar">
             <li class="tahta-adim">
               <span class="adim-no">1</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">$dx$ diliminde kuvvet dengesi (kütlesiz):</div>
-                <div>$$N(x+dx) - N(x) = 0 \;\Rightarrow\; \frac{dN}{dx} = 0 \;\Rightarrow\; N = \text{sabit}$$</div>
+                <div class="adim-aciklama">$dx$ diliminde kuvvet dengesi (kütlesiz $\Rightarrow m_{\text{dilim}}a = 0$), iki tarafı $dx$'e böl ve $dx \to 0$ al:</div>
+                <div>$$N(x+dx) - N(x) = 0 \;\xrightarrow{\div dx,\; dx\to 0}\; \frac{dN}{dx} = 0 \;\Rightarrow\; N = \text{sabit}$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">2</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Hooke yasası ($\varepsilon = \frac{du}{dx}$, $\sigma = E\varepsilon$, $N = \sigma A$):</div>
-                <div>$$N = EA\,\frac{du}{dx}$$</div>
+                <div class="adim-aciklama">Hooke yasasını birleştir: $\varepsilon = \dfrac{du}{dx}$'i $\sigma = E\varepsilon$'da yerine koy, sonra $\sigma$'yı $N = \sigma A$'da yerine koy:</div>
+                <div>$$\varepsilon = \frac{du}{dx},\quad \sigma = E\varepsilon = E\frac{du}{dx},\quad N = \sigma A \;\Rightarrow\; N = EA\,\frac{du}{dx}$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">3</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">$N$ sabit olduğundan $0$'dan $L$'ye integre et:</div>
-                <div>$$\delta = \int_0^L \frac{N}{EA}\,dx = \frac{NL}{EA} \;\Rightarrow\; N = \underbrace{\frac{EA}{L}}_{k}\,\delta$$</div>
+                <div class="adim-aciklama">$\dfrac{du}{dx}$'i yalnız bırak, $x=0$'dan $x=L$'ye integre et ($N, E, A$ sabit olduğu için dışarı çıkar):</div>
+                <div>$$\frac{du}{dx} = \frac{N}{EA} \;\Rightarrow\; \int_{0}^{L} du = \frac{N}{EA}\int_{0}^{L} dx \;\Rightarrow\; \delta = u(L)-u(0) = \frac{NL}{EA}$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">4</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">İki yandaki kayış paralel yay:</div>
-                <div>$$k = \frac{EA}{L_1} + \frac{EA}{L - L_1} = \frac{EA\,L}{L_1(L - L_1)}$$</div>
-                <div class="adim-alt-not">Orta noktada $L_1 = L/2 \;\Rightarrow\; k_{\min} = \dfrac{4EA}{L}$.</div>
+                <div class="adim-aciklama">$N$'yi yalnız bırak ve yay yasası $N = k\delta$ ile eşleştir:</div>
+                <div>$$N = \underbrace{\frac{EA}{L}}_{k}\,\delta \;\Rightarrow\; k_{\text{tek kol}} = \frac{EA}{L}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">5</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Kafanın iki yanındaki kollar ($L_1$ ve $L_2 = L - L_1$) paralel çalışır; topla ve payda eşitle:</div>
+                <div>$$k = k_1 + k_2 = \frac{EA}{L_1} + \frac{EA}{L - L_1} = EA\,\frac{(L - L_1) + L_1}{L_1(L - L_1)} = \frac{EA\,L}{L_1(L - L_1)}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">6</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">En yumuşak yer (tablanın ortası): $L_1 = \dfrac{L}{2}$ yerine koy:</div>
+                <div>$$L_1(L-L_1) = \frac{L}{2}\cdot\frac{L}{2} = \frac{L^2}{4} \;\Rightarrow\; k_{\min} = \frac{EA\,L}{L^2/4} = \frac{4EA}{L}$$</div>
               </div>
             </li>
           </ol>
@@ -1080,39 +1094,49 @@
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p>Motor sadece kafayı değil, kendi içindeki ağır rotoru da hızlandırmak zorunda. Kasnak yarıçapı $r$ ile dönme hareketini düz harekete çevirince, dönen rotor kayışın gözünde $M = J/r^2$ kütleli bir blok gibi davranır.</p>
-          <p>Alttaki sayı çok çarpıcı: iki rotorun toplam ataleti $J \approx 120\text{ g}\cdot\text{cm}^2$ çok küçük görünür, ama kasnak yarıçapı $r = 6{,}4\text{ mm}$ paydada karesiyle durduğu için $M \approx 0{,}29\text{ kg}$ çıkıyor. Kafa $0{,}4\text{ kg}$ idi — yani motorun kendi ataleti neredeyse kafa kadar ağırlık yaratıyor, ihmal edemeyiz.</p>
+          <p>Motor sadece kafayı değil, kendi içindeki ağır rotoru da hızlandırmak zorunda. Önce dönme için Newton yasasını yazıyoruz: $J\ddot\theta = T - rN$. Burada motor $T$ torkuyla çevirirken, kayış kasnağın kenarından $r$ koluyla $N$ kuvveti kadar ters tork ($-rN$) uygular.</p>
+          <p>Bu denklemi düz harekete çevirmek için kayış-kasnak ilişkisini kullanıyoruz: kasnak $\theta$ kadar dönünce kayış $u = r\theta$ ilerler. İki kez türev alıp $\ddot\theta$'yı yalnız bırakınca $\ddot\theta = \frac{\ddot u}{r}$ gelir. Bunu ilk denklemde $\ddot\theta$ yerine yazıyoruz: $J\frac{\ddot u}{r} = T - rN$. Şimdi $N$'nin önündeki $r$'den kurtulup doğrudan kuvvet denklemine geçmek için iki tarafı $r$'ye bölüyoruz: $\frac{J}{r^2}\ddot u = \frac{T}{r} - N$. İşte buradaki $\frac{J}{r^2}$'ye rotorun <b>eşdeğer kütlesi $M$</b>, $\frac{T}{r}$'ye de motorun kayışa verdiği <b>çekme kuvveti $F$</b> diyoruz.</p>
+          <p>Sayıyı koyunca çarpıcı bir şey çıkıyor: saf X'te iki rotor birlikte döndüğü için $J \approx 2\times 60 = 120\text{ g}\cdot\text{cm}^2$, SI birimine çevirince ($1\text{ g}\cdot\text{cm}^2 = 10^{-7}\text{ kg}\cdot\text{m}^2$) $1{,}2\times 10^{-5}\text{ kg}\cdot\text{m}^2$ eder. Kasnak yarıçapı $r = 6{,}4\text{ mm} = 6{,}4\times 10^{-3}\text{ m}$ paydada karesiyle durduğu için $M \approx 0{,}29\text{ kg}$ çıkıyor. Kafa $0{,}4\text{ kg}$ idi — yani rotorlar neredeyse kafa kadar ağırlık yaratıyor, ihmal edemeyiz.</p>
         </div>
 
         <div class="tahta-kutu">
-          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · 3 Satır — Kesin Bil</div>
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Neyi Neyin Yerine Yazıyoruz?</div>
           <ol class="tahta-adimlar">
             <li class="tahta-adim">
               <span class="adim-no">1</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Dönme için Newton yasası:</div>
+                <div class="adim-aciklama">Dönme için Newton yasası ($\sum M = J\ddot\theta$; motor $+T$ çevirir, kayış $r$ kolunda $-rN$ geri çeker):</div>
                 <div>$$J\ddot\theta = T - rN$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">2</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Dönmeden düz harekete çevrim (kayış kaymadan dönüyor):</div>
-                <div>$$u = r\theta \;\Rightarrow\; \ddot\theta = \frac{\ddot u}{r}$$</div>
+                <div class="adim-aciklama">Kayış kaymadan döner ($u = r\theta$). Zamana göre iki kez türev al ve $\ddot\theta$'yı yalnız bırak:</div>
+                <div>$$u = r\theta \;\Rightarrow\; \dot u = r\dot\theta \;\Rightarrow\; \ddot u = r\ddot\theta \;\Rightarrow\; \ddot\theta = \frac{\ddot u}{r}$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">3</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Yerine koy ve iki tarafı $r$'ye böl:</div>
-                <div>$$J\frac{\ddot u}{r} = T - rN \;\xrightarrow{\div r}\; \underbrace{\frac{J}{r^2}}_{M}\ddot u = \underbrace{\frac{T}{r}}_{F} - N \;\Rightarrow\; \boxed{M\ddot u = F - N}$$</div>
+                <div class="adim-aciklama">$\ddot\theta = \dfrac{\ddot u}{r}$ ifadesini 1. denklemde yerine koy:</div>
+                <div>$$J\left(\frac{\ddot u}{r}\right) = T - rN$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">4</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Sayısal kontrol (sorarsa):</div>
-                <div>$$M = \frac{1{,}2\times 10^{-5}\text{ kg}\cdot\text{m}^2}{(6{,}4\times 10^{-3}\text{ m})^2} = \frac{1{,}2\times 10^{-5}}{4{,}096\times 10^{-5}} \approx 0{,}29\text{ kg}$$</div>
+                <div class="adim-aciklama">$N$'yi yalnız bırakmak için her terimi $r$'ye böl ve kısaltmaları tanımla:</div>
+                <div>$$\underbrace{\frac{J}{r^2}}_{M}\,\ddot u = \underbrace{\frac{T}{r}}_{F} - N \;\Rightarrow\; \boxed{M\ddot u = F - N},\qquad M = \frac{J}{r^2},\quad F = \frac{T}{r}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">5</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">SI birim dönüşümü ve sayısal kontrol ($1\text{ g}=10^{-3}\text{ kg}$, $1\text{ cm}^2=10^{-4}\text{ m}^2 \Rightarrow 1\text{ g}\cdot\text{cm}^2 = 10^{-7}\text{ kg}\cdot\text{m}^2$):</div>
+                <div>$$J = 2\times 60\text{ g}\cdot\text{cm}^2 = 120\times 10^{-7} = 1{,}2\times 10^{-5}\text{ kg}\cdot\text{m}^2$$</div>
+                <div>$$r = 6{,}4\text{ mm} = 6{,}4\times 10^{-3}\text{ m} \;\Rightarrow\; r^2 = 4{,}096\times 10^{-5}\text{ m}^2$$</div>
+                <div>$$M = \frac{J}{r^2} = \frac{1{,}2\times 10^{-5}}{4{,}096\times 10^{-5}} = \frac{1{,}2}{4{,}096} \approx 0{,}29\text{ kg}$$</div>
               </div>
             </li>
           </ol>
@@ -1135,26 +1159,40 @@
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p>Artık iki kütleyi ayırıp serbest cisim diyagramlarını çiziyoruz. Sağa doğru pozitif seçtik. Kayış uzadığında ($u > x$) motoru geri, kafayı ileri çeker — etki-tepki (Newton 3).</p>
-          <p>Motor tarafı için $M\ddot u = F - k(u-x)$, kafa tarafı için $m\ddot x = k(u-x)$.</p>
-          <p>Alttaki karşılaştırma önemli: Eğer motorun rotorunu ihmal etseydik ($M \to \infty$, kusursuz motor) denklem <b>2. mertebe</b> klasik yay-kütle olurdu ($\omega^2 = k/m$). Biz rotoru da hesaba kattığımız için iki kütleli, <b>4. mertebe</b> bir model elde ediyoruz ve frekans $\omega^2 = k(1/m + 1/M)$ oluyor.</p>
+          <p>Artık Slayt 7'de bulduğumuz yay kuvveti ($N = k\delta$) ile Slayt 8'de bulduğumuz motor denklemini ($M\ddot u = F - N$) birleştiriyoruz. Motor ucu $u$, kafa $x$ kadar gidince kayışın uzaması $\delta = u - x$ olur; yani kayış kuvveti $N = k(u - x)$'tir.</p>
+          <p>İki kütleyi ayırıp serbest cisim diyagramlarını çiziyoruz, sağa doğru pozitif seçtik. Kayış uzadığında ($u > x$) motoru sola (geri), kafayı sağa (ileri) çeker — aynı kuvvet, ters yön (Newton'un 3. yasası). $N = k(u - x)$'i motor denkleminde yerine yazınca $M\ddot u = F - k(u-x)$, kafaya $F_{\text{net}} = m\ddot x$ yazınca $m\ddot x = k(u-x)$ çıkar.</p>
+          <p>Alttaki karşılaştırma önemli: eğer motorun rotorunu sonsuz ağır ve kusursuz saysaydık ($M \to \infty$), motor denklemi düşer ve $u(t)$ bilinen bir komut olurdu; elimizde yalnız kafa denklemi $m\ddot x + kx = ku(t)$ kalırdı (<b>2. mertebe</b>, $\omega^2 = k/m$). Biz rotoru da hesaba kattığımız için iki kütleli, <b>4. mertebe</b> bir model elde ediyoruz ve frekans $\omega^2 = k(1/m + 1/M)$ oluyor.</p>
         </div>
 
         <div class="tahta-kutu">
-          <div class="blok-etiket">Tahtaya Yazılacak İşlemler</div>
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · $N$ Yerine $k(u-x)$ Koyma</div>
           <ol class="tahta-adimlar">
             <li class="tahta-adim">
               <span class="adim-no">1</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Motor bloğu $[M]$ (sağa $F$, sola $k(u-x)$):</div>
-                <div>$$M\ddot u = F - k(u - x)$$</div>
+                <div class="adim-aciklama">Kayış uzaması $\delta = u - x$ olduğundan (Slayt 7'deki $N = k\delta$'da yerine koy):</div>
+                <div>$$N = k(u - x)$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">2</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Kafa bloğu $[m]$ (sağa $k(u-x)$):</div>
-                <div>$$m\ddot x = k(u - x)$$</div>
+                <div class="adim-aciklama">Motor bloğu $[M]$ (sağa $+F$, sola $-N$; Slayt 8'deki $M\ddot u = F - N$'de $N$ yerine $k(u-x)$ yaz):</div>
+                <div>$$M\ddot u = F - k(u - x) \qquad \text{(Denklem I)}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">3</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Kafa bloğu $[m]$ (sağa $+N = +k(u-x)$, Newton 2: $\sum F = m\ddot x$):</div>
+                <div>$$m\ddot x = k(u - x) \qquad \text{(Denklem II)}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">4</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama">Tek kütle ($M\to\infty$) özel hâli (karşılaştırma için):</div>
+                <div>$$m\ddot x + kx = k\,u(t) \quad \text{(2. mertebe, } \omega^2 = k/m\text{)}$$</div>
               </div>
             </li>
           </ol>
@@ -1177,60 +1215,63 @@
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p>Elimizde iki bilinmeyen ($u$ ve $x$) ve iki 2. mertebe denklem var. Biz baskı kalitesini belirleyen kafa konumu $x(t)$'yi istediğimiz için $u$'yu eliyoruz.</p>
-          <p>Önce iki denklemi topluyoruz; iç kuvvet olan yay terimleri birbirini götürür ve $\ddot u$'yü çekeriz. Sonra kafa denkleminin iki kez türevini alıp $\ddot u$'yü yerine koyarız. Kısaltmaları yapınca ana model denklemimiz çıkar: $x^{(4)} + \omega^2\ddot x = \omega^2 a$.</p>
-          <p>Bu denklem <b>4. mertebe, lineer, sabit katsayılı ve homojen değil</b> (sağda sabit terim var).</p>
+          <p>Elimizde iki bilinmeyen ($u$ ve $x$) ve iki tane 2. mertebe denklem var. Baskı kalitesini belirleyen şey kafanın konumu $x(t)$ olduğu için $u$'yu aradan çıkarıyoruz.</p>
+          <p><b>1. adımda</b> motor ve kafa denklemlerini taraf tarafa topluyoruz: birinde $-k(u-x)$, öbüründe $+k(u-x)$ olduğu için yay terimleri birbirini götürür ve $M\ddot u + m\ddot x = F$ kalır. Buradan $m\ddot x$'i sağa atıp $M$'ye bölerek $\ddot u$'yü çekiyoruz: $\ddot u = \frac{F - m\ddot x}{M}$.</p>
+          <p><b>2. adımda</b> elimizde $u$'nun kendisi değil $\ddot u$ olduğu için, kafa denklemi $m\ddot x = k(u-x)$'in zamana göre <b>iki kez türevini</b> alıyoruz. İlk türev $mx''' = k(\dot u - \dot x)$, ikinci türev $m x^{(4)} = k(\ddot u - \ddot x)$ verir.</p>
+          <p><b>3. ve 4. adımda</b> 1. adımda çektiğimiz $\ddot u = \frac{F - m\ddot x}{M}$ ifadesini bu yeni denklemde yerine koyuyoruz, $k$'yı parantezin içine dağıtıyoruz ve tüm terimleri $m$'ye bölüyoruz. $\ddot x$'li terimleri sola alıp $k\ddot x$ parantezine çekince $x^{(4)} + k(\frac{1}{m} + \frac{1}{M})\ddot x = \frac{kF}{Mm}$ çıkar.</p>
+          <p>Son olarak iki fiziksel kısaltma yapıyoruz: $\omega^2 = k(\frac{1}{m} + \frac{1}{M})$ (payda eşitleyince $\frac{k(M+m)}{Mm}$) ve ortak ivme $a = \frac{F}{M+m}$. İkisini çarpınca $(M+m)$'ler sadeleşip tam sağ taraf $\frac{kF}{Mm}$ geliyor; böylece ana model denklemimiz <b>$x^{(4)} + \omega^2\ddot x = \omega^2 a$</b> çıkıyor. Bu denklem <b>4. mertebe, lineer, sabit katsayılı ve homojen değil</b>.</p>
         </div>
 
         <div class="tahta-kutu">
-          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Hiç Adım Atlamadan</div>
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Tek Tek Yerine Koyma</div>
           <ol class="tahta-adimlar">
             <li class="tahta-adim">
               <span class="adim-no">1</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">İki denklemi topla ($-k(u-x)$ ve $+k(u-x)$ gider):</div>
-                <div>$$M\ddot u + m\ddot x = F \;\Rightarrow\; \ddot u = \frac{F - m\ddot x}{M}$$</div>
+                <div class="adim-aciklama">Denklem (I) ve (II)'yi taraf tarafa topla ($-k(u-x)$ ile $+k(u-x)$ sadeleşir), $\ddot u$'yü yalnız bırak:</div>
+                <div>$$(M\ddot u + m\ddot x) = \big[F - k(u-x)\big] + k(u-x) = F$$</div>
+                <div>$$M\ddot u = F - m\ddot x \;\Rightarrow\; \ddot u = \frac{F - m\ddot x}{M}$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">2</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Kafa denkleminin ($m\ddot x = k(u-x)$) zamana göre iki kez türevini al:</div>
-                <div>$$m\,x^{(4)} = k(\ddot u - \ddot x)$$</div>
+                <div class="adim-aciklama">Elimizde $u$ değil $\ddot u$ olduğu için kafa denklemi $m\ddot x = k(u-x)$'in zamana göre 1. ve 2. türevini al:</div>
+                <div>$$\text{1. türev: } mx''' = k(\dot u - \dot x) \qquad\longrightarrow\qquad \text{2. türev: } m\,x^{(4)} = k(\ddot u - \ddot x)$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">3</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Bulduğumuz $\ddot u$'yü yerine koy:</div>
-                <div>$$m\,x^{(4)} = k\left(\frac{F - m\ddot x}{M} - \ddot x\right) = \frac{kF}{M} - k\left(\frac{m}{M} + 1\right)\ddot x$$</div>
+                <div class="adim-aciklama">1. adımdaki $\ddot u = \dfrac{F - m\ddot x}{M}$ ifadesini $m\,x^{(4)} = k(\ddot u - \ddot x)$ içinde yerine koy ve $k$'yı dağıt:</div>
+                <div>$$m\,x^{(4)} = k\left(\frac{F - m\ddot x}{M} - \ddot x\right) = \frac{kF}{M} - \frac{km}{M}\ddot x - k\ddot x$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">4</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">İki tarafı $m$'ye böl ve $\ddot x$ terimini sola al:</div>
-                <div>$$x^{(4)} + k\left(\frac{1}{m} + \frac{1}{M}\right)\ddot x = \frac{kF}{Mm}$$</div>
+                <div class="adim-aciklama">Her terimi $m$'ye böl, sonra $\ddot x$'li iki terimi sola geçirip $k\ddot x$ parantezine al:</div>
+                <div>$$x^{(4)} = \frac{kF}{Mm} - \frac{k}{M}\ddot x - \frac{k}{m}\ddot x \;\Rightarrow\; x^{(4)} + k\left(\frac{1}{m} + \frac{1}{M}\right)\ddot x = \frac{kF}{Mm}$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">5</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Kısaltmaları tanımla ($\mu = \frac{Mm}{M+m}$ indirgenmiş kütle):</div>
-                <div>$$\omega^2 = k\left(\frac{1}{m} + \frac{1}{M}\right) = \frac{k(M+m)}{Mm}, \qquad a = \frac{F}{M+m}$$</div>
+                <div class="adim-aciklama">Payda eşitle ($\frac{1}{m}+\frac{1}{M}=\frac{M+m}{Mm}$) ve iki kısaltma tanımla ($\mu = \frac{Mm}{M+m}$ indirgenmiş kütle):</div>
+                <div>$$\omega^2 = k\left(\frac{1}{m} + \frac{1}{M}\right) = \frac{k(M+m)}{Mm} = \frac{k}{\mu}, \qquad a = \frac{F}{M+m}$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">6</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Sağ taraf kontrolü:</div>
-                <div>$$\omega^2 a = \frac{k(M+m)}{Mm}\cdot\frac{F}{M+m} = \frac{kF}{Mm} \;\checkmark$$</div>
+                <div class="adim-aciklama">Sağ taraf neden $\omega^2 a$ oldu? Çarpıp $(M+m)$'leri sadeleştirerek kontrol et:</div>
+                <div>$$\omega^2 a = \frac{k\cancel{(M+m)}}{Mm}\cdot\frac{F}{\cancel{M+m}} = \frac{kF}{Mm} \;\checkmark$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">7</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Ana model denklemi:</div>
+                <div class="adim-aciklama">Ana model denklemi (yerine yazınca):</div>
                 <div>$$\boxed{x^{(4)} + \omega^2\ddot x = \omega^2 a}$$</div>
               </div>
             </li>
@@ -1290,35 +1331,38 @@
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p>Denklemimiz 4. mertebe olduğu için tek bir çözüm bulabilmek adına <b>4 başlangıç şartına</b> ihtiyacımız var. Hepsinin doğrudan fiziksel karşılığı var: $x(0)=0$ kafa başlangıçta, $x'(0)=0$ kafa durgun, $x''(0)=0$ başta kayış ek uzamamış ($m\ddot x = k(u-x)=0$) yani kuvvet ve ivme sıfır, $x'''(0)=0$ iki taraf da durgun olduğu için uzama hızı da sıfır.</p>
-          <p>Şimdi bu başlangıç değer problemini derste gördüğümüz MATLAB komutlarıyla çözüyoruz <span class="sahne-not">(kodu büyüt)</span>: <code>clear; clc; clf</code> temizlik yapar, <code>syms t</code> sembolik zaman tanımlar. 4. satırda <b><code>dsolve</code></b> ile denklemimizi yazıyoruz: <code>D4x</code> dördüncü türev, <code>D2x</code> ikinci türev. Bambu Lab P1S'in tipik frekansı $f = 60\text{ Hz}$ ($\omega = 2\pi\cdot 60$) ve maksimum ivme $a = 20\text{ m/s}^2$'yi koyup 4 başlangıç şartıyla (<code>x(0)=0, Dx(0)=0, D2x(0)=0, D3x(0)=0</code>) çözdürüyoruz. <code>pretty(x)</code> kesirli, <code>vpa(x, 5)</code> 5 anlamlı basamakla ondalık yazar.</p>
-          <p>Command Window çıktısına bakın: <code>0.00014072*cos(376.99*t) + 10.0*t^2 - 0.00014072</code>. Bunu gruplayınca sağ alttaki temiz formül çıkıyor: <b>ilk parça ($10t^2$)</b> ideal düzgün hızlanma ($\frac{1}{2}at^2$), <b>ikinci parça ($-0{,}141\text{ mm}\cdot(1-\cos 377t)$)</b> kafanın sallanması. $1-\cos\omega t$ ifadesi $0$ ile $2$ arasında gezdiği için sapma en fazla $2a/\omega^2 \approx 0{,}281\text{ mm}$ olur.</p>
-          <p>Devamında <code>t = 0:0.0002:0.05</code> ile 0–50 ms tanımlıyoruz, <code>double(subs(x))</code> ile sayısallaştırıp ideal hareket <code>x_ort = 0.5*20*t.^2</code>'yi çıkarıyoruz ve milimetreye çevirip (<code>*1000</code>) <code>subplot</code> ile iki grafik çizdiriyoruz.</p>
+          <p>Denklemimiz 4. mertebe olduğu için tek bir çözüm bulabilmek adına <b>4 başlangıç şartına</b> ihtiyacımız var. İlk ikisi doğrudan durgunluktan geliyor: $x(0)=0$ (kafa başlangıçta) ve $x'(0)=0$ (hız sıfır). Son ikisi ise kafa denkleminden çıkıyor: kafa denklemimiz $m\ddot x = k(u-x)$ idi; $t=0$ koyduğumuzda kayışta henüz ek uzama olmadığı için ($u(0)=x(0)$) sağ taraf sıfır olur, buradan $x''(0)=0$ çıkar. Bu denklemin bir kez türevini alınca $mx''' = k(\dot u - \dot x)$ olur; başta motor da kafa da durgun olduğu için ($\dot u(0)=\dot x(0)=0$) buradan da $x'''(0)=0$ çıkar.</p>
+          <p>Şimdi bu başlangıç değer problemini derste gördüğümüz MATLAB komutlarıyla çözüyoruz <span class="sahne-not">(kodu büyüt)</span>: <code>clear; clc; clf</code> bellek ve grafiği temizler, <code>syms t</code> zamanı sembolik tanımlar. 4. satırda <b><code>dsolve</code></b> içine 4. mertebe denklemimizi yazıyoruz: <code>D4x</code> dördüncü türev, <code>D2x</code> ikinci türev. Bambu Lab P1S için $f = 60\text{ Hz}$ ($\omega = 2\pi\cdot 60 = 120\pi$) ve maksimum ivme $a = 20\text{ m/s}^2$'yi yerine koyup 4 başlangıç şartıyla (<code>x(0)=0, Dx(0)=0, D2x(0)=0, D3x(0)=0</code>) çözdürüyoruz. <code>pretty(x)</code> kesirli, <code>vpa(x, 5)</code> 5 anlamlı basamakla ondalık yazar.</p>
+          <p>Command Window çıktısına bakın: MATLAB kesirli olarak <code>(cos(120*pi*t) + 7200*t^2*pi^2 - 1)/(720*pi^2)</code> döndürüyor. Bu kesri ikiye ayırdığımızda $7200\pi^2 t^2 / (720\pi^2)$'den tam olarak <b>$10t^2$</b>, yani liseden bildiğimiz düzgün hızlanma $\frac{1}{2}at^2$ geliyor ($a=20 \Rightarrow \frac{20}{2}=10$). Geriye kalan $-\frac{1}{720\pi^2}(1-\cos 120\pi t)$ terimindeki $\frac{1}{720\pi^2}$ ise tam olarak $\frac{a}{\omega^2} = \frac{20}{(120\pi)^2} \approx 0{,}00014072\text{ m} = 0{,}141\text{ mm}$'dir! $\cos(\omega t)$ en küçük $-1$ olabileceği için $1 - \cos(\omega t)$ en fazla $2$ olur; yani maksimum sallanma $2 \cdot 0{,}141 = 0{,}281\text{ mm}$ çıkar.</p>
+          <p>Kodun devamında <code>t = 0:0.0002:0.05</code> ile 0–50 ms aralığını tanımlıyoruz, <code>double(subs(x))</code> ile sembolik ifadeyi sayısallaştırıyoruz, ideal hareket <code>x_ort = 0.5*20*t.^2</code>'yi çıkarıp milimetreye çevirerek (<code>*1000</code>) <code>subplot</code> ile iki ayrı grafik çizdiriyoruz.</p>
         </div>
 
         <div class="tahta-kutu">
-          <div class="blok-etiket">Tahtaya Yazılacak İşlemler</div>
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Şartlar ve MATLAB Kesrinin Açılımı</div>
           <ol class="tahta-adimlar">
             <li class="tahta-adim">
               <span class="adim-no">1</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">4 başlangıç şartı:</div>
-                <div>$$x(0)=0,\quad x'(0)=0,\quad x''(0)=0,\quad x'''(0)=0$$</div>
-                <div class="adim-alt-not"><i>(yer · hız · ek uzama yok · uzama hızı yok)</i></div>
+                <div class="adim-aciklama">İlk iki şart (konum ve hız sıfır), son iki şart kafa denkleminde $t=0$ koyarak çıkar:</div>
+                <div>$$x(0)=0,\qquad x'(0)=0$$</div>
+                <div>$$m\ddot x(0) = k\big(u(0)-x(0)\big) = 0 \;\Rightarrow\; x''(0)=0$$</div>
+                <div>$$mx'''(0) = k\big(\dot u(0)-\dot x(0)\big) = 0 \;\Rightarrow\; x'''(0)=0$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">2</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">MATLAB <code>dsolve</code> çözümü:</div>
-                <div>$$x(t) = \frac{at^2}{2} - \frac{a}{\omega^2}(1 - \cos\omega t)$$</div>
+                <div class="adim-aciklama">MATLAB <code>dsolve</code> çıktısını iki kesre ayır ve sembolik çözümle eşleştir ($\omega = 120\pi$, $a = 20$):</div>
+                <div>$$x(t) = \frac{7200\pi^2 t^2 + \cos(120\pi t) - 1}{720\pi^2} = \frac{7200\pi^2 t^2}{720\pi^2} - \frac{1 - \cos(120\pi t)}{720\pi^2}$$</div>
+                <div>$$x(t) = \underbrace{10\,t^2}_{\frac{a}{2}t^2} - \underbrace{\frac{1}{720\pi^2}}_{\frac{a}{\omega^2}}\big(1 - \cos 120\pi t\big) = \frac{at^2}{2} - \frac{a}{\omega^2}(1 - \cos\omega t)$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">3</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Maksimum sallanma genliği ($1 - \cos\omega t \in [0, 2]$):</div>
-                <div>$$\text{maks sapma} = \frac{2a}{\omega^2} = \frac{2\cdot 20}{(120\pi)^2} \approx 0{,}000281\text{ m} = 0{,}281\text{ mm}$$</div>
+                <div class="adim-aciklama">Katsayı doğrulaması ve maksimum sapma ($\cos\omega t = -1 \Rightarrow 1 - \cos\omega t = 2$):</div>
+                <div>$$\frac{a}{\omega^2} = \frac{20}{(120\pi)^2} = \frac{20}{14\,400\pi^2} = \frac{1}{720\pi^2} \approx 0{,}00014072\text{ m} = 0{,}141\text{ mm}$$</div>
+                <div>$$\text{maks sapma} = 2\cdot\frac{a}{\omega^2} = \frac{2a}{\omega^2} \approx 0{,}281\text{ mm}$$</div>
               </div>
             </li>
           </ol>
@@ -1368,40 +1412,52 @@
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
           <p><b>Üst grafikte</b> kırmızı çizgi gerçek kafa konumu $x(t)$, mavi kesikli çizgi ideal düzgün hızlanma $at^2/2$. İkisi neredeyse üst üste biniyor çünkü 50 ms'de kafa $25\text{ mm}$ yol alıyor ama sallanma $0{,}28\text{ mm}$. Farkı görmek için <b>alt grafikte</b> $x(t) - at^2/2$ sapmasını ayrı çizdik.</p>
-          <p>Alt grafikte kafa sürekli negatif tarafta, $0$ ile $-0{,}281\text{ mm}$ arasında salınıyor; çünkü motor öne fırlayınca kayış esner ve kafa ideal konumunun <b>gerisinde</b> kalır. Sönümsüz olduğu için genlik sabit; $60\text{ Hz}$'de periyot $16{,}67\text{ ms}$, yani $50\text{ ms}$'de tam 3 salınım var.</p>
-          <p><span class="sahne-not">(grafiği kapat, sağ 3 kart)</span> Bu çözümden üç mühendislik sonucu çıkıyor: <b>1) Serbest salınım genliği:</b> $t_1$ sonunda kuvvet kesilince $A = \frac{2a}{\omega^2}|\sin(\omega t_1/2)|$ — dalga ivmeyle doğru, frekansın karesiyle ters orantılı. <b>2) Input Shaping:</b> $\omega t_1 = 2\pi n$, yani hızlanma süresi periyodun tam katıysa genlik <b>tam sıfır</b> olur! P1S'in baskı öncesi titreyerek yaptığı kalibrasyon tam olarak bu. <b>3) İvme ve hız sınırı:</b> Kalibrasyon olmasa ve en fazla $A_{\text{izin}} = 0{,}02\text{ mm}$ dalgaya izin versek $a_{\max} \approx 1{,}42\text{ m/s}^2$'ye düşer, 100 mm çizgide $377\text{ mm/s}$'yi geçemezdik. P1S'in $20\text{ m/s}^2$'yi kullanabilmesi input shaping sayesinde.</p>
+          <p>Alt grafikte kafa sürekli negatif tarafta, $0$ ile $-0{,}281\text{ mm}$ arasında salınıyor; çünkü motor öne fırlayınca kayış esner ve kafa ideal konumunun <b>gerisinde</b> kalır. Sönümsüz olduğu için genlik sabit; $60\text{ Hz}$'de periyot $T = 1/60 = 16{,}67\text{ ms}$, yani $50\text{ ms}$'de tam 3 salınım var.</p>
+          <p><span class="sahne-not">(grafiği kapat, sağ 3 kart)</span> Şimdi bu çözümden üç mühendislik sonucu çıkarıyoruz:</p>
+          <p><b>1) Serbest salınım genliği nereden geliyor?</b> Denklemimiz lineer olduğu için süperpozisyon kullanabiliriz: $t_1$ anında ivmeyi kesmek, sisteme $t_1$'den itibaren ters yönde $-a$ ivme eklemekle aynıdır. İki sapmayı toplayınca sabit $1$'ler birbirini götürür ve $\frac{a}{\omega^2}[\cos\omega t - \cos\omega(t-t_1)]$ kalır. Buna $\cos\alpha - \cos\beta = -2\sin\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}$ dönüşümünü uygulayınca önündeki katsayıdan genlik <b>$A = \frac{2a}{\omega^2}|\sin(\omega t_1/2)|$</b> çıkar. Yani dalga ivmeyle doğru, frekansın karesiyle ters orantılıdır.</p>
+          <p><b>2) Input Shaping:</b> Bu formülde $\sin(\omega t_1/2)$'yi sıfır yaparsak — yani $\frac{\omega t_1}{2} = n\pi \Rightarrow \omega t_1 = 2\pi n \Rightarrow t_1 = nT$ — hızlanma süresi periyodun tam katı olduğunda salınım genliği <b>tam sıfır</b> olur! Bambu Lab P1S'in baskı öncesi kendi kendine titreyip yaptığı kalibrasyon tam olarak bu.</p>
+          <p><b>3) İvme ve hız sınırı nasıl bulunuyor?</b> Kalibrasyon olmasa en kötü durumda $|\sin| = 1$ olur ve genlik $\frac{2a}{\omega^2}$'dir. Bunun izin verdiğimiz $A_{\text{izin}} = 0{,}02\text{ mm}$ sınırını aşmaması için $\frac{2a}{\omega^2} \le A_{\text{izin}}$ yazarız; buradan $a_{\max} = \frac{A_{\text{izin}}\omega^2}{2} \approx 1{,}42\text{ m/s}^2$ çıkar. $s$ uzunluğundaki bir çizginin yarısında ($s/2$) hızlanıp yarısında ($s/2$) duracağımız için zamansız hız formülünde ($v^2 = 2a\Delta x$) $\Delta x = s/2$ yerine koyunca $2$'ler sadeleşir ve $v = \sqrt{a_{\max} s}$ gelir; yazıcı üst sınırı $500\text{ mm/s}$ olduğu için $v(s) = \min(500,\ \sqrt{a_{\max} s})$ olur. 100 mm çizgide $377\text{ mm/s}$'yi geçemezdik; P1S'in $20\text{ m/s}^2$'yi kullanabilmesi input shaping sayesinde.</p>
         </div>
 
         <div class="tahta-kutu">
-          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Hoca Formüllerin Nereden Geldiğini Sorarsa</div>
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Formüllerin Adım Adım Çıkarımı</div>
           <ol class="tahta-adimlar">
             <li class="tahta-adim">
               <span class="adim-no">1</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">$t &gt; t_1$ serbest salınım (süperpozisyon: $t_1$'de $-a$ eklemek):</div>
+                <div class="adim-aciklama"><b>Süperpozisyon ($t &gt; t_1$):</b> $t_1$'de ivmeyi kesmek, $t_1$'den itibaren $-a$ eklemek demektir. İki sapmayı topla ($-1$ ile $+1$ sadeleşir):</div>
                 <div>$$x_{\text{sapma}}(t) = -\frac{a}{\omega^2}(1 - \cos\omega t) + \frac{a}{\omega^2}\big(1 - \cos\omega(t - t_1)\big) = \frac{a}{\omega^2}\big[\cos\omega t - \cos\omega(t - t_1)\big]$$</div>
-                <div>$$A = \frac{2a}{\omega^2}\left|\sin\frac{\omega t_1}{2}\right|$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">2</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Sıfır dalga şartı (Input Shaping):</div>
-                <div>$$\sin\frac{\omega t_1}{2} = 0 \;\Rightarrow\; \omega t_1 = 2\pi n \;\Rightarrow\; t_1 = n\frac{2\pi}{\omega} = nT$$</div>
+                <div class="adim-aciklama"><b>Fark-çarpım dönüşümü:</b> $\cos\alpha - \cos\beta = -2\sin\!\left(\frac{\alpha+\beta}{2}\right)\sin\!\left(\frac{\alpha-\beta}{2}\right)$ formülünde $\alpha = \omega t$ ve $\beta = \omega(t-t_1)$ yerine koy:</div>
+                <div>$$\frac{\alpha+\beta}{2} = \omega\!\left(t - \frac{t_1}{2}\right),\qquad \frac{\alpha-\beta}{2} = \frac{\omega t_1}{2}$$</div>
+                <div>$$x_{\text{sapma}}(t) = -\underbrace{\frac{2a}{\omega^2}\sin\!\left(\frac{\omega t_1}{2}\right)}_{\text{genlik}}\cdot\sin\!\left(\omega\!\left(t - \frac{t_1}{2}\right)\right) \;\Rightarrow\; \boxed{A = \frac{2a}{\omega^2}\left|\sin\frac{\omega t_1}{2}\right|}$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">3</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">İvme sınırı ($A_{\max} = \frac{2a}{\omega^2} \le A_{\text{izin}}$):</div>
-                <div>$$a_{\max} = \frac{A_{\text{izin}}\,\omega^2}{2} \approx 1{,}42\text{ m/s}^2 \quad (f=60\text{ Hz},\; A_{\text{izin}}=0{,}02\text{ mm})$$</div>
+                <div class="adim-aciklama"><b>Sıfır dalga şartı (Input Shaping):</b> Genliği sıfırla ($\sin u = 0 \Leftrightarrow u = n\pi$, $n = 1, 2, 3\dots$):</div>
+                <div>$$\sin\frac{\omega t_1}{2} = 0 \;\Rightarrow\; \frac{\omega t_1}{2} = n\pi \;\Rightarrow\; \omega t_1 = 2\pi n \;\Rightarrow\; t_1 = n\frac{2\pi}{\omega} = nT$$</div>
+                <div class="adim-alt-not">($f = 60\text{ Hz}$ için bir periyot $T = \frac{1}{f} = \frac{1}{60}\text{ s} \approx 16{,}67\text{ ms}$.)</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">4</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Hız sınırı ($s/2$ hızlan, $s/2$ dur; $v^2 = 2 a_{\max}\cdot\frac{s}{2}$):</div>
-                <div>$$v(s) = \min\!\left(500\text{ mm/s},\ \sqrt{a_{\max}\,s}\right)$$</div>
+                <div class="adim-aciklama"><b>İvme sınırı:</b> En kötü durumda $|\sin| = 1 \Rightarrow A_{\max} = \frac{2a}{\omega^2} \le A_{\text{izin}}$ yaz, $a$'yı yalnız bırak ve sayıları koy ($A_{\text{izin}} = 2\times 10^{-5}\text{ m}$, $\omega = 120\pi$):</div>
+                <div>$$a_{\max} = \frac{A_{\text{izin}}\,\omega^2}{2} = \frac{2\times 10^{-5}\cdot (120\pi)^2}{2} = 10^{-5}\cdot 142\,122 \approx 1{,}42\text{ m/s}^2$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">5</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama"><b>Hız sınırı:</b> $s$ uzunluğunda çizgide $s/2$ hızlanıp $s/2$ durur. $v^2 = v_0^2 + 2a\Delta x$ denkleminde $v_0 = 0$, $a = a_{\max}$, $\Delta x = s/2$ yerine koy:</div>
+                <div>$$v^2 = 2 a_{\max}\cdot\frac{s}{2} = a_{\max}\,s \;\Rightarrow\; v = \sqrt{a_{\max}\,s} \;\Rightarrow\; v(s) = \min\!\left(500\text{ mm/s},\ \sqrt{a_{\max}\,s}\right)$$</div>
+                <div class="adim-alt-not">Örnek ($s = 100\text{ mm} = 0{,}1\text{ m}$): $v = \sqrt{1{,}42 \times 0{,}1} \approx 0{,}377\text{ m/s} = 377\text{ mm/s}$.</div>
               </div>
             </li>
           </ol>
@@ -1482,56 +1538,66 @@
           </div>
         </header>
 
+        <div class="soz-kutu">
+          <div class="blok-etiket">Ağızdan Çıkacak Söz (Tahtada Anlatırken)</div>
+          <p>Denklemimiz 4. mertebe, sabit katsayılı ve homojen değil; o yüzden çözüm iki parça: <b>genel çözüm = homojen çözüm ($x_h$) + özel çözüm ($x_p$)</b>.</p>
+          <p><b>1. adımda</b> sağ tarafı sıfır yapıp $x = e^{rt}$ deniyoruz. Türevleri ($x'' = r^2 e^{rt}$, $x^{(4)} = r^4 e^{rt}$) denklemde yerine koyunca $e^{rt}$ sıfır olamayacağı için karakteristik denklem $r^4 + \omega^2 r^2 = 0$ kalır. $r^2$ parantezine alınca $r^2(r^2+\omega^2)=0$: ilk çarpandan $r=0$ <b>iki katlı kök</b> çıkar (katlı kök kuralıyla $C_1 + C_2 t$), ikinci çarpandan $r^2 = -\omega^2 \Rightarrow r = \pm i\omega$ <b>karmaşık kök</b> çıkar ($\alpha=0, \beta=\omega$ olduğu için $C_3\cos\omega t + C_4\sin\omega t$).</p>
+          <p><b>2. adımda</b> sağ taraf sabit ($\omega^2 a$) olduğu için belirsiz katsayılarla normalde $x_p = A$ denerdik. Ama sabit $x_h$'de $C_1$ olarak zaten var; $t$ ile çarpıp $At$ yapsak o da $C_2 t$ olarak var. Bu yüzden çakışma kuralı gereği bir daha $t$ ile çarpıp <b>$x_p = At^2$</b> alıyoruz. Türevlerini ($x_p''=2A$, $x_p^{(4)}=0$) ana denklemde yerine koyunca $\omega^2(2A) = \omega^2 a$'dan $\omega^2$'ler sadeleşir ve $A = a/2$, yani $x_p = \frac{at^2}{2}$ bulunur.</p>
+          <p><b>3. ve 4. adımda</b> $x_h$ ile $x_p$'yi toplayıp genel çözümü yazıyoruz. 4 sabiti bulmak için genel çözümün 1., 2. ve 3. türevlerini tek tek alıp hepsinde $t=0$ koyuyoruz ($\sin 0 = 0$, $\cos 0 = 1$). Önce 3. türevden doğrudan $C_4 = 0$, 2. türevden doğrudan $C_3 = \frac{a}{\omega^2}$ çıkıyor. Bunları ilk iki denklemde geri yerine koyunca $C_2 = 0$ ve $C_1 = -\frac{a}{\omega^2}$ bulunur.</p>
+          <p><b>Son adımda</b> bulduğumuz 4 sabiti genel çözümde yerine yazıp $\frac{a}{\omega^2}$ parantezine alınca MATLAB ile birebir aynı sonuç çıkar: $x(t) = \frac{at^2}{2} - \frac{a}{\omega^2}(1 - \cos\omega t)$.</p>
+        </div>
+
         <div class="tahta-kutu">
-          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Sabit Katsayılı 4. Mertebe ODE</div>
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Tek Tek Yerine Koyma</div>
           <div class="tahta-alt-not">
-            <b>Denklem:</b> $x^{(4)} + \omega^2\ddot x = \omega^2 a$, şartlar $x(0)=x'(0)=x''(0)=x'''(0)=0$.
+            <b>Denklem:</b> $x^{(4)} + \omega^2\ddot x = \omega^2 a$, başlangıç şartları: $x(0)=0,\; x'(0)=0,\; x''(0)=0,\; x'''(0)=0$.
           </div>
           <ol class="tahta-adimlar">
             <li class="tahta-adim">
               <span class="adim-no">1</span>
               <div class="adim-ic">
-                <div class="adim-aciklama"><b>Adım 1 — Homojen çözüm ($x_h$, karakteristik denklem):</b> Sağ tarafı $0$ yap, $x = e^{rt}$ dene:</div>
-                <div>$$r^4 + \omega^2 r^2 = 0 \;\Rightarrow\; r^2(r^2 + \omega^2) = 0$$</div>
+                <div class="adim-aciklama"><b>Adım 1 — Homojen çözüm ($x_h$):</b> Sağ tarafı $0$ yap, $x = e^{rt}$ al ($x''=r^2 e^{rt}$, $x^{(4)}=r^4 e^{rt}$) ve denklemde yerine koy:</div>
+                <div>$$(r^4 + \omega^2 r^2)e^{rt} = 0 \;\xrightarrow{e^{rt}\ne 0}\; r^2(r^2 + \omega^2) = 0$$</div>
                 <div class="adim-alt-not">
-                  • $r_{1,2} = 0$ (iki katlı kök): $1$ ve $t$ gelir $\Rightarrow C_1 + C_2 t$<br>
-                  • $r_{3,4} = \pm i\omega$ (karmaşık kök, $\alpha=0, \beta=\omega$): $\Rightarrow C_3\cos\omega t + C_4\sin\omega t$
+                  • $r^2 = 0 \Rightarrow r_{1,2} = 0$ (iki katlı kök): $e^{0t}=1$ ve $t e^{0t}=t \;\Rightarrow\; C_1 + C_2 t$<br>
+                  • $r^2 + \omega^2 = 0 \Rightarrow r_{3,4} = 0 \pm i\omega$ ($\alpha=0,\ \beta=\omega$): $e^{0t}(C_3\cos\omega t + C_4\sin\omega t)$
                 </div>
-                <div>$$x_h = C_1 + C_2 t + C_3\cos\omega t + C_4\sin\omega t$$</div>
+                <div>$$x_h(t) = C_1 + C_2 t + C_3\cos\omega t + C_4\sin\omega t$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">2</span>
               <div class="adim-ic">
-                <div class="adim-aciklama"><b>Adım 2 — Özel çözüm ($x_p$, belirsiz katsayılar + çakışma kuralı):</b> Sağ taraf sabit ($\omega^2 a$), normalde $x_p = A$ denenir. Ama sabit $x_h$'de var ($C_1$), $t$ ile çarp $\to At$ o da var ($C_2 t$), bir kez daha $t$ ile çarp $\to x_p = At^2$ (kök $0$ iki katlı olduğu için $t^2$).</div>
-                <div>$$x_p = At^2 \;\Rightarrow\; x_p'' = 2A,\; x_p^{(4)} = 0 \;\Rightarrow\; \omega^2(2A) = \omega^2 a \;\Rightarrow\; A = \frac{a}{2} \;\Rightarrow\; x_p = \frac{at^2}{2}$$</div>
+                <div class="adim-aciklama"><b>Adım 2 — Özel çözüm ($x_p$, belirsiz katsayılar + çakışma kuralı):</b> Sağ taraf sabit $\to A$ dene (çakışır: $C_1$) $\to At$ dene (çakışır: $C_2 t$) $\to x_p = At^2$ al. Türevleri alıp ana denklemde yerine koy:</div>
+                <div>$$x_p = At^2 \;\Rightarrow\; x_p' = 2At,\quad x_p'' = 2A,\quad x_p''' = 0,\quad x_p^{(4)} = 0$$</div>
+                <div>$$0 + \omega^2(2A) = \omega^2 a \;\xrightarrow{\div 2\omega^2}\; A = \frac{a}{2} \;\Rightarrow\; x_p(t) = \frac{at^2}{2}$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">3</span>
               <div class="adim-ic">
-                <div class="adim-aciklama"><b>Adım 3 — Genel çözüm:</b></div>
+                <div class="adim-aciklama"><b>Adım 3 — Genel çözüm ($x = x_p + x_h$):</b></div>
                 <div>$$x(t) = \frac{at^2}{2} + C_1 + C_2 t + C_3\cos\omega t + C_4\sin\omega t$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">4</span>
               <div class="adim-ic">
-                <div class="adim-aciklama"><b>Adım 4 — Türevleri yaz ve $t=0$ koy:</b></div>
+                <div class="adim-aciklama"><b>Adım 4 — Üç türevi tek tek al ve hepsinde $t=0$ koy ($\sin 0 = 0,\ \cos 0 = 1$):</b></div>
                 <div class="adim-alt-not">
-                  • $x(0) = C_1 + C_3 = 0$<br>
-                  • $x'(t) = at + C_2 - C_3\omega\sin\omega t + C_4\omega\cos\omega t \;\Rightarrow\; x'(0) = C_2 + \omega C_4 = 0$<br>
-                  • $x''(t) = a - C_3\omega^2\cos\omega t - C_4\omega^2\sin\omega t \;\Rightarrow\; x''(0) = a - \omega^2 C_3 = 0 \;\Rightarrow\; C_3 = \dfrac{a}{\omega^2}$<br>
-                  • $x'''(t) = C_3\omega^3\sin\omega t - C_4\omega^3\cos\omega t \;\Rightarrow\; x'''(0) = -\omega^3 C_4 = 0 \;\Rightarrow\; C_4 = 0$<br>
-                  • Geri yerine koy: $C_2 = 0$, $C_1 = -\dfrac{a}{\omega^2}$.
+                  • <b>Kendisi:</b> $x(0) = 0 + C_1 + 0 + C_3(1) + C_4(0) = 0 \;\Rightarrow\; C_1 + C_3 = 0 \quad \text{(I)}$<br>
+                  • <b>1. türev:</b> $x'(t) = at + C_2 - C_3\omega\sin\omega t + C_4\omega\cos\omega t \;\xrightarrow{t=0}\; C_2 + \omega C_4 = 0 \quad \text{(II)}$<br>
+                  • <b>2. türev:</b> $x''(t) = a - C_3\omega^2\cos\omega t - C_4\omega^2\sin\omega t \;\xrightarrow{t=0}\; a - \omega^2 C_3 = 0 \;\Rightarrow\; \mathbf{C_3 = \dfrac{a}{\omega^2}} \quad \text{(III)}$<br>
+                  • <b>3. türev:</b> $x'''(t) = C_3\omega^3\sin\omega t - C_4\omega^3\cos\omega t \;\xrightarrow{t=0}\; -\omega^3 C_4 = 0 \;\Rightarrow\; \mathbf{C_4 = 0} \quad \text{(IV)}$<br>
+                  • <b>Geri yerine koy:</b> $C_4 = 0$'ı (II)'de yaz $\Rightarrow \mathbf{C_2 = 0}$; $\;C_3 = \dfrac{a}{\omega^2}$'yi (I)'de yaz $\Rightarrow C_1 + \dfrac{a}{\omega^2} = 0 \Rightarrow \mathbf{C_1 = -\dfrac{a}{\omega^2}}$.
                 </div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">5</span>
               <div class="adim-ic">
-                <div class="adim-aciklama"><b>Adım 5 — Sonuç (MATLAB ile birebir aynı):</b></div>
-                <div>$$\boxed{x(t) = \frac{at^2}{2} - \frac{a}{\omega^2}(1 - \cos\omega t)}$$</div>
+                <div class="adim-aciklama"><b>Adım 5 — Sabitleri genel çözümde yerine koy ve $-\dfrac{a}{\omega^2}$ parantezine al:</b></div>
+                <div>$$x(t) = \frac{at^2}{2} - \frac{a}{\omega^2} + 0\cdot t + \frac{a}{\omega^2}\cos\omega t + 0\cdot\sin\omega t = \boxed{\frac{at^2}{2} - \frac{a}{\omega^2}(1 - \cos\omega t)}$$</div>
               </div>
             </li>
           </ol>
