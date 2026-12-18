@@ -526,6 +526,8 @@ function initDeck() {
   const counter = $('#slide-counter');
   const btnPrev = $('#btn-prev');
   const btnNext = $('#btn-next');
+  const edgePrev = $('#edge-prev');
+  const edgeNext = $('#edge-next');
   const btnFs = $('#btn-fs');
 
   function goTo(n, pushHash = true) {
@@ -539,6 +541,8 @@ function initDeck() {
     counter.textContent = `${idx} / ${TOTAL_SLIDES}`;
     btnPrev.disabled = idx === 1;
     btnNext.disabled = idx === TOTAL_SLIDES;
+    if (edgePrev) edgePrev.disabled = idx === 1;
+    if (edgeNext) edgeNext.disabled = idx === TOTAL_SLIDES;
 
     if (pushHash && location.hash !== '#' + idx) {
       history.replaceState(null, '', '#' + idx);
@@ -568,6 +572,8 @@ function initDeck() {
 
   btnPrev.addEventListener('click', () => goTo(currentSlide - 1));
   btnNext.addEventListener('click', () => goTo(currentSlide + 1));
+  edgePrev?.addEventListener('click', () => goTo(currentSlide - 1));
+  edgeNext?.addEventListener('click', () => goTo(currentSlide + 1));
   pills.forEach(p => p.addEventListener('click', () => goTo(+p.dataset.go)));
   $('#logo-home').addEventListener('click', e => { e.preventDefault(); goTo(1); });
   btnFs.addEventListener('click', toggleFs);
