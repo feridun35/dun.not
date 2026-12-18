@@ -1480,7 +1480,7 @@
           <p><b>1. Grafik (Konum $x(t)$):</b> Kırmızı çizgi gerçek kafa konumu, mavi kesikli çizgi ideal düzgün hızlanma $at^2/2$. 50 ms'de kafa $25\text{ mm}$ yol alırken sallanma $0{,}28\text{ mm}$ olduğu için iki eğri neredeyse üst üste biniyor.</p>
           <p><b>2. Grafik (Hız $v(t)$):</b> Türevini alınca sallanma net görünüyor — gerçek hız, ideal $at$ doğrusunun etrafında $\pm 53\text{ mm/s}$ dalgalanıyor; yani kafa bir hızlanıp bir yavaşlayarak ilerliyor.</p>
           <p><b>3. Grafik (İvme $\ddot x(t)$):</b> En çarpıcı grafik bu. Motor sistemi ortalama $a = 20\text{ m/s}^2$ ile itiyor ama kayış esnek olduğu için kafanın gerçek ivmesi $0$ ile <b>$2a = 40\text{ m/s}^2$</b> arasında vuruntu yiyor (kırbaç etkisi). $60\text{ Hz}$'de periyot $16{,}67\text{ ms}$, yani $50\text{ ms}$'de tam 3 salınım var.</p>
-          <p><span class="sahne-not">(grafiği kapat, sağ 3 kutu)</span> Peki bu sallanma yazıcının <b>maksimum hızını</b> nasıl sınırlar? Çözümümüzdeki sapma terimi $-\frac{a}{\omega^2}(1 - \cos\omega t)$. $\cos\omega t$ en küçük $-1$ olabileceği için en büyük sapma doğrudan <b>$\Delta x_{\max} = \frac{2a}{\omega^2} \approx 0{,}281\text{ mm}$</b>'dir. Duvarda en fazla $A_{\text{izin}} = 0{,}02\text{ mm}$ dalgaya izin verirsek $a$'yı yalnız bırakırız: <b>$a_{\max} = \frac{A_{\text{izin}}\omega^2}{2} \approx 1{,}42\text{ m/s}^2$</b>. $100\text{ mm}$ uzunluğunda bir duvarın yarısında hızlanıp yarısında duracağımız için $v^2 = 2a_{\max}\cdot\frac{s}{2}$'den <b>$v_{\max} = \sqrt{a_{\max} s} \approx 377\text{ mm/s}$</b> çıkar. Gerçek P1S'in $20\text{ m/s}^2$'ye çıkabilmesi ise baskı öncesi yaptığı titreşim kalibrasyonu (yazılımsal bastırma) sayesindedir.</p>
+          <p><span class="sahne-not">(grafiği kapat, sağ 3 kutu)</span> Peki bu sallanma yazıcının <b>maksimum hızını</b> nasıl sınırlar? Gerçek kafa konumu $x(t)$ ile kayış hiç esnemeseydi olması gereken ideal konum $x_{\text{ideal}} = \frac{at^2}{2}$ arasındaki farka <b>sapma ($\Delta x$)</b> diyoruz: $\Delta x(t) = x(t) - \frac{at^2}{2} = -\frac{a}{\omega^2}(1 - \cos\omega t)$. $\cos\omega t$ en küçük $-1$ olabileceği için en büyük sapma <b>$\Delta x_{\max} = \frac{2a}{\omega^2} \approx 0{,}281\text{ mm}$</b> çıkar. Baskı duvarında gözle görünmeyecek kadar küçük, izin verdiğimiz en büyük dalga sınırını $A_{\text{izin}} = 0{,}02\text{ mm}$ (20 mikron) seçip $\frac{2a}{\omega^2} \le A_{\text{izin}}$ yazarak $a$'yı yalnız bırakırız: <b>$a_{\max} = \frac{A_{\text{izin}}\omega^2}{2} \approx 1{,}42\text{ m/s}^2$</b>. $100\text{ mm}$ uzunluğunda bir duvarın yarısında ($s/2$) hızlanıp yarısında ($s/2$) duracağımız için $v^2 = 2a_{\max}\cdot\frac{s}{2}$'den <b>$v_{\max} = \sqrt{a_{\max} s} \approx 377\text{ mm/s}$</b> çıkar. Gerçek P1S'in $20\text{ m/s}^2$'ye çıkabilmesi ise baskı öncesi yaptığı titreşim kalibrasyonu (yazılımsal bastırma) sayesindedir.</p>
         </div>
 
         <div class="tahta-kutu">
@@ -1489,14 +1489,14 @@
             <li class="tahta-adim">
               <span class="adim-no">1</span>
               <div class="adim-ic">
-                <div class="adim-aciklama"><b>Maksimum sapma</b> ($x(t)$'de $\cos\omega t = -1 \Rightarrow 1 - \cos\omega t = 2$):</div>
-                <div>$$\Delta x_{\max} = \frac{2a}{\omega^2} = \frac{2\cdot 20}{(120\pi)^2} \approx 0{,}281\text{ mm}$$</div>
+                <div class="adim-aciklama"><b>Sapma tanımı ve maksimum sapma</b> (gerçek konum $-$ ideal konum, $\cos\omega t = -1 \Rightarrow 1 - \cos\omega t = 2$):</div>
+                <div>$$\Delta x(t) = x(t) - \frac{at^2}{2} = -\frac{a}{\omega^2}(1 - \cos\omega t) \;\Rightarrow\; \Delta x_{\max} = \frac{2a}{\omega^2} = \frac{2\cdot 20}{(120\pi)^2} \approx 0{,}281\text{ mm}$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">2</span>
               <div class="adim-ic">
-                <div class="adim-aciklama"><b>İzin verilen maksimum ivme</b> ($\frac{2a}{\omega^2} \le A_{\text{izin}} = 0{,}02\text{ mm}$):</div>
+                <div class="adim-aciklama"><b>İzin verilen maksimum ivme</b> ($A_{\text{izin}} = 0{,}02\text{ mm}$ dalga kalite sınırı; $\frac{2a}{\omega^2} \le A_{\text{izin}}$'den $a$'yı yalnız bırak):</div>
                 <div>$$a_{\max} = \frac{A_{\text{izin}}\,\omega^2}{2} = \frac{2\times 10^{-5}\cdot(120\pi)^2}{2} \approx 1{,}42\text{ m/s}^2$$</div>
               </div>
             </li>
