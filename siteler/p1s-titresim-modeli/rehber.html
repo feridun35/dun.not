@@ -761,8 +761,8 @@
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p>Hocam, arkadaşlar merhaba. Biz 3D yazıcılarda, özel olarak Bambu Lab P1S'te çok bilinen bir mühendislik problemini modelledik: <b>Köşede duran yazıcı kafası neden sallanır ve bu sallanma yazıcının ulaşabileceği hızı nasıl sınırlar?</b></p>
-          <p>Ekrandaki animasyonda üstten bakıyoruz. Motor kayışı çekiyor, kafa geliyor ve köşede motor aniden duruyor. Ama bakın: motor durduğu hâlde kafa durmuyor, birkaç kez ileri-geri sallanıp ideal duvarın dışına taşıyor. Bunun tek sebebi aradaki kayışın tamamen rijit değil, çok sert de olsa bir <b>yay gibi esnemesi</b>.</p>
+          <p>Hocam, arkadaşlar merhaba. Biz 3D yazıcılarda, Bambu Lab P1S'te çok bilinen bir mühendislik problemini modelledik: <b>Köşede duran yazıcı kafası neden sallanır ve bu sallanma yazıcının ulaşabileceği hızı nasıl sınırlar?</b></p>
+          <p>Ekrandaki animasyonda motor kayışı çekiyor, kafa geliyor ve köşede motor aniden duruyor. Motor durduğu hâlde kafa durmuyor, birkaç kez ileri-geri sallanıp ideal duvarın dışına taşıyor. Bunun sebebi aradaki kayışın tamamen rijit değil, bir <b>yay gibi esnemesi</b>.</p>
         </div>
 
         <div class="tahta-yok">Tahta: yazılacak işlem yok</div>
@@ -800,10 +800,9 @@
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p>Peki bu olay gerçekte nasıl görünüyor?</p>
-          <p><b>Solda</b> yazıcının kullandığı GT2 6 mm kayışın kesiti var. Dışı kauçuk, içinde cam elyafı teller var. Çektiğimizde gözle göremeyeceğimiz kadar, mikron seviyesinde uzuyor — yani küçük ama çok sert bir yay.</p>
-          <p><b>Ortada</b> şematik olarak görüyorsunuz: kafa köşeye gelip yön değiştirirken durduğu anda sallanıyor ve plastik akmaya devam ettiği için duvarda bu dalgalar kalıyor. Buna 3D baskıda <b>ringing</b> diyoruz.</p>
-          <p><b>Sağda</b> gerçek bir 3D baskı testi var <span class="sahne-not">(fotoğrafa tıkla, büyüt)</span>. Bu testte yukarı çıktıkça yazıcının ivmesi artırılıyor. Aşağıda duvar temizken yukarı çıktıkça köşenin hemen yanındaki dalgaların nasıl büyüdüğünü net görüyoruz. Yani burada suçlu sabit hız değil, <b>köşedeki ani ivme</b>.</p>
+          <p><b>Solda</b> yazıcının kullandığı GT2 6 mm kayışın kesiti var. Dışı kauçuk, içinde cam elyafı teller var. Çektiğimizde gözle göremeyeceğimiz kadar uzuyor — yani küçük ama çok sert bir yay.</p>
+          <p><b>Ortada</b> kafa köşeye gelip yön değiştirirken durduğu anda sallanıyor ve plastik akmaya devam ettiği için duvarda bu dalgalar kalıyor. Buna 3D baskıda <b>ringing</b> diyoruz.</p>
+          <p><b>Sağda</b> gerçek bir 3D baskı testi var <span class="sahne-not">(fotoğrafa tıkla, büyüt)</span>. Yukarı çıktıkça yazıcının ivmesi artırılıyor. Aşağıda duvar temizken yukarı çıktıkça köşenin hemen yanındaki dalgaların nasıl büyüdüğünü net görüyoruz. Yani burada suçlu sabit hız değil, <b>köşedeki ani ivme</b>.</p>
         </div>
 
         <div class="tahta-kutu">
@@ -847,8 +846,8 @@
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
           <p>Bambu Lab P1S klasik Kartezyen değil, <b>CoreXY</b> mekanizmalı bir yazıcı. Yani bir motor X'i, diğer motor Y'yi sürmüyor; iki motor tek bir kayış ağına bağlı.</p>
-          <p>Sağdaki üç kurala bakarsak: <b>Tek motor</b> dönerse kafa 45 derece <b>çapraz</b> gider. <b>İki motor aynı yöne</b> dönerse Y köprüsü sabit kalır, yalnız kafa <b>saf X</b> ekseninde kayar. <b>İki motor ters yöne</b> dönerse köprü kafayla birlikte <b>saf Y</b> ekseninde hareket eder.</p>
-          <p>Biz modelde en temiz ve en sert durum olan <b>saf X hareketini</b> alıyoruz. İki motor aynı yöne eşzamanlı döndüğü için bunları <b>tek bir eşdeğer motor</b> gibi düşünebiliyoruz; yalnız torku ve rotor ataletini iki motorun toplamı olarak alıyoruz.</p>
+          <p><b>Tek motor</b> dönerse kafa 45 derece <b>çapraz</b> gider. <b>İki motor aynı yöne</b> dönerse Y köprüsü sabit kalır, yalnız kafa <b>saf X</b> ekseninde kayar. <b>İki motor ters yöne</b> dönerse köprü kafayla birlikte <b>saf Y</b> ekseninde hareket eder.</p>
+          <p>Biz modelde <b>saf X hareketini</b> alıyoruz. İki motor aynı yöne eşzamanlı döndüğü için bunları <b>tek bir eşdeğer motor</b> gibi düşünebiliyoruz; yalnız torku ve rotor ataletini iki motorun toplamı olarak alıyoruz.</p>
         </div>
 
         <div class="tahta-yok">Tahta: yazılacak işlem yok</div>
@@ -886,7 +885,6 @@
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p>Ders boyunca izlediğimiz 8 duraklı modelleme sırasını burada iki adımda özetledik:</p>
           <p><b>İlk dört durakta</b> gerçek yazıcıyı fiziksel modele indiriyoruz: sistemi sadeleştirip varsayımları koyuyoruz, sonra küçük parça ($dx$ dilimi) ve üç temel yasayla — Newton, Hooke ve Tork — hareket denklemlerini yazıyoruz.</p>
           <p><b>Son dört durakta</b> bu denklemleri birleştirip <b>4. mertebe</b> bir diferansiyel denklem çıkarıyoruz, 4 başlangıç şartını yazıp <b>MATLAB'da <code>dsolve</code> ve <code>diff</code></b> ile harfli konum, hız ve ivme çözümlerini alıyoruz. En sonunda da 3'lü grafiklerden ve çözümden maksimum ivme ile maksimum hız sınırını yorumlayacağız.</p>
           <p><b>Pas verme:</b> Şimdi arkadaşım gerçek yazıcıyı ideal iki kütleli modele nasıl sadeleştirdiğimizi anlatacak.</p>
@@ -1333,10 +1331,10 @@
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p>Denklemimiz <b>4. mertebe</b> olduğu için genel çözümde 4 bilinmeyen sabit ($C_1, C_2, C_3, C_4$) çıkar. Tek bir çözüm bulabilmek için mecburen <b>4 başlangıç şartına</b> ihtiyacımız var: $x(0)$, $x'(0)$, $x''(0)$ ve $x'''(0)$.</p>
-          <p><b>İlk ikisi doğrudan durgunluktan gelir:</b> $x(0) = 0$ kafa başlangıç noktasında, $x'(0) = 0$ kafa başta durgun.</p>
-          <p><b>Üçüncü şart ($x''(0)=0$) kafanın Newton denkleminden çıkar:</b> Kafa denklemimiz $m\ddot x = k(u - x)$ idi. $t=0$ anında motor da kafa da sıfırda ($u(0)=x(0)=0$), yani kayış henüz fazladan <b>uzamamış</b>. Kafayı çeken kuvvet sıfır olduğu için ivme de sıfırdır: $x''(0) = 0$.</p>
-          <p><b>Dördüncü şart ($x'''(0)=0$) aynı denklemin bir kez türevini alınca çıkar:</b> $m\ddot x = k(u - x)$ denkleminin iki tarafının zamana göre türevini alırsak $m x''' = k(\dot u - \dot x)$ olur. Sağ taraf motorun hızı eksi kafanın hızı, yani kayışın uzama hızıdır. Başta motor da kafa da durgun olduğu için ($\dot u(0)=\dot x(0)=0$) kayış henüz <b>uzamıyor</b>; dolayısıyla $x'''(0) = 0$ çıkar.</p>
+          <p>Denklemimiz <b>4. mertebe</b> olduğu için <b>4 başlangıç şartına</b> ihtiyacımız var: $x(0)$, $x'(0)$, $x''(0)$ ve $x'''(0)$.</p>
+          <p><b>İlk ikisi doğrudan durgunluktan gelir:</b> $x(0) = 0$ başlangıç konumu, $x'(0) = 0$ kafa başta durgun.</p>
+          <p><b>Üçüncü şart kafanın Newton denkleminden çıkar:</b> Kafa denklemimiz $m\ddot x = k(u - x)$ idi. $t=0$ anında motor da kafa da sıfırda ($u(0)=x(0)=0$), yani kayış henüz fazladan <b>uzamamış</b>; dolayısıyla $x''(0) = 0$.</p>
+          <p><b>Dördüncü şart aynı denklemin bir kez türevini alınca çıkar:</b> $m\ddot x = k(u - x)$ denkleminin zamana göre türevini alırsak $m x''' = k(\dot u - \dot x)$ olur. Sağ taraf motorun hızı eksi kafanın hızı, yani kayışın uzama hızıdır. Başta motor da kafa da durgun olduğu için ($\dot u(0)=\dot x(0)=0$) kayış henüz <b>uzamıyor</b>; dolayısıyla $x'''(0) = 0$ çıkar.</p>
         </div>
 
         <div class="tahta-kutu">
@@ -1404,8 +1402,8 @@
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p>Şimdi 4. mertebe denklemimizi ve 4 başlangıç şartımızı derste gördüğümüz MATLAB komutlarıyla çözüyoruz <span class="sahne-not">(kodu büyüt)</span>.</p>
-          <p><b>İlk blokta harfli (sembolik) çözüm yapıyoruz:</b> <code>syms t a w positive</code> ile zaman, ortak ivme ve açısal frekansı pozitif sembolik değişken tanımlıyoruz — <code>positive</code> dememizin sebebi MATLAB'ın çözümü karmaşık üstel yerine doğrudan <code>cos</code> ve <code>sin</code> olarak vermesi. Ardından <b><code>dsolve</code></b> ile denklemi çözüp <b>konum $x(t)$</b>'yi buluyoruz. Hemen altında <code>v = diff(x, t)</code> ile 1. türevden <b>hız $v(t)$</b>'yi, <code>ivme = diff(v, t)</code> ile 2. türevden <b>ivme $\ddot x(t)$</b>'yi doğrudan MATLAB'a hesaplattırıyoruz.</p>
+          <p>Şimdi 4. mertebe denklemimizi MATLAB komutlarıyla çözüyoruz <span class="sahne-not">(kodu büyüt)</span>.</p>
+          <p><b>İlk blokta harfli (sembolik) çözüm yapıyoruz:</b> <code>syms t a w positive</code> ile zaman, ortak ivme ve açısal frekansı pozitif sembolik değişken tanımlıyoruz — <code>positive</code> dememizin sebebi MATLAB'ın çözümü karmaşık üstel yerine doğrudan <code>cos</code> ve <code>sin</code> olarak vermesi. Ardından <b><code>dsolve</code></b> ile denklemi çözüp <b>konum $x(t)$</b>'yi buluyoruz. Hemen altında <code>v = diff(x, t)</code> ile 1. türevden <b>hız $v(t)$</b>'yi, <code>ivme = diff(v, t)</code> ile 2. türevden <b>ivme $\ddot x(t)$</b>'yi MATLAB'a hesaplattırıyoruz.</p>
           <p><b>İkinci blokta sayıları koyuyoruz:</b> Bambu Lab P1S için $a = 20\text{ m/s}^2$, $f = 60\text{ Hz}$ ($\omega = 2\pi\cdot 60$) ve 0–50 ms zaman aralığını verip <code>double(subs(...))</code> ile <code>x</code>, <code>v</code> ve <code>ivme</code>'yi sayısallaştırıyoruz; sonra <code>subplot(3,1,...)</code> ile alt alta 3 grafik çizdiriyoruz. En altta da $0{,}02\text{ mm}$ dalga sınırından <code>a_max = 1.42 m/s²</code> ve 100 mm duvar için <code>v_max = 377 mm/s</code> çıkıyor.</p>
         </div>
 
@@ -1480,9 +1478,9 @@
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
           <p><b>1. Grafik (Konum $x(t)$):</b> Kırmızı çizgi gerçek kafa konumu, mavi kesikli çizgi ideal düzgün hızlanma $at^2/2$. 50 ms'de kafa $25\text{ mm}$ yol alırken sallanma $0{,}28\text{ mm}$ olduğu için iki eğri neredeyse üst üste biniyor.</p>
-          <p><b>2. Grafik (Hız $v(t)$):</b> Türevini alınca sallanma net görünüyor — gerçek hız, ideal $at$ doğrusunun etrafında $\pm 53\text{ mm/s}$ dalgalanıyor; yani kafa bir hızlanıp bir yavaşlayarak ilerliyor.</p>
-          <p><b>3. Grafik (İvme $\ddot x(t)$):</b> En çarpıcı grafik bu. Motor sistemi ortalama $a = 20\text{ m/s}^2$ ile itiyor ama kayış esnek olduğu için kafanın gerçek ivmesi $0$ ile <b>$2a = 40\text{ m/s}^2$</b> arasında vuruntu yiyor (kırbaç etkisi). $60\text{ Hz}$'de periyot $16{,}67\text{ ms}$, yani $50\text{ ms}$'de tam 3 salınım var.</p>
-          <p><span class="sahne-not">(grafiği kapat, sağ 3 kutu)</span> Peki bu sallanma yazıcının <b>maksimum hızını</b> nasıl sınırlar? Gerçek kafa konumu $x(t)$ ile kayış hiç esnemeseydi olması gereken ideal konum $x_{\text{ideal}} = \frac{at^2}{2}$ arasındaki farka <b>sapma ($\Delta x$)</b> diyoruz: $\Delta x(t) = x(t) - \frac{at^2}{2} = -\frac{a}{\omega^2}(1 - \cos\omega t)$. $\cos\omega t$ en küçük $-1$ olabileceği için en büyük sapma <b>$\Delta x_{\max} = \frac{2a}{\omega^2} \approx 0{,}281\text{ mm}$</b> çıkar. Baskı duvarında gözle görünmeyecek kadar küçük, izin verdiğimiz en büyük dalga sınırını $A_{\text{izin}} = 0{,}02\text{ mm}$ (20 mikron) seçip $\frac{2a}{\omega^2} \le A_{\text{izin}}$ yazarak $a$'yı yalnız bırakırız: <b>$a_{\max} = \frac{A_{\text{izin}}\omega^2}{2} \approx 1{,}42\text{ m/s}^2$</b>. $100\text{ mm}$ uzunluğunda bir duvarın yarısında ($s/2$) hızlanıp yarısında ($s/2$) duracağımız için $v^2 = 2a_{\max}\cdot\frac{s}{2}$'den <b>$v_{\max} = \sqrt{a_{\max} s} \approx 377\text{ mm/s}$</b> çıkar. Gerçek P1S'in $20\text{ m/s}^2$'ye çıkabilmesi ise baskı öncesi yaptığı titreşim kalibrasyonu (yazılımsal bastırma) sayesindedir.</p>
+          <p><b>2. Grafik (Hız $v(t)$):</b> Türevini alınca sallanma net görünüyor — gerçek hız, ideal hızın etrafında dalgalanıyor; yani kafa bir hızlanıp bir yavaşlayarak ilerliyor.</p>
+          <p><b>3. Grafik (İvme $\ddot x(t)$):</b> Motor sistemi ortalama $a = 20\text{ m/s}^2$ ile itiyor ama kayış esnek olduğu için kafanın gerçek ivmesi $0$ ile <b>$2a = 40\text{ m/s}^2$</b> arasında vuruntu yiyor. $60\text{ Hz}$'de periyot $16{,}67\text{ ms}$, yani $50\text{ ms}$'de tam 3 salınım var.</p>
+          <p><span class="sahne-not">(grafiği kapat, sağ 3 kutu)</span> Peki bu sallanma yazıcının <b>maksimum hızını</b> nasıl sınırlar? Gerçek kafa konumu $x(t)$ ile ideal konum $x_{\text{ideal}} = \frac{at^2}{2}$ arasındaki farka <b>sapma ($\Delta x$)</b> diyoruz: $\Delta x(t) = x(t) - \frac{at^2}{2} = -\frac{a}{\omega^2}(1 - \cos\omega t)$. $\cos\omega t$ en küçük $-1$ olabileceği için en büyük sapma <b>$\Delta x_{\max} = \frac{2a}{\omega^2} \approx 0{,}281\text{ mm}$</b> çıkar. Gözle görünmeyecek kadar küçük, izin verdiğimiz en büyük dalga sınırını $A_{\text{izin}} = 0{,}02\text{ mm}$ (20 mikron) seçip $\frac{2a}{\omega^2} \le A_{\text{izin}}$ yazarak $a$'yı yalnız bırakırız: <b>$a_{\max} = \frac{A_{\text{izin}}\omega^2}{2} \approx 1{,}42\text{ m/s}^2$</b>. $100\text{ mm}$ uzunluğunda bir duvarın yarısında ($s/2$) hızlanıp yarısında ($s/2$) duracağımız için $v^2 = 2a_{\max}\cdot\frac{s}{2}$'den <b>$v_{\max} = \sqrt{a_{\max} s} \approx 377\text{ mm/s}$</b> çıkar. Gerçek P1S'in $20\text{ m/s}^2$'ye çıkabilmesi ise baskı öncesi yaptığı titreşim kalibrasyonu (yazılımsal bastırma) sayesindedir.</p>
         </div>
 
         <div class="tahta-kutu">
