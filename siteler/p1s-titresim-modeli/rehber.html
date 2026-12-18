@@ -577,14 +577,16 @@
     color: #EFEAE0;
   }
   .adim-aciklama {
-    font-size: 15px;
-    color: #D2D8DE;
-    margin-bottom: 3px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #E8ECF0;
+    margin-bottom: 6px;
   }
   .adim-alt-not {
-    font-size: 14px;
-    color: #B8C1CA;
-    margin-top: 3px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #D2DAE2;
+    margin-top: 5px;
   }
 
   .tahta-yok {
@@ -1484,27 +1486,33 @@
         </div>
 
         <div class="tahta-kutu">
-          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · 3 Satır Maksimum Hız Hesabı</div>
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Maksimum Hız Hesabı (Adım Adım)</div>
           <ol class="tahta-adimlar">
             <li class="tahta-adim">
               <span class="adim-no">1</span>
               <div class="adim-ic">
-                <div class="adim-aciklama"><b>Sapma tanımı ve maksimum sapma</b> (gerçek konum $-$ ideal konum, $\cos\omega t = -1 \Rightarrow 1 - \cos\omega t = 2$):</div>
-                <div>$$\Delta x(t) = x(t) - \frac{at^2}{2} = -\frac{a}{\omega^2}(1 - \cos\omega t) \;\Rightarrow\; \Delta x_{\max} = \frac{2a}{\omega^2} = \frac{2\cdot 20}{(120\pi)^2} \approx 0{,}281\text{ mm}$$</div>
+                <div class="adim-aciklama"><b>Sapma tanımı ve maksimum sapma ($\Delta x_{\max}$):</b> Kayış hiç esnemeseydi kafa $a$ ivmesiyle ideal konum $x_{\text{ideal}}(t) = \frac{at^2}{2}$'de olurdu. MATLAB'ın bulduğu gerçek konum $x(t)$'den ideal konumu çıkarınca <b>sapma $\Delta x(t)$</b> kalır:</div>
+                <div>$$\Delta x(t) = x(t) - x_{\text{ideal}}(t) = \left[\frac{at^2}{2} - \frac{a}{\omega^2}(1 - \cos\omega t)\right] - \frac{at^2}{2} = -\frac{a}{\omega^2}(1 - \cos\omega t)$$</div>
+                <div class="adim-alt-not">$\cos\omega t$ en küçük $-1$ olabileceği için $1 - (-1) = 2$ olur. Büyüklüğünü (mutlak değerini) alınca en büyük sapma:</div>
+                <div>$$\Delta x_{\max} = \frac{2a}{\omega^2} = \frac{2\cdot 20}{(120\pi)^2} \approx 0{,}000281\text{ m} = 0{,}281\text{ mm}$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">2</span>
               <div class="adim-ic">
-                <div class="adim-aciklama"><b>İzin verilen maksimum ivme</b> ($A_{\text{izin}} = 0{,}02\text{ mm}$ dalga kalite sınırı; $\frac{2a}{\omega^2} \le A_{\text{izin}}$'den $a$'yı yalnız bırak):</div>
-                <div>$$a_{\max} = \frac{A_{\text{izin}}\,\omega^2}{2} = \frac{2\times 10^{-5}\cdot(120\pi)^2}{2} \approx 1{,}42\text{ m/s}^2$$</div>
+                <div class="adim-aciklama"><b>İzin verilen maksimum ivme ($a_{\max}$):</b> Baskı duvarında gözle görünmeyecek kadar küçük bir dalga kalite sınırı koyuyoruz: <b>$A_{\text{izin}} = 0{,}02\text{ mm} = 2\times 10^{-5}\text{ m}$</b> (katman kalınlığı $0{,}2\text{ mm}$'nin onda biri). En büyük sapma bu sınırı aşmasın diye $\Delta x_{\max} \le A_{\text{izin}}$ yazıp $a$'yı yalnız bırakıyoruz:</div>
+                <div>$$\frac{2a}{\omega^2} \le A_{\text{izin}} \;\Longrightarrow\; a_{\max} = \frac{A_{\text{izin}}\,\omega^2}{2}$$</div>
+                <div class="adim-alt-not">Sayıları yerine koy ($A_{\text{izin}} = 2\times 10^{-5}\text{ m}$, $\omega = 2\pi\cdot 60 = 120\pi\text{ rad/s}$):</div>
+                <div>$$a_{\max} = \frac{2\times 10^{-5}\cdot(120\pi)^2}{2} = 10^{-5}\cdot 142\,122 \approx 1{,}42\text{ m/s}^2$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">3</span>
               <div class="adim-ic">
-                <div class="adim-aciklama"><b>Maksimum hız</b> ($s/2$ hızlan, $s/2$ dur; $v^2 = 2a_{\max}\cdot\frac{s}{2} = a_{\max}\,s$):</div>
-                <div>$$v_{\max} = \sqrt{a_{\max}\,s} = \sqrt{1{,}42\times 0{,}10} \approx 0{,}377\text{ m/s} = 377\text{ mm/s}$$</div>
+                <div class="adim-aciklama"><b>Maksimum hız ($v_{\max}$):</b> Lise fiziğindeki <b>zamansız hız formülünü</b> kullanıyoruz: $v^2 = v_0^2 + 2a\Delta x_{\text{yol}}$. Kafa $s = 100\text{ mm} = 0{,}10\text{ m}$'lik bir duvarı basarken durarak başlar (<b>$v_0 = 0$</b>), yolun <b>ilk yarısında ($\Delta x_{\text{yol}} = s/2$)</b> $a = a_{\max}$ ile hızlanır, köşede durabilmek için ikinci yarısında frenler. Bunları formülde yerine koyunca $2$'ler sadeleşir:</div>
+                <div>$$v_{\max}^2 = 0^2 + 2\cdot a_{\max}\cdot\frac{s}{2} = a_{\max}\,s \;\Longrightarrow\; v_{\max} = \sqrt{a_{\max}\,s}$$</div>
+                <div class="adim-alt-not">Sayıları yerine koy ($a_{\max} = 1{,}42\text{ m/s}^2$, $s = 0{,}10\text{ m}$):</div>
+                <div>$$v_{\max} = \sqrt{1{,}42\times 0{,}10} \approx 0{,}377\text{ m/s} = 377\text{ mm/s}$$</div>
               </div>
             </li>
           </ol>
