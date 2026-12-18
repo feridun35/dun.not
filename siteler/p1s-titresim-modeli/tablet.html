@@ -572,34 +572,48 @@
               <span class="bolge-etiket" style="margin:0">p1s_cozum.m (Yalnız Derste Öğretilen Komutlar)</span>
               <button class="kopyala-btn" type="button" data-copy="matlab-kod">Kopyala</button>
             </div>
-            <pre class="kod-kutu" id="matlab-kod"><code>clear
-clc
-clf
-syms t
-x = dsolve('D4x + (2*pi*60)^2*D2x = (2*pi*60)^2*20', 'x(0)=0, Dx(0)=0, D2x(0)=0, D3x(0)=0', 't')
-pretty(x)
-vpa(x, 5)
+            <pre class="kod-kutu" id="matlab-kod"><code>% BAMBU LAB P1S KAFA TITRESIMI VE MAKSIMUM HIZ ANALIZI
+clear; clc; clf
 
+% SEMBOLIK COZUM
+syms t a w positive
+x = dsolve('D4x + w^2*D2x = w^2*a', 'x(0)=0, Dx(0)=0, D2x(0)=0, D3x(0)=0', 't')
+v = diff(x, t)
+ivme = diff(v, t)
+
+% SAYISAL DEGERLER (F = 60 HZ, A = 20 M/S^2)
+a = 20;
+w = 2*pi*60;
 t = 0:0.0002:0.05;
 x1 = double(subs(x));
-x_ort = 0.5*20*t.^2;
-sapma = (x1 - x_ort)*1000;
+v1 = double(subs(v));
+ivme1 = double(subs(ivme));
 
+% GRAFIKLER (KONUM, HIZ, IVME)
 figure(1)
-subplot(2,1,1)
-plot(t*1000, x1*1000, 'r-', t*1000, x_ort*1000, 'b--')
-grid on
-title('P1S Takım Kafası Konumu (f = 60 Hz, a = 20 m/s^2)')
-xlabel('Zaman t (ms)'), ylabel('Konum x (mm)')
-legend('Kafa konumu x(t)', 'Ortak hızlanma a\cdot t^2/2')
+subplot(3,1,1)
+plot(t*1000, x1*1000, 'r-', t*1000, 0.5*a*t.^2*1000, 'b--'); grid on
+title('Kafa Konumu: x(t)')
+xlabel('Zaman t (ms)'); ylabel('Konum (mm)')
+legend('Kafa konumu x(t)', 'Ortak konum a\cdot t^2/2')
 
-subplot(2,1,2)
-plot(t*1000, sapma, 'r-')
-grid on
-title('Kafa Sallanması: x(t) - a\cdot t^2/2 (Sönümsüz)')
-xlabel('Zaman t (ms)'), ylabel('Sapma (mm)')</code></pre>
+subplot(3,1,2)
+plot(t*1000, v1*1000, 'r-', t*1000, a*t*1000, 'b--'); grid on
+title('Kafa Hızı: v(t) = dx/dt')
+xlabel('Zaman t (ms)'); ylabel('Hız (mm/s)')
+legend('Kafa hızı v(t)', 'Ortak hız a\cdot t')
+
+subplot(3,1,3)
+plot(t*1000, ivme1, 'r-'); grid on
+title('Kafa İvmesi: a(t) = d^2x/dt^2')
+xlabel('Zaman t (ms)'); ylabel('İvme (m/s^2)')
+
+% MAKSIMUM HIZ SINIRI (0.02 MM DALGA, 100 MM DUVAR)
+A_izin = 0.00002;
+a_max = A_izin * w^2 / 2
+v_max = sqrt(a_max * 0.10) * 1000</code></pre>
             <div class="formul-satir koyu-sonuc">
-              $$x(t) = \frac{\cos(120\pi t) + 7200\pi^2 t^2 - 1}{720\pi^2} = 10\,t^2 - 0{,}00014072\,(1 - \cos 377t)$$
+              $$x(t) = \frac{at^2}{2} - \frac{a}{\omega^2}(1 - \cos\omega t),\quad v(t) = at - \frac{a}{\omega}\sin\omega t,\quad \ddot x(t) = a(1 - \cos\omega t)$$
             </div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
               <a href="matlab_kod.png" target="_blank" style="display:block;border:1px solid var(--cizgi);border-radius:8px;overflow:hidden;background:#fff"><img src="matlab_kod.png" alt="MATLAB kodu" style="width:100%;height:auto;display:block"></a>
@@ -610,11 +624,11 @@ xlabel('Zaman t (ms)'), ylabel('Sapma (mm)')</code></pre>
             <div class="bolge-etiket">Satır Satır Açıklama (Hoca Kalıbı)</div>
             <ul>
               <li><code>clear; clc; clf</code>: Çalışma alanını, komut penceresini ve figürü temizler.</li>
-              <li><code>syms t</code>: Bağımsız değişkeni sembolik tanımlar.</li>
-              <li><code>dsolve('...', '...', 't')</code>: Derste gösterilen metin kalıbıyla 4. mertebe ODE ve 4 başlangıç şartını çözer (<code>D4x</code>, <code>D2x</code>, <code>Dx</code>).</li>
-              <li><code>pretty(x)</code> ve <code>vpa(x, 5)</code>: Çözümü kesirli ve 5 basamaklı ondalık biçimde yazdırır.</li>
-              <li><code>double(subs(x))</code>: Sembolik çözüme $t$ vektörünü yerleştirip sayısal diziye çevirir.</li>
-              <li><code>subplot</code> + <code>plot</code>: Üstte konum $x(t)$ ve $at^2/2$, altta sallanma sapması (maks $-0{,}281\text{ mm}$).</li>
+              <li><code>syms t a w positive</code>: Zaman, ivme ve frekansı pozitif sembolik tanımlar (çıktı doğrudan <code>cos</code>/<code>sin</code> gelir).</li>
+              <li><code>dsolve('...', '...', 't')</code>: Derste gösterilen metin kalıbıyla 4. mertebe ODE ve 4 başlangıç şartını harfli çözer.</li>
+              <li><code>diff(x, t)</code> ve <code>diff(v, t)</code>: Konumdan hızı ve ivmeyi sembolik türevle çıkarır.</li>
+              <li><code>double(subs(...))</code>: Tanımlanan <code>a</code>, <code>w</code> ve <code>t</code> vektörünü yerleştirip sayısal diziye çevirir.</li>
+              <li><code>subplot(3,1,...)</code> + <code>plot</code>: Alt alta konum $x(t)$, hız $v(t)$ ve ivme $\ddot x(t)$ grafiklerini çizer; sonda <code>a_max</code> ve <code>v_max</code> hesaplanır.</li>
             </ul>
           </div>
         </div>
@@ -694,26 +708,25 @@ xlabel('Zaman t (ms)'), ylabel('Sapma (mm)')</code></pre>
       </article>
 
       <!-- Bölüm 13 -->
-      <article class="tahta-kart" id="w-13" data-search-card data-source="Tahtaya Yaz · Bölüm 13" data-keys="bölüm 13 yorum input shaping hız sınırı genlik A 2a/w^2 2pi n t1 a_max v(s) 500 176 mm">
+      <article class="tahta-kart" id="w-13" data-search-card data-source="Tahtaya Yaz · Bölüm 13" data-keys="bölüm 13 yorum maksimum hız sınırı sapma 2a/w^2 a_max v_max 377 100 mm">
         <header class="tk-bas">
           <span class="tk-no">Bölüm 13 · Durak 8</span>
-          <h2>Yorum, Input Shaping &amp; Hız Sınırı</h2>
+          <h2>Grafik Yorumu &amp; Maksimum Hız Analizi</h2>
         </header>
         <div class="tk-grid">
           <div class="tk-yaz">
             <div class="bolge-etiket">Tahtaya Yaz</div>
             <div class="formul-satir">
-              $$A = \frac{2a}{\omega^2}\left|\sin\frac{\omega t_1}{2}\right|$$
-              $$A_{\text{en kötü}} = \frac{2a}{\omega^2}\ (t_1 = T/2), \qquad \omega t_1 = 2\pi n \ (t_1 = nT) \;\Rightarrow\; A = 0$$
-              $$a_{\max} = \frac{A_{\text{izin}}\,\omega^2}{2}, \qquad v(s) = \min\!\left(500,\ \sqrt{a_{\max}\,s}\right)$$
+              $$\Delta x_{\max} = \frac{2a}{\omega^2} \approx 0{,}281\text{ mm} \quad (\cos\omega t = -1)$$
+              $$a_{\max} = \frac{A_{\text{izin}}\,\omega^2}{2} \approx 1{,}42\text{ m/s}^2, \qquad v_{\max} = \sqrt{a_{\max}\,s} \approx 377\text{ mm/s}$$
             </div>
           </div>
           <div class="tk-soyle">
             <div class="bolge-etiket">Yanında Söyle</div>
             <ul>
-              <li>$\frac{at^2}{2}$ ortak düzgün hızlanma; $-\frac{a}{\omega^2}(1-\cos\omega t)$ geride $0$ ile $2a/\omega^2$ arası sallanma.</li>
-              <li>$t_1 = nT$ ise hızlanma biterken salınım tam turunu tamamlar ve dalga sıfır olur (<b>Input Shaping</b>).</li>
-              <li>$v^2 = 2a(s/2) = a s$: çizginin yarısında hızlanıp yarısında yavaşlama sınırı; geçiş uzunluğu $s \approx 176\text{ mm}$.</li>
+              <li>$\frac{at^2}{2}$ ortak hızlanma; $-\frac{a}{\omega^2}(1-\cos\omega t)$ geride $0$ ile $2a/\omega^2$ arası sallanma.</li>
+              <li>İvme $\ddot x(t) = a(1-\cos\omega t)$ → $0$ ile $2a = 40\text{ m/s}^2$ arası kırbaç etkisi.</li>
+              <li>$v^2 = 2a_{\max}(s/2) = a_{\max} s$: $100\text{ mm}$ kenarın yarısında hızlanıp yarısında durma sınırı ($377\text{ mm/s}$).</li>
             </ul>
           </div>
         </div>

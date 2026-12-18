@@ -137,8 +137,8 @@
       <div class="ak"><div class="an">DURAK 4</div><div class="ab">Fizik yasaları</div><div class="ak-bizde">Newton · Hooke · Tork</div></div>
       <div class="ak mavi"><div class="an">DURAK 5</div><div class="ab">Denklem</div><div class="ak-bizde">4. mertebe ODE</div></div>
       <div class="ak mavi"><div class="an">DURAK 6</div><div class="ab">Başlangıç şartı</div><div class="ak-bizde">4 şart = 0</div></div>
-      <div class="ak mavi"><div class="an">DURAK 7</div><div class="ab">Çöz</div><div class="ak-bizde">MATLAB <code>dsolve</code> · sönümsüz</div></div>
-      <div class="ak mavi"><div class="an">DURAK 8</div><div class="ab">Yorumla</div><div class="ak-bizde">genlik · $a_{\max}$ · hız · input shaping</div></div>
+      <div class="ak mavi"><div class="an">DURAK 7</div><div class="ab">Çöz</div><div class="ak-bizde">MATLAB <code>dsolve</code> · <code>diff</code></div></div>
+      <div class="ak mavi"><div class="an">DURAK 8</div><div class="ab">Yorumla</div><div class="ak-bizde">konum · hız · ivme · $v_{\max}$</div></div>
     </div>
     <div class="law-strip">
       <span><b>Newton:</b> $F = m\cdot a$</span>
@@ -382,105 +382,91 @@
     </div>
   </section>
 
-  <!-- ═══════════ SLAYT 11 · Bölüm 11 & MATLAB Kodu ═══════════ -->
-  <section class="slide" data-slide="11" data-badge="Durak 6–7 · Başlangıç Şartları & MATLAB" data-title="Başlangıç Şartları & MATLAB dsolve">
+  <!-- ═══════════ SLAYT 11 · Durak 6 · 4 Başlangıç Şartı ═══════════ -->
+  <section class="slide" data-slide="11" data-badge="Durak 6 · 4 Başlangıç Şartı" data-title="4 Başlangıç Şartı">
     <div class="s-head">
-      <h2>4 Başlangıç Şartı ve MATLAB Sönümsüz Çözümü</h2>
+      <h2>4 Başlangıç Şartı: Fiziksel Anlamı ve Neden Sıfır?</h2>
+    </div>
+    <div class="ic-big-grid">
+      <article class="ic-big">
+        <div class="icb-top"><span class="n">1</span><strong>$x(0) = 0$</strong><span class="icb-tag">Konum</span></div>
+        <svg data-ic="1" viewBox="0 0 220 110" role="img" aria-label="x(0)=0"></svg>
+        <p class="icb-desc">Kafa başlangıç noktasında — kronometre $t=0$'da basılır, referans sıfır noktası burasıdır.</p>
+      </article>
+      <article class="ic-big">
+        <div class="icb-top"><span class="n">2</span><strong>$x'(0) = 0$</strong><span class="icb-tag">Hız</span></div>
+        <svg data-ic="2" viewBox="0 0 220 110" role="img" aria-label="x'(0)=0"></svg>
+        <p class="icb-desc">Kafa başta durgun — hareket yeni başladığı için ilk hız $v(0) = 0$.</p>
+      </article>
+      <article class="ic-big mavi">
+        <div class="icb-top"><span class="n">3</span><strong>$x''(0) = 0$</strong><span class="icb-tag">İvme (ek uzama = 0)</span></div>
+        <svg data-ic="3" viewBox="0 0 220 110" role="img" aria-label="x''(0)=0"></svg>
+        <p class="icb-desc">Kafa yasası: $m\ddot x = k(u-x)$. Başta $u(0)=x(0)=0$ (kayış uzamamış) $\Rightarrow \ddot x(0)=0$.</p>
+      </article>
+      <article class="ic-big mavi">
+        <div class="icb-top"><span class="n">4</span><strong>$x'''(0) = 0$</strong><span class="icb-tag">Uzama hızı = 0</span></div>
+        <svg data-ic="4" viewBox="0 0 220 110" role="img" aria-label="x'''(0)=0"></svg>
+        <p class="icb-desc">Türev al: $m x''' = k(\dot u - \dot x)$. Başta motor da kafa da durgun ($\dot u(0)=\dot x(0)=0$) $\Rightarrow x'''(0)=0$.</p>
+      </article>
+    </div>
+    <div class="cmp-bar">
+      <span class="cmp-item hi">4. mertebe denklem → 4 bilinmeyen sabit ($C_1, C_2, C_3, C_4$) → tek çözüm için 4 başlangıç şartı gerekir</span>
+    </div>
+  </section>
+
+  <!-- ═══════════ SLAYT 12 · Durak 7 · MATLAB Sembolik Çözüm ═══════════ -->
+  <section class="slide" data-slide="12" data-badge="Durak 7 · MATLAB Sembolik Çözüm" data-title="MATLAB dsolve ve diff">
+    <div class="s-head">
+      <h2>MATLAB Sembolik Çözüm (<code>dsolve</code> + <code>diff</code>)</h2>
     </div>
     <div class="split-6040">
       <div class="ss-card">
         <div class="ss-bar"><span>MATLAB R2026b · <code>p1s_cozum.m</code> ve Command Window</span><span class="ss-hint">büyütmek için tıkla</span></div>
-        <div class="ss-wrap"><img src="matlab_kod.png" alt="MATLAB p1s_cozum.m kodu ve dsolve çıktısı" data-zoom></div>
+        <div class="ss-wrap"><img src="matlab_kod.png" alt="MATLAB p1s_cozum.m kodu ve sembolik çıktıları" data-zoom></div>
       </div>
-      <div class="col-stack s11-right">
-        <div class="ic-2x2">
-          <div class="ic-k"><svg data-ic="1" viewBox="0 0 220 110" role="img" aria-label="x(0)=0"></svg><div class="ik">$x(0)=0$</div><div class="id">yer: başlangıç</div></div>
-          <div class="ic-k"><svg data-ic="2" viewBox="0 0 220 110" role="img" aria-label="x'(0)=0"></svg><div class="ik">$x'(0)=0$</div><div class="id">hız: durgun</div></div>
-          <div class="ic-k"><svg data-ic="3" viewBox="0 0 220 110" role="img" aria-label="x''(0)=0"></svg><div class="ik">$x''(0)=0$</div><div class="id">ek uzama: 0</div></div>
-          <div class="ic-k"><svg data-ic="4" viewBox="0 0 220 110" role="img" aria-label="x'''(0)=0"></svg><div class="ik">$x'''(0)=0$</div><div class="id">uzama hızı: 0</div></div>
+      <div class="col-stack">
+        <div class="dsolve-box sym-stack">
+          <div class="f-bas">1 · Konum · <code>dsolve</code></div>
+          <div class="ds-eq">$$x(t) = \frac{a t^2}{2} - \frac{a}{\omega^2}(1 - \cos\omega t)$$</div>
         </div>
-        <div class="dsolve-box compact">
-          <div class="f-bas">MATLAB dsolve Sonucu · Sönümsüz</div>
-          <div class="ds-eq">$$x(t) = \textcolor{#FFFFFF}{\frac{a t^2}{2}} \textcolor{#FF6B61}{-\frac{a}{\omega^2}(1 - \cos\omega t)}$$</div>
-          <div class="ds-legend">
-            <span class="dl-chip white"><b>$10\,t^2$</b> ortak düzgün hızlanma ($a=20\text{ m/s}^2$)</span>
-            <span class="dl-chip red"><b>$-0{,}141\text{ mm}\cdot(1-\cos 377t)$</b> sallanma (maks $0{,}281\text{ mm}$)</span>
-          </div>
+        <div class="dsolve-box sym-stack">
+          <div class="f-bas mavi-bas">2 · Hız · <code>v = diff(x, t)</code></div>
+          <div class="ds-eq">$$v(t) = a t - \frac{a}{\omega}\sin\omega t$$</div>
+        </div>
+        <div class="dsolve-box sym-stack">
+          <div class="f-bas ok-bas">3 · İvme · <code>ivme = diff(v, t)</code></div>
+          <div class="ds-eq">$$\ddot x(t) = a(1 - \cos\omega t)$$</div>
+        </div>
+        <div class="highlight-badge mavi">
+          <span class="hb-dot"></span>
+          <span><code>syms t a w positive</code> → harfli çözüm · <code>subs</code> + <code>double</code> → sayısal grafik</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══════════ SLAYT 12 · Bölüm 13 · MATLAB Grafiği & Hız Sınırı ═══════════ -->
-  <section class="slide" data-slide="12" data-badge="Durak 8 · MATLAB Grafiği & Hız Sınırı" data-title="MATLAB Grafiği, Input Shaping & Hız Sınırı">
+  <!-- ═══════════ SLAYT 13 · Durak 8 · MATLAB Grafikleri & Maksimum Hız ═══════════ -->
+  <section class="slide" data-slide="13" data-badge="Durak 8 · Grafikler & Maksimum Hız" data-title="MATLAB Grafikleri & Maksimum Hız">
     <div class="s-head">
-      <h2>MATLAB Grafiği, Input Shaping ve Hız Sınırı</h2>
+      <h2>MATLAB Grafikleri ve Maksimum Hız Analizi</h2>
     </div>
     <div class="split-6040">
       <div class="ss-card">
-        <div class="ss-bar"><span>MATLAB R2026b · <code>figure(1)</code> Çıktısı ($f=60\text{ Hz},\ a=20\text{ m/s}^2$)</span><span class="ss-hint">büyütmek için tıkla</span></div>
-        <div class="ss-wrap"><img src="matlab_grafik.png" alt="MATLAB konum ve kafa sallanması grafiği" data-zoom></div>
+        <div class="ss-bar"><span>MATLAB R2026b · <code>figure(1)</code> Konum, Hız, İvme ($f=60\text{ Hz},\ a=20\text{ m/s}^2$)</span><span class="ss-hint">büyütmek için tıkla</span></div>
+        <div class="ss-wrap"><img src="matlab_grafik.png" alt="MATLAB konum, hız ve ivme grafikleri" data-zoom></div>
       </div>
       <div class="col-stack">
         <div class="res-card">
-          <div class="rc-lbl">Serbest salınım genliği ($t &gt; t_1$)</div>
-          <div class="rc-eq">$$A = \frac{2a}{\omega^2}\left|\sin\frac{\omega t_1}{2}\right|$$</div>
+          <div class="rc-lbl">1 · Maksimum sapma ($\cos\omega t \in [-1,\,1]$)</div>
+          <div class="rc-eq">$$\Delta x_{\max} = \frac{2a}{\omega^2} \approx 0{,}281\text{ mm}$$</div>
         </div>
         <div class="res-card ok">
-          <div class="rc-lbl">Input Shaping (P1S kalibrasyon)</div>
-          <div class="rc-eq">$$\omega t_1 = 2\pi n \;\Rightarrow\; A = 0$$</div>
+          <div class="rc-lbl">2 · İvme sınırı ($A_{\text{izin}} = 0{,}02\text{ mm}$)</div>
+          <div class="rc-eq">$$a_{\max} = \frac{A_{\text{izin}}\,\omega^2}{2} \approx 1{,}42\text{ m/s}^2$$</div>
         </div>
         <div class="res-card mavi">
-          <div class="rc-lbl">İvme &amp; Hız sınırı</div>
-          <div class="rc-eq">$$a_{\max} = \frac{A_{\text{izin}}\omega^2}{2},\qquad v(s) = \min\!\left(500,\ \sqrt{a_{\max}\,s}\right)$$</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════ SLAYT 13 · Bölüm 13 · Canlı Deney ═══════════ -->
-  <section class="slide" data-slide="13" data-badge="Durak 8 · Canlı Deney" data-title="Canlı Deney (İki Kütleli Sistem)">
-    <div class="sim-kutu canli-slide" id="canli">
-      <div class="sim-bas">
-        <span class="sim-ad">CANLI DENEY · İki Kütleli Sistem</span>
-        <div class="sim-actions">
-          <button class="tus koyu kucuk" type="button" id="b-periyot"><span class="led yanik"></span>t₁'i periyoda eşitle</button>
-          <button class="tus koyu kucuk" type="button" id="b-sifirla">Sıfırla</button>
-          <button class="tus koyu kucuk" type="button" id="b-anim" aria-pressed="true">Duraklat</button>
-        </div>
-        <span class="sim-ipucu">RK4 · dt = 10 µs · A_izin = 0,02 mm</span>
-      </div>
-      <div class="sim-kontroller">
-        <div class="sim-ctrl"><label for="c-a"><span>İvme a</span><strong id="o-a"></strong></label><input type="range" id="c-a" min="1" max="20" step="0.5" value="20"></div>
-        <div class="sim-ctrl"><label for="c-m"><span>Kafa m</span><strong id="o-m"></strong></label><input type="range" id="c-m" min="0.2" max="1" step="0.01" value="0.4"></div>
-        <div class="sim-ctrl"><label for="c-M"><span>Rotor M</span><strong id="o-M"></strong></label><input type="range" id="c-M" min="0.05" max="0.5" step="0.01" value="0.29"></div>
-        <div class="sim-ctrl"><label for="c-k"><span>Sertlik k</span><strong id="o-k"></strong></label><input type="range" id="c-k" min="5000" max="60000" step="1" value="23893"></div>
-        <div class="sim-ctrl"><label for="c-t"><span>Süre t₁</span><strong id="o-t"></strong></label><input type="range" id="c-t" min="5" max="60" step="0.01" value="20"></div>
-        <div class="sim-ctrl"><label for="c-z"><span>Sönüm ζ <em>(0=sönümsüz)</em></span><strong id="o-z"></strong></label><input type="range" id="c-z" min="0" max="0.2" step="0.005" value="0"></div>
-      </div>
-      <div class="sim-metrikler">
-        <div class="sim-metrik"><div class="mk">f = ω/2π</div><div class="mv v-mavi"><span id="r-f"></span> <small>Hz</small></div></div>
-        <div class="sim-metrik"><div class="mk">Periyot</div><div class="mv v-mavi"><span id="r-T"></span> <small>ms</small></div></div>
-        <div class="sim-metrik"><div class="mk">Maks 2a/ω²</div><div class="mv v-amber"><span id="r-A2"></span> <small>mm</small></div></div>
-        <div class="sim-metrik"><div class="mk">Bu t₁ genlik</div><div class="mv v-led"><span id="r-A"></span> <small>mm</small></div></div>
-        <div class="sim-metrik"><div class="mk">a_max</div><div class="mv v-ok"><span id="r-am"></span> <small>m/s²</small></div></div>
-        <div class="sim-metrik"><div class="mk">Hız (20 mm)</div><div class="mv v-ok"><span id="r-v20"></span> <small>mm/s</small></div></div>
-        <div class="sim-metrik"><div class="mk">Hız (100 mm)</div><div class="mv v-ok"><span id="r-v100"></span> <small>mm/s</small></div></div>
-      </div>
-      <div class="sim-plots">
-        <div class="plot-col">
-          <div class="bsl"><span>Sapma x − x_cm (mm) · zaman (ms)</span><i id="r-leg"></i></div>
-          <div class="sim-tuval-sar cv-flex"><canvas id="cv-main" data-ar="1.8" data-ar-m="1.3" role="img" aria-label="Kafanın ağırlık merkezine göre sapması"></canvas></div>
-        </div>
-        <div class="plot-col-right">
-          <div class="plot-sub">
-            <div class="bsl"><span>İki kütle animasyonu · yavaş çekim</span></div>
-            <div class="sim-tuval-sar cv-flex"><canvas id="cv-anim" data-ar="3.2" data-ar-m="2.2" role="img" aria-label="İki blok ve yay animasyonu"></canvas></div>
-          </div>
-          <div class="plot-sub">
-            <div class="bsl"><span>Genlik A(t₁) · sıfırlar nT</span></div>
-            <div class="sim-tuval-sar cv-flex"><canvas id="cv-amp" data-ar="2.5" data-ar-m="1.8" role="img" aria-label="Genlik eğrisi"></canvas></div>
-          </div>
+          <div class="rc-lbl">3 · Maksimum hız ($s = 100\text{ mm}$, $v^2 = 2a_{\max}\cdot\frac{s}{2}$)</div>
+          <div class="rc-eq">$$v_{\max} = \sqrt{a_{\max}\,s} \approx 377\text{ mm/s}$$</div>
         </div>
       </div>
     </div>
@@ -510,9 +496,9 @@
     <button class="pill" type="button" data-go="8" title="8 · Dönen Rotor Neden Kütle?">8</button>
     <button class="pill" type="button" data-go="9" title="9 · Serbest Cisim & İki Kütle">9</button>
     <button class="pill" type="button" data-go="10" title="10 · 4. Mertebe Denklem">10</button>
-    <button class="pill" type="button" data-go="11" title="11 · Başlangıç Şartı & MATLAB dsolve">11</button>
-    <button class="pill" type="button" data-go="12" title="12 · Yorum, Input Shaping & Hız Sınırı">12</button>
-    <button class="pill" type="button" data-go="13" title="13 · Canlı Deney">13</button>
+    <button class="pill" type="button" data-go="11" title="11 · 4 Başlangıç Şartı">11</button>
+    <button class="pill" type="button" data-go="12" title="12 · MATLAB dsolve & diff">12</button>
+    <button class="pill" type="button" data-go="13" title="13 · Grafikler & Maksimum Hız">13</button>
     <button class="pill" type="button" data-go="14" title="14 · Teşekkürler">14</button>
   </nav>
   <div class="nav-right">

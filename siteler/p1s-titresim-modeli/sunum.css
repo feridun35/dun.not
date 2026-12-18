@@ -386,6 +386,38 @@ svg text.e{text-anchor:end}
 .ic-k .ik{font:700 clamp(14.5px,1.3vw,19px) var(--sans);color:var(--murekkep)}
 .ic-k .id{font:500 clamp(11.5px,.95vw,13.5px) var(--mono);color:var(--soluk)}
 
+/* Slayt 11: 4 Başlangıç Şartı (Tam Ekran 2x2) */
+.ic-big-grid{
+  flex:1 1 0;min-height:0;display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));
+  gap:clamp(10px,1.6vh,16px);
+}
+.ic-big{
+  background:var(--yuzey);border:1px solid var(--cizgi);border-left:4px solid var(--led);
+  border-radius:13px;padding:clamp(10px,1.5vh,18px) 18px;box-shadow:var(--golge-kagit);
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:0;
+}
+.ic-big.mavi{border-left-color:var(--mavi)}
+.icb-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.icb-top .n{
+  width:26px;height:26px;border-radius:7px;background:var(--murekkep);color:var(--yuzey-2);
+  font:700 13px/1 var(--mono);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.ic-big.mavi .icb-top .n{background:var(--mavi)}
+.icb-top strong{font:700 clamp(18px,1.7vw,25px) var(--sans);color:var(--murekkep)}
+.icb-tag{
+  margin-left:auto;font:600 clamp(11px,.95vw,13.5px) var(--mono);
+  padding:4px 9px;border-radius:6px;background:var(--kagit);border:1px solid var(--cizgi);color:var(--ikincil);
+}
+.ic-big svg{width:100%;max-height:clamp(74px,13vh,124px);height:auto;background:var(--yuzey-2);border-radius:8px;border:1px solid var(--cizgi-2)}
+.icb-desc{font:500 clamp(13.5px,1.2vw,17px)/1.42 var(--sans);color:var(--murekkep);margin:0}
+
+.dsolve-box.sym-stack{padding:clamp(12px,1.7vh,20px) 18px;gap:6px}
+.dsolve-box.sym-stack .ds-eq{font-size:clamp(17px,1.75vw,24px)}
+.f-bas.mavi-bas{color:#6BC1F5}
+.f-bas.ok-bas{color:#5FE09E}
+.f-bas code, .rc-lbl .katex, .rc-lbl code{text-transform:none}
+
 .ss-card{
   background:#FFFFFF;border:1px solid var(--cizgi);border-radius:12px;
   box-shadow:var(--golge-kagit);display:flex;flex-direction:column;min-height:0;overflow:hidden;

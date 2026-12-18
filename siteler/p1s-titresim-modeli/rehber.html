@@ -886,7 +886,7 @@
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
           <p>Ders boyunca izlediğimiz 8 duraklı modelleme sırasını burada iki adımda özetledik:</p>
           <p><b>İlk dört durakta</b> gerçek yazıcıyı fiziksel modele indiriyoruz: sistemi sadeleştirip varsayımları koyuyoruz, sonra küçük parça ($dx$ dilimi) ve üç temel yasayla — Newton, Hooke ve Tork — hareket denklemlerini yazıyoruz.</p>
-          <p><b>Son dört durakta</b> bu denklemleri birleştirip <b>4. mertebe</b> bir diferansiyel denklem çıkarıyoruz, 4 başlangıç şartını yazıp <b>MATLAB'da <code>dsolve</code></b> ile sönümsüz çözümünü alıyoruz. En sonunda da bu çözümden genliği, maksimum ivmeyi, hız sınırını ve P1S'in <b>input shaping</b> kalibrasyonunu yorumlayacağız.</p>
+          <p><b>Son dört durakta</b> bu denklemleri birleştirip <b>4. mertebe</b> bir diferansiyel denklem çıkarıyoruz, 4 başlangıç şartını yazıp <b>MATLAB'da <code>dsolve</code> ve <code>diff</code></b> ile harfli konum, hız ve ivme çözümlerini alıyoruz. En sonunda da 3'lü grafiklerden ve çözümden maksimum ivme ile maksimum hız sınırını yorumlayacağız.</p>
           <p><b>Pas verme:</b> Şimdi arkadaşım gerçek yazıcıyı ideal iki kütleli modele nasıl sadeleştirdiğimizi anlatacak.</p>
         </div>
 
@@ -1317,7 +1317,7 @@
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 11</span>
             </div>
-            <h3 class="kart-baslik">4 Başlangıç Şartı ve MATLAB Sönümsüz Çözümü</h3>
+            <h3 class="kart-baslik">4 Başlangıç Şartı: Fiziksel Anlamı ve Neden Sıfır?</h3>
           </div>
           <div class="kart-sag">
             <button class="gecti-btn" type="button" data-pass="slayt-11">✓ Geçtim</button>
@@ -1326,43 +1326,39 @@
 
         <div class="ekran-kutu mavi-ekran">
           <div class="blok-etiket">Ekranda Ne Yapacaksın</div>
-          <p>Önce sağ üstteki 4 başlangıç şartını göster, sonra soldaki <code>matlab_kod.png</code> görseline <b>tıkla ve büyüt</b>, kodun kritik satırlarını tek tek açıkla, sonra kapatıp sağ alttaki sonucu göster.</p>
+          <p>2×2'lik dört kutuyu sırayla (1 → 2 → 3 → 4) göster. Özellikle 3. ve 4. şartın kafa denkleminden ($m\ddot x = k(u-x)$) nasıl çıktığını vurgula.</p>
         </div>
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p>Denklemimiz 4. mertebe olduğu için tek bir çözüm bulabilmek adına <b>4 başlangıç şartına</b> ihtiyacımız var. İlk ikisi doğrudan durgunluktan geliyor: $x(0)=0$ (kafa başlangıçta) ve $x'(0)=0$ (hız sıfır). Son ikisi ise kafa denkleminden çıkıyor: kafa denklemimiz $m\ddot x = k(u-x)$ idi; $t=0$ koyduğumuzda kayışta henüz ek uzama olmadığı için ($u(0)=x(0)$) sağ taraf sıfır olur, buradan $x''(0)=0$ çıkar. Bu denklemin bir kez türevini alınca $mx''' = k(\dot u - \dot x)$ olur; başta motor da kafa da durgun olduğu için ($\dot u(0)=\dot x(0)=0$) buradan da $x'''(0)=0$ çıkar.</p>
-          <p>Şimdi bu başlangıç değer problemini derste gördüğümüz MATLAB komutlarıyla çözüyoruz <span class="sahne-not">(kodu büyüt)</span>: <code>clear; clc; clf</code> bellek ve grafiği temizler, <code>syms t</code> zamanı sembolik tanımlar. 4. satırda <b><code>dsolve</code></b> içine 4. mertebe denklemimizi yazıyoruz: <code>D4x</code> dördüncü türev, <code>D2x</code> ikinci türev. Bambu Lab P1S için $f = 60\text{ Hz}$ ($\omega = 2\pi\cdot 60 = 120\pi$) ve maksimum ivme $a = 20\text{ m/s}^2$'yi yerine koyup 4 başlangıç şartıyla (<code>x(0)=0, Dx(0)=0, D2x(0)=0, D3x(0)=0</code>) çözdürüyoruz. <code>pretty(x)</code> kesirli, <code>vpa(x, 5)</code> 5 anlamlı basamakla ondalık yazar.</p>
-          <p>Command Window çıktısına bakın: MATLAB kesirli olarak <code>(cos(120*pi*t) + 7200*t^2*pi^2 - 1)/(720*pi^2)</code> döndürüyor. Bu kesri ikiye ayırdığımızda $7200\pi^2 t^2 / (720\pi^2)$'den tam olarak <b>$10t^2$</b>, yani liseden bildiğimiz düzgün hızlanma $\frac{1}{2}at^2$ geliyor ($a=20 \Rightarrow \frac{20}{2}=10$). Geriye kalan $-\frac{1}{720\pi^2}(1-\cos 120\pi t)$ terimindeki $\frac{1}{720\pi^2}$ ise tam olarak $\frac{a}{\omega^2} = \frac{20}{(120\pi)^2} \approx 0{,}00014072\text{ m} = 0{,}141\text{ mm}$'dir! $\cos(\omega t)$ en küçük $-1$ olabileceği için $1 - \cos(\omega t)$ en fazla $2$ olur; yani maksimum sallanma $2 \cdot 0{,}141 = 0{,}281\text{ mm}$ çıkar.</p>
-          <p>Kodun devamında <code>t = 0:0.0002:0.05</code> ile 0–50 ms aralığını tanımlıyoruz, <code>double(subs(x))</code> ile sembolik ifadeyi sayısallaştırıyoruz, ideal hareket <code>x_ort = 0.5*20*t.^2</code>'yi çıkarıp milimetreye çevirerek (<code>*1000</code>) <code>subplot</code> ile iki ayrı grafik çizdiriyoruz.</p>
+          <p>Denklemimiz <b>4. mertebe</b> olduğu için genel çözümde 4 bilinmeyen sabit ($C_1, C_2, C_3, C_4$) çıkar. Tek bir çözüm bulabilmek için mecburen <b>4 başlangıç şartına</b> ihtiyacımız var: $x(0)$, $x'(0)$, $x''(0)$ ve $x'''(0)$.</p>
+          <p><b>İlk ikisi doğrudan durgunluktan gelir:</b> $x(0) = 0$ kafa başlangıç noktasında, $x'(0) = 0$ kafa başta durgun.</p>
+          <p><b>Üçüncü şart ($x''(0)=0$) kafanın Newton denkleminden çıkar:</b> Kafa denklemimiz $m\ddot x = k(u - x)$ idi. $t=0$ anında motor da kafa da sıfırda ($u(0)=x(0)=0$), yani kayış henüz fazladan <b>uzamamış</b>. Kafayı çeken kuvvet sıfır olduğu için ivme de sıfırdır: $x''(0) = 0$.</p>
+          <p><b>Dördüncü şart ($x'''(0)=0$) aynı denklemin bir kez türevini alınca çıkar:</b> $m\ddot x = k(u - x)$ denkleminin iki tarafının zamana göre türevini alırsak $m x''' = k(\dot u - \dot x)$ olur. Sağ taraf motorun hızı eksi kafanın hızı, yani kayışın uzama hızıdır. Başta motor da kafa da durgun olduğu için ($\dot u(0)=\dot x(0)=0$) kayış henüz <b>uzamıyor</b>; dolayısıyla $x'''(0) = 0$ çıkar.</p>
         </div>
 
         <div class="tahta-kutu">
-          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Şartlar ve MATLAB Kesrinin Açılımı</div>
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · 4 Başlangıç Şartının Çıkarımı</div>
           <ol class="tahta-adimlar">
             <li class="tahta-adim">
               <span class="adim-no">1</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">İlk iki şart (konum ve hız sıfır), son iki şart kafa denkleminde $t=0$ koyarak çıkar:</div>
-                <div>$$x(0)=0,\qquad x'(0)=0$$</div>
-                <div>$$m\ddot x(0) = k\big(u(0)-x(0)\big) = 0 \;\Rightarrow\; x''(0)=0$$</div>
-                <div>$$mx'''(0) = k\big(\dot u(0)-\dot x(0)\big) = 0 \;\Rightarrow\; x'''(0)=0$$</div>
+                <div class="adim-aciklama">İlk iki şart (başlangıç konumu ve ilk hız):</div>
+                <div>$$x(0) = 0,\qquad x'(0) = 0$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">2</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">MATLAB <code>dsolve</code> çıktısını iki kesre ayır ve sembolik çözümle eşleştir ($\omega = 120\pi$, $a = 20$):</div>
-                <div>$$x(t) = \frac{7200\pi^2 t^2 + \cos(120\pi t) - 1}{720\pi^2} = \frac{7200\pi^2 t^2}{720\pi^2} - \frac{1 - \cos(120\pi t)}{720\pi^2}$$</div>
-                <div>$$x(t) = \underbrace{10\,t^2}_{\frac{a}{2}t^2} - \underbrace{\frac{1}{720\pi^2}}_{\frac{a}{\omega^2}}\big(1 - \cos 120\pi t\big) = \frac{at^2}{2} - \frac{a}{\omega^2}(1 - \cos\omega t)$$</div>
+                <div class="adim-aciklama">3. şart — kafa denkleminde $t=0$ koy ($u(0)=x(0)=0$, kayış uzamamış):</div>
+                <div>$$m\ddot x = k(u - x) \;\xrightarrow{t=0}\; m\,x''(0) = k(0 - 0) = 0 \;\Rightarrow\; x''(0) = 0$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">3</span>
               <div class="adim-ic">
-                <div class="adim-aciklama">Katsayı doğrulaması ve maksimum sapma ($\cos\omega t = -1 \Rightarrow 1 - \cos\omega t = 2$):</div>
-                <div>$$\frac{a}{\omega^2} = \frac{20}{(120\pi)^2} = \frac{20}{14\,400\pi^2} = \frac{1}{720\pi^2} \approx 0{,}00014072\text{ m} = 0{,}141\text{ mm}$$</div>
-                <div>$$\text{maks sapma} = 2\cdot\frac{a}{\omega^2} = \frac{2a}{\omega^2} \approx 0{,}281\text{ mm}$$</div>
+                <div class="adim-aciklama">4. şart — aynı denklemin zamana göre türevini al ve $t=0$ koy ($\dot u(0)=\dot x(0)=0$, kayış uzamıyor):</div>
+                <div>$$m\,x''' = k(\dot u - \dot x) \;\xrightarrow{t=0}\; m\,x'''(0) = k(0 - 0) = 0 \;\Rightarrow\; x'''(0) = 0$$</div>
               </div>
             </li>
           </ol>
@@ -1372,19 +1368,14 @@
           <div class="blok-etiket">Hoca Kesip Ne Sorabilir?</div>
           <div class="qa-liste">
             <div class="qa-satir">
-              <span class="qa-soru">“Kodda neden <code>t.^2</code> kullandın, nokta ne işe yarıyor?”</span>
+              <span class="qa-soru">“3. türevin ($x'''(0)$) sıfır olduğunu nereden bildin?”</span>
               <span class="qa-ok">→</span>
-              <span class="qa-cevap"><code>t</code> bir vektör (251 nokta); her elemanın ayrı ayrı karesini almak için eleman bazlı üs <code>.^</code> gerekir.</span>
+              <span class="qa-cevap">Kafa denklemi $m\ddot x = k(u-x)$'in zamana göre bir türevini alınca $m x''' = k(\dot u - \dot x)$ çıkar. Başta hem motor hem kafa durgun olduğu için ($\dot u(0)=\dot x(0)=0$) sağ taraf sıfırdır, buradan $x'''(0)=0$ gelir.</span>
             </div>
             <div class="qa-satir">
-              <span class="qa-soru">“Neden <code>double(subs(x))</code> yazdın?”</span>
+              <span class="qa-soru">“Neden 4 tane şart yazmak zorundayız?”</span>
               <span class="qa-ok">→</span>
-              <span class="qa-cevap"><code>dsolve</code> sembolik ifade döndürür; <code>subs(x)</code> içine <code>t</code> vektörünü koyar, <code>double</code> onu <code>plot</code>'un çizebileceği ondalık sayı dizisine çevirir.</span>
-            </div>
-            <div class="qa-satir">
-              <span class="qa-soru">“Neden $f = 60\text{ Hz}$ aldınız?”</span>
-              <span class="qa-ok">→</span>
-              <span class="qa-cevap">Tipik CoreXY/P1S mertebesi varsayıldı; gerçek makinede ölçülmedi, ringing test baskısında $f = v\cdot N / D$ ile ölçülebilir.</span>
+              <span class="qa-cevap">Denklem 4. mertebe olduğu için genel çözümde 4 integral sabiti ($C_1, C_2, C_3, C_4$) çıkar; tek çözüm için 4 şart gerekir.</span>
             </div>
           </div>
         </div>
@@ -1397,7 +1388,7 @@
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 12</span>
             </div>
-            <h3 class="kart-baslik">MATLAB Grafiği, Input Shaping ve Hız Sınırı</h3>
+            <h3 class="kart-baslik">MATLAB Sembolik Çözüm (<code>dsolve</code> + <code>diff</code>)</h3>
           </div>
           <div class="kart-sag">
             <button class="gecti-btn" type="button" data-pass="slayt-12">✓ Geçtim</button>
@@ -1406,61 +1397,62 @@
 
         <div class="ekran-kutu mavi-ekran">
           <div class="blok-etiket">Ekranda Ne Yapacaksın</div>
-          <p>Soldaki <code>matlab_grafik.png</code> görselini <b>tıklayıp büyüt</b>, üst ve alt grafiği 10 saniye açıkla, sonra kapatıp sağdaki 3 kartı sırayla anlat.</p>
+          <p>Soldaki <code>matlab_kod.png</code> görseline <b>tıkla ve büyüt</b>. Üstteki sembolik çözümü (`syms`, `dsolve`, `diff`), ortadaki sayı koyma kısmını (`subs`, `double`) ve alttaki Command Window çıktısını göster; sonra kapatıp sağdaki 3 harfli formülü özetle.</p>
         </div>
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p><b>Üst grafikte</b> kırmızı çizgi gerçek kafa konumu $x(t)$, mavi kesikli çizgi ideal düzgün hızlanma $at^2/2$. İkisi neredeyse üst üste biniyor çünkü 50 ms'de kafa $25\text{ mm}$ yol alıyor ama sallanma $0{,}28\text{ mm}$. Farkı görmek için <b>alt grafikte</b> $x(t) - at^2/2$ sapmasını ayrı çizdik.</p>
-          <p>Alt grafikte kafa sürekli negatif tarafta, $0$ ile $-0{,}281\text{ mm}$ arasında salınıyor; çünkü motor öne fırlayınca kayış esner ve kafa ideal konumunun <b>gerisinde</b> kalır. Sönümsüz olduğu için genlik sabit; $60\text{ Hz}$'de periyot $T = 1/60 = 16{,}67\text{ ms}$, yani $50\text{ ms}$'de tam 3 salınım var.</p>
-          <p><span class="sahne-not">(grafiği kapat, sağ 3 kart)</span> Şimdi bu çözümden üç mühendislik sonucu çıkarıyoruz:</p>
-          <p><b>1) Serbest salınım genliği nereden geliyor?</b> Denklemimiz lineer olduğu için süperpozisyon kullanabiliriz: $t_1$ anında ivmeyi kesmek, sisteme $t_1$'den itibaren ters yönde $-a$ ivme eklemekle aynıdır. İki sapmayı toplayınca sabit $1$'ler birbirini götürür ve $\frac{a}{\omega^2}[\cos\omega t - \cos\omega(t-t_1)]$ kalır. Buna $\cos\alpha - \cos\beta = -2\sin\frac{\alpha+\beta}{2}\sin\frac{\alpha-\beta}{2}$ dönüşümünü uygulayınca önündeki katsayıdan genlik <b>$A = \frac{2a}{\omega^2}|\sin(\omega t_1/2)|$</b> çıkar. Yani dalga ivmeyle doğru, frekansın karesiyle ters orantılıdır.</p>
-          <p><b>2) Input Shaping:</b> Bu formülde $\sin(\omega t_1/2)$'yi sıfır yaparsak — yani $\frac{\omega t_1}{2} = n\pi \Rightarrow \omega t_1 = 2\pi n \Rightarrow t_1 = nT$ — hızlanma süresi periyodun tam katı olduğunda salınım genliği <b>tam sıfır</b> olur! Bambu Lab P1S'in baskı öncesi kendi kendine titreyip yaptığı kalibrasyon tam olarak bu.</p>
-          <p><b>3) İvme ve hız sınırı nasıl bulunuyor?</b> Kalibrasyon olmasa en kötü durumda $|\sin| = 1$ olur ve genlik $\frac{2a}{\omega^2}$'dir. Bunun izin verdiğimiz $A_{\text{izin}} = 0{,}02\text{ mm}$ sınırını aşmaması için $\frac{2a}{\omega^2} \le A_{\text{izin}}$ yazarız; buradan $a_{\max} = \frac{A_{\text{izin}}\omega^2}{2} \approx 1{,}42\text{ m/s}^2$ çıkar. $s$ uzunluğundaki bir çizginin yarısında ($s/2$) hızlanıp yarısında ($s/2$) duracağımız için zamansız hız formülünde ($v^2 = 2a\Delta x$) $\Delta x = s/2$ yerine koyunca $2$'ler sadeleşir ve $v = \sqrt{a_{\max} s}$ gelir; yazıcı üst sınırı $500\text{ mm/s}$ olduğu için $v(s) = \min(500,\ \sqrt{a_{\max} s})$ olur. 100 mm çizgide $377\text{ mm/s}$'yi geçemezdik; P1S'in $20\text{ m/s}^2$'yi kullanabilmesi input shaping sayesinde.</p>
+          <p>Şimdi 4. mertebe denklemimizi ve 4 başlangıç şartımızı derste gördüğümüz MATLAB komutlarıyla çözüyoruz <span class="sahne-not">(kodu büyüt)</span>.</p>
+          <p><b>İlk blokta harfli (sembolik) çözüm yapıyoruz:</b> <code>syms t a w positive</code> ile zaman, ortak ivme ve açısal frekansı pozitif sembolik değişken tanımlıyoruz — <code>positive</code> dememizin sebebi MATLAB'ın çözümü karmaşık üstel yerine doğrudan <code>cos</code> ve <code>sin</code> olarak vermesi. Ardından <b><code>dsolve</code></b> ile denklemi çözüp <b>konum $x(t)$</b>'yi buluyoruz. Hemen altında <code>v = diff(x, t)</code> ile 1. türevden <b>hız $v(t)$</b>'yi, <code>ivme = diff(v, t)</code> ile 2. türevden <b>ivme $\ddot x(t)$</b>'yi doğrudan MATLAB'a hesaplattırıyoruz.</p>
+          <p><b>İkinci blokta sayıları koyuyoruz:</b> Bambu Lab P1S için $a = 20\text{ m/s}^2$, $f = 60\text{ Hz}$ ($\omega = 2\pi\cdot 60$) ve 0–50 ms zaman aralığını verip <code>double(subs(...))</code> ile <code>x</code>, <code>v</code> ve <code>ivme</code>'yi sayısallaştırıyoruz; sonra <code>subplot(3,1,...)</code> ile alt alta 3 grafik çizdiriyoruz. En altta da $0{,}02\text{ mm}$ dalga sınırından <code>a_max = 1.42 m/s²</code> ve 100 mm duvar için <code>v_max = 377 mm/s</code> çıkıyor.</p>
         </div>
 
         <div class="tahta-kutu">
-          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · Formüllerin Adım Adım Çıkarımı</div>
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · MATLAB Sembolik Çıktıları</div>
           <ol class="tahta-adimlar">
             <li class="tahta-adim">
               <span class="adim-no">1</span>
               <div class="adim-ic">
-                <div class="adim-aciklama"><b>Süperpozisyon ($t &gt; t_1$):</b> $t_1$'de ivmeyi kesmek, $t_1$'den itibaren $-a$ eklemek demektir. İki sapmayı topla ($-1$ ile $+1$ sadeleşir):</div>
-                <div>$$x_{\text{sapma}}(t) = -\frac{a}{\omega^2}(1 - \cos\omega t) + \frac{a}{\omega^2}\big(1 - \cos\omega(t - t_1)\big) = \frac{a}{\omega^2}\big[\cos\omega t - \cos\omega(t - t_1)\big]$$</div>
+                <div class="adim-aciklama">Konum — <code>dsolve</code> çıktısı:</div>
+                <div>$$x(t) = \frac{a t^2}{2} - \frac{a}{\omega^2}(1 - \cos\omega t)$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">2</span>
               <div class="adim-ic">
-                <div class="adim-aciklama"><b>Fark-çarpım dönüşümü:</b> $\cos\alpha - \cos\beta = -2\sin\!\left(\frac{\alpha+\beta}{2}\right)\sin\!\left(\frac{\alpha-\beta}{2}\right)$ formülünde $\alpha = \omega t$ ve $\beta = \omega(t-t_1)$ yerine koy:</div>
-                <div>$$\frac{\alpha+\beta}{2} = \omega\!\left(t - \frac{t_1}{2}\right),\qquad \frac{\alpha-\beta}{2} = \frac{\omega t_1}{2}$$</div>
-                <div>$$x_{\text{sapma}}(t) = -\underbrace{\frac{2a}{\omega^2}\sin\!\left(\frac{\omega t_1}{2}\right)}_{\text{genlik}}\cdot\sin\!\left(\omega\!\left(t - \frac{t_1}{2}\right)\right) \;\Rightarrow\; \boxed{A = \frac{2a}{\omega^2}\left|\sin\frac{\omega t_1}{2}\right|}$$</div>
+                <div class="adim-aciklama">Hız — <code>v = diff(x, t)</code>:</div>
+                <div>$$v(t) = a t - \frac{a}{\omega}\sin\omega t$$</div>
               </div>
             </li>
             <li class="tahta-adim">
               <span class="adim-no">3</span>
               <div class="adim-ic">
-                <div class="adim-aciklama"><b>Sıfır dalga şartı (Input Shaping):</b> Genliği sıfırla ($\sin u = 0 \Leftrightarrow u = n\pi$, $n = 1, 2, 3\dots$):</div>
-                <div>$$\sin\frac{\omega t_1}{2} = 0 \;\Rightarrow\; \frac{\omega t_1}{2} = n\pi \;\Rightarrow\; \omega t_1 = 2\pi n \;\Rightarrow\; t_1 = n\frac{2\pi}{\omega} = nT$$</div>
-                <div class="adim-alt-not">($f = 60\text{ Hz}$ için bir periyot $T = \frac{1}{f} = \frac{1}{60}\text{ s} \approx 16{,}67\text{ ms}$.)</div>
-              </div>
-            </li>
-            <li class="tahta-adim">
-              <span class="adim-no">4</span>
-              <div class="adim-ic">
-                <div class="adim-aciklama"><b>İvme sınırı:</b> En kötü durumda $|\sin| = 1 \Rightarrow A_{\max} = \frac{2a}{\omega^2} \le A_{\text{izin}}$ yaz, $a$'yı yalnız bırak ve sayıları koy ($A_{\text{izin}} = 2\times 10^{-5}\text{ m}$, $\omega = 120\pi$):</div>
-                <div>$$a_{\max} = \frac{A_{\text{izin}}\,\omega^2}{2} = \frac{2\times 10^{-5}\cdot (120\pi)^2}{2} = 10^{-5}\cdot 142\,122 \approx 1{,}42\text{ m/s}^2$$</div>
-              </div>
-            </li>
-            <li class="tahta-adim">
-              <span class="adim-no">5</span>
-              <div class="adim-ic">
-                <div class="adim-aciklama"><b>Hız sınırı:</b> $s$ uzunluğunda çizgide $s/2$ hızlanıp $s/2$ durur. $v^2 = v_0^2 + 2a\Delta x$ denkleminde $v_0 = 0$, $a = a_{\max}$, $\Delta x = s/2$ yerine koy:</div>
-                <div>$$v^2 = 2 a_{\max}\cdot\frac{s}{2} = a_{\max}\,s \;\Rightarrow\; v = \sqrt{a_{\max}\,s} \;\Rightarrow\; v(s) = \min\!\left(500\text{ mm/s},\ \sqrt{a_{\max}\,s}\right)$$</div>
-                <div class="adim-alt-not">Örnek ($s = 100\text{ mm} = 0{,}1\text{ m}$): $v = \sqrt{1{,}42 \times 0{,}1} \approx 0{,}377\text{ m/s} = 377\text{ mm/s}$.</div>
+                <div class="adim-aciklama">İvme — <code>ivme = diff(v, t)</code>:</div>
+                <div>$$\ddot x(t) = a(1 - \cos\omega t)$$</div>
               </div>
             </li>
           </ol>
+        </div>
+
+        <div class="hoca-kutu">
+          <div class="blok-etiket">Hoca Kesip Ne Sorabilir?</div>
+          <div class="qa-liste">
+            <div class="qa-satir">
+              <span class="qa-soru">“Neden <code>double(subs(x))</code> yazdın?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap"><code>dsolve</code> harfli (sembolik) ifade döndürür; <code>subs(x)</code> içine tanımladığımız <code>a</code>, <code>w</code> ve <code>t</code> vektörünü yerleştirir, <code>double</code> onu <code>plot</code>'un çizebileceği sayı dizisine çevirir.</span>
+            </div>
+            <div class="qa-satir">
+              <span class="qa-soru">“Kodda <code>t.^2</code> neden noktalı?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap"><code>t</code> bir vektör (251 nokta); her elemanın ayrı ayrı karesini almak için eleman bazlı üs <code>.^</code> gerekir.</span>
+            </div>
+            <div class="qa-satir">
+              <span class="qa-soru">“Neden $f = 60\text{ Hz}$ aldınız?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">Tipik CoreXY/P1S mertebesi varsayıldı; gerçek makinede ölçülmedi, ringing test baskısında $f = v\cdot N / D$ ile ölçülebilir.</span>
+            </div>
+          </div>
         </div>
       </article>
 
@@ -1471,7 +1463,7 @@
             <div class="kart-meta">
               <span class="slayt-kodu">SLAYT 13</span>
             </div>
-            <h3 class="kart-baslik">Canlı Deney (İki Kütleli Sistem)</h3>
+            <h3 class="kart-baslik">MATLAB Grafikleri ve Maksimum Hız Analizi</h3>
           </div>
           <div class="kart-sag">
             <button class="gecti-btn" type="button" data-pass="slayt-13">✓ Geçtim</button>
@@ -1480,17 +1472,59 @@
 
         <div class="ekran-kutu mavi-ekran">
           <div class="blok-etiket">Ekranda Ne Yapacaksın</div>
-          <p>1) Önce varsayılan hâlde ($t_1=20\text{ ms}, \zeta=0$) $t_1$'den sonra sallanmanın devam ettiğini göster. 2) <b><code>t₁'i periyoda eşitle</code></b> butonuna bas → $t_1=16{,}67\text{ ms}$ olur, kırmızı çizgi sıfıra oturur! 3) <code>Sönüm ζ</code> kaydırıcısını $0{,}05$ civarına çekip dalganın sönmesini göster.</p>
+          <p>Soldaki <code>matlab_grafik.png</code> görselini <b>tıklayıp büyüt</b>, alt alta 3 grafiği (konum → hız → ivme) sırayla yorumla; sonra kapatıp sağdaki 3 kutudan maksimum ivme ve hız sınırını anlat.</p>
         </div>
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p>Son olarak bu sonucu canlı simülasyonda doğrulayalım. Şu an $f = 60\text{ Hz}$, $t_1 = 20\text{ ms}$ ve sönümsüz hâldeyiz; hızlanma bittikten sonra kafa hâlâ sallanıyor.</p>
-          <p>Şimdi <b><code>t₁'i periyoda eşitle</code></b> dediğimizde <span class="sahne-not">(butona bas)</span> $t_1$ tam bir periyot olan $16{,}67\text{ ms}$'ye geliyor ve bakın: hızlanma bittiği anda kafa zınk diye sıfır sallanmayla yoluna devam ediyor. Input shaping'in canlı kanıtı bu.</p>
-          <p>Gerçek kayışta az da olsa iç sönüm vardır <span class="sahne-not">($\zeta$'yı hafif artır)</span>; sönüm eklenince dalgalar üstel olarak küçülüp yok oluyor.</p>
+          <p><b>1. Grafik (Konum $x(t)$):</b> Kırmızı çizgi gerçek kafa konumu, mavi kesikli çizgi ideal düzgün hızlanma $at^2/2$. 50 ms'de kafa $25\text{ mm}$ yol alırken sallanma $0{,}28\text{ mm}$ olduğu için iki eğri neredeyse üst üste biniyor.</p>
+          <p><b>2. Grafik (Hız $v(t)$):</b> Türevini alınca sallanma net görünüyor — gerçek hız, ideal $at$ doğrusunun etrafında $\pm 53\text{ mm/s}$ dalgalanıyor; yani kafa bir hızlanıp bir yavaşlayarak ilerliyor.</p>
+          <p><b>3. Grafik (İvme $\ddot x(t)$):</b> En çarpıcı grafik bu. Motor sistemi ortalama $a = 20\text{ m/s}^2$ ile itiyor ama kayış esnek olduğu için kafanın gerçek ivmesi $0$ ile <b>$2a = 40\text{ m/s}^2$</b> arasında vuruntu yiyor (kırbaç etkisi). $60\text{ Hz}$'de periyot $16{,}67\text{ ms}$, yani $50\text{ ms}$'de tam 3 salınım var.</p>
+          <p><span class="sahne-not">(grafiği kapat, sağ 3 kutu)</span> Peki bu sallanma yazıcının <b>maksimum hızını</b> nasıl sınırlar? Çözümümüzdeki sapma terimi $-\frac{a}{\omega^2}(1 - \cos\omega t)$. $\cos\omega t$ en küçük $-1$ olabileceği için en büyük sapma doğrudan <b>$\Delta x_{\max} = \frac{2a}{\omega^2} \approx 0{,}281\text{ mm}$</b>'dir. Duvarda en fazla $A_{\text{izin}} = 0{,}02\text{ mm}$ dalgaya izin verirsek $a$'yı yalnız bırakırız: <b>$a_{\max} = \frac{A_{\text{izin}}\omega^2}{2} \approx 1{,}42\text{ m/s}^2$</b>. $100\text{ mm}$ uzunluğunda bir duvarın yarısında hızlanıp yarısında duracağımız için $v^2 = 2a_{\max}\cdot\frac{s}{2}$'den <b>$v_{\max} = \sqrt{a_{\max} s} \approx 377\text{ mm/s}$</b> çıkar. Gerçek P1S'in $20\text{ m/s}^2$'ye çıkabilmesi ise baskı öncesi yaptığı titreşim kalibrasyonu (yazılımsal bastırma) sayesindedir.</p>
         </div>
 
-        <div class="tahta-yok">Tahta: yazılacak işlem yok</div>
+        <div class="tahta-kutu">
+          <div class="blok-etiket">Tahtaya Yazılacak İşlemler · 3 Satır Maksimum Hız Hesabı</div>
+          <ol class="tahta-adimlar">
+            <li class="tahta-adim">
+              <span class="adim-no">1</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama"><b>Maksimum sapma</b> ($x(t)$'de $\cos\omega t = -1 \Rightarrow 1 - \cos\omega t = 2$):</div>
+                <div>$$\Delta x_{\max} = \frac{2a}{\omega^2} = \frac{2\cdot 20}{(120\pi)^2} \approx 0{,}281\text{ mm}$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">2</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama"><b>İzin verilen maksimum ivme</b> ($\frac{2a}{\omega^2} \le A_{\text{izin}} = 0{,}02\text{ mm}$):</div>
+                <div>$$a_{\max} = \frac{A_{\text{izin}}\,\omega^2}{2} = \frac{2\times 10^{-5}\cdot(120\pi)^2}{2} \approx 1{,}42\text{ m/s}^2$$</div>
+              </div>
+            </li>
+            <li class="tahta-adim">
+              <span class="adim-no">3</span>
+              <div class="adim-ic">
+                <div class="adim-aciklama"><b>Maksimum hız</b> ($s/2$ hızlan, $s/2$ dur; $v^2 = 2a_{\max}\cdot\frac{s}{2} = a_{\max}\,s$):</div>
+                <div>$$v_{\max} = \sqrt{a_{\max}\,s} = \sqrt{1{,}42\times 0{,}10} \approx 0{,}377\text{ m/s} = 377\text{ mm/s}$$</div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="hoca-kutu">
+          <div class="blok-etiket">Hoca Kesip Ne Sorabilir?</div>
+          <div class="qa-liste">
+            <div class="qa-satir">
+              <span class="qa-soru">“İvme grafiği neden $20$ değil de $40\text{ m/s}^2$'ye çıkıyor?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">$\ddot x(t) = a(1 - \cos\omega t)$ formülünde $\cos\omega t = -1$ olduğunda $1 - (-1) = 2$ olur. Kayış başta gerilip enerji biriktiriyor, sonra kafayı ortalama ivmenin 2 katıyla fırlatıyor.</span>
+            </div>
+            <div class="qa-satir">
+              <span class="qa-soru">“$v_{\max} = \sqrt{a_{\max} s}$ nereden geldi?”</span>
+              <span class="qa-ok">→</span>
+              <span class="qa-cevap">Zamansız hız formülü $v^2 = 2a\Delta x$. Kafa $s$ uzunluğundaki kenarın yarısında ($s/2$) hızlanıp yarısında durduğu için $\Delta x = s/2$ koyunca $2$'ler sadeleşir ve $v = \sqrt{a_{\max} s}$ kalır.</span>
+            </div>
+          </div>
+        </div>
       </article>
 
       <!-- SLAYT 14 -->
@@ -1509,7 +1543,7 @@
 
         <div class="soz-kutu">
           <div class="blok-etiket">Ağızdan Çıkacak Söz</div>
-          <p>Özetle 3D yazıcı kafasının köşedeki sallanmasını iki kütleli 4. mertebe diferansiyel denklemle modelledik, MATLAB'da çözdük ve hız sınırının neden ivmeden geldiğini gösterdik. Dinlediğiniz için teşekkürler, sorularınız varsa alabiliriz.</p>
+          <p>Özetle Bambu Lab P1S takım kafasının köşedeki sallanmasını iki kütleli 4. mertebe diferansiyel denklemle modelledik, 4 başlangıç şartını fizikten çıkardık, MATLAB'da <code>dsolve</code> ve <code>diff</code> ile konum-hız-ivme çözümlerini alıp maksimum hız sınırını gösterdik. Dinlediğiniz için teşekkürler, sorularınız varsa alabiliriz.</p>
         </div>
 
         <div class="tahta-yok">Tahta: yazılacak işlem yok</div>

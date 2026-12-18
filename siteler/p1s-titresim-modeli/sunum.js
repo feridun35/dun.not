@@ -641,7 +641,7 @@ function boot() {
   initCoreXY();
   initL1();
   initIki();
-  initLive();
+  if ($('#canli')) initLive();
   initDeck();
   requestAnimationFrame(loop);
   window.__sunumReady = true;
