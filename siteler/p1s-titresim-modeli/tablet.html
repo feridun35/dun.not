@@ -573,45 +573,45 @@
               <button class="kopyala-btn" type="button" data-copy="matlab-kod">Kopyala</button>
             </div>
             <pre class="kod-kutu" id="matlab-kod"><code>% BAMBU LAB P1S KAFA TITRESIMI VE MAKSIMUM HIZ ANALIZI
-clear; clc; clf
+clear; clc; clf                                                   % EKRANI TEMIZLE
 
 % SEMBOLIK COZUM
-syms t a w positive
-x = dsolve('D4x + w^2*D2x = w^2*a', 'x(0)=0, Dx(0)=0, D2x(0)=0, D3x(0)=0', 't')
-v = diff(x, t)
-ivme = diff(v, t)
+syms t a w positive                                               % POZITIF SEMBOLIK TANIMLA
+x = dsolve('D4x + w^2*D2x = w^2*a', 'x(0)=0, Dx(0)=0, D2x(0)=0, D3x(0)=0', 't') % KONUM DENKLEMI COZ
+v = diff(x, t)                                                    % HIZ ICIN TUREV
+ivme = diff(v, t)                                                 % IVME ICIN TUREV
 
 % SAYISAL DEGERLER (F = 60 HZ, A = 20 M/S^2)
-a = 20;
-w = 2*pi*60;
-t = 0:0.0002:0.05;
-x1 = double(subs(x));
-v1 = double(subs(v));
-ivme1 = double(subs(ivme));
+a = 20;                                                           % ORTAK IVME
+w = 2*pi*60;                                                      % ACISAL FREKANS
+t = 0:0.0002:0.05;                                                % ZAMAN VEKTORU
+x1 = double(subs(x));                                             % KONUMU SAYISALLASTIR
+v1 = double(subs(v));                                             % HIZI SAYISALLASTIR
+ivme1 = double(subs(ivme));                                       % IVMEYI SAYISALLASTIR
 
 % GRAFIKLER (KONUM, HIZ, IVME)
-figure(1)
-subplot(3,1,1)
-plot(t*1000, x1*1000, 'r-', t*1000, 0.5*a*t.^2*1000, 'b--'); grid on
-title('Kafa Konumu: x(t)')
-xlabel('Zaman t (ms)'); ylabel('Konum (mm)')
-legend('Kafa konumu x(t)', 'Ortak konum a\cdot t^2/2')
+figure(1)                                                         % GRAFIK PENCERESI AC
+subplot(3,1,1)                                                    % UST GRAFIK SEC
+plot(t*1000, x1*1000, 'r-', t*1000, 0.5*a*t.^2*1000, 'b--'); grid on % KONUM GRAFIGI CIZ
+title('Kafa Konumu: x(t)')                                        % GRAFIK BASLIGI
+xlabel('Zaman t (ms)'); ylabel('Konum (mm)')                      % EKSEN ADLARINI YAZ
+legend('Kafa konumu x(t)', 'Ortak konum a\cdot t^2/2')            % CIZGI ACIKLAMASI
 
-subplot(3,1,2)
-plot(t*1000, v1*1000, 'r-', t*1000, a*t*1000, 'b--'); grid on
-title('Kafa Hızı: v(t) = dx/dt')
-xlabel('Zaman t (ms)'); ylabel('Hız (mm/s)')
-legend('Kafa hızı v(t)', 'Ortak hız a\cdot t')
+subplot(3,1,2)                                                    % ORTA GRAFIK SEC
+plot(t*1000, v1*1000, 'r-', t*1000, a*t*1000, 'b--'); grid on     % HIZ GRAFIGI CIZ
+title('Kafa Hızı: v(t) = dx/dt')                                  % GRAFIK BASLIGI
+xlabel('Zaman t (ms)'); ylabel('Hız (mm/s)')                      % EKSEN ADLARINI YAZ
+legend('Kafa hızı v(t)', 'Ortak hız a\cdot t')                    % CIZGI ACIKLAMASI
 
-subplot(3,1,3)
-plot(t*1000, ivme1, 'r-'); grid on
-title('Kafa İvmesi: a(t) = d^2x/dt^2')
-xlabel('Zaman t (ms)'); ylabel('İvme (m/s^2)')
+subplot(3,1,3)                                                    % ALT GRAFIK SEC
+plot(t*1000, ivme1, 'r-'); grid on                                % IVME GRAFIGI CIZ
+title('Kafa İvmesi: a(t) = d^2x/dt^2')                            % GRAFIK BASLIGI
+xlabel('Zaman t (ms)'); ylabel('İvme (m/s^2)')                    % EKSEN ADLARINI YAZ
 
 % MAKSIMUM HIZ SINIRI (0.02 MM DALGA, 100 MM DUVAR)
-A_izin = 0.00002;
-a_max = A_izin * w^2 / 2
-v_max = sqrt(a_max * 0.10) * 1000</code></pre>
+A_izin = 0.00002;                                                 % IZIN VERILEN DALGA
+a_max = A_izin * w^2 / 2                                          % MAKSIMUM IVME HESAPLA
+v_max = sqrt(a_max * 0.10) * 1000                                 % MAKSIMUM HIZ HESAPLA</code></pre>
             <div class="formul-satir koyu-sonuc">
               $$x(t) = \frac{at^2}{2} - \frac{a}{\omega^2}(1 - \cos\omega t),\quad v(t) = at - \frac{a}{\omega}\sin\omega t,\quad \ddot x(t) = a(1 - \cos\omega t)$$
             </div>
